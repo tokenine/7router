@@ -182,7 +182,7 @@
     },
     skills: {
       title: 'Agent Skills',
-      description: 'Copy a link and paste to your AI to use 9router-go — no install needed',
+      description: 'Copy a link and paste to your AI to use 7router — no install needed',
       icon: 'extension',
     },
     'console-log': {

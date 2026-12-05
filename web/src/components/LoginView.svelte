@@ -44,7 +44,7 @@
   let appName = $state('')
   let loginLogo = $state('')
   let appTagline = $state('')
-  const displayBrandName = $derived(appName || '9router-go')
+  const displayBrandName = $derived(appName || '7router')
   const displayBrandLogo = $derived(loginLogo || '/favicon.svg')
 
   // Countdown for rate-limit lockout (upstream retryAfter).
@@ -319,7 +319,7 @@
           {#if setupStep === 'password'}
             <form onsubmit={handleSetupSubmit} class="flex flex-col gap-4">
               <p class="text-sm text-text-muted text-center">
-                Welcome to 9router-go. Set a dashboard password to finish setup.
+                Welcome to 7router. Set a dashboard password to finish setup.
               </p>
               <div class="flex flex-col gap-2">
                 <label for="setup-password" class="text-sm font-medium text-text-main">New password</label>
