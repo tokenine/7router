@@ -20,8 +20,8 @@
 
   const skills: Skill[] = [
     {
-      id: '7router',
-      name: '7router (Entry)',
+      id: '9router',
+      name: '9router (Entry)',
       description:
         'Setup + index of all capabilities. Start here — covers base URL, auth, model discovery, and links to every capability skill.',
       endpoint: null,
