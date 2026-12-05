@@ -12,7 +12,7 @@
   }
 
   const repo = 'tokenine/7router'
-  const branch = 'main'
+  const branch = 'ai7'
   const baseFolder = 'skills'
   const githubRepoUrl = `https://github.com/${repo}`
   const rawBaseUrl = `https://raw.githubusercontent.com/${repo}/refs/heads/${branch}/${baseFolder}`
