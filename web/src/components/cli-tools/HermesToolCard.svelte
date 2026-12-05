@@ -30,7 +30,7 @@
     hermesConfigYaml,
     hermesEnvContent,
     hermesHomeDir,
-    isKnown9RouterEndpoint,
+    isKnown7RouterEndpoint,
     normalizeHermesEndpoint,
     profileStatus,
     type EndpointContext,
@@ -192,7 +192,7 @@
   // at, so it can hold a foreign provider URL; propagating that (and its key)
   // to every profile would be a mistake. Hence the known-endpoint guard.
   async function handleApplyAll() {
-    if (!isKnown9RouterEndpoint(effectiveEndpoint, endpointContext)) {
+    if (!isKnown7RouterEndpoint(effectiveEndpoint, endpointContext)) {
       message = {
         type: 'error',
         text: `"${effectiveEndpoint}" is not a 7router endpoint. Select the local, tunnel, Tailscale or a saved 7router endpoint before applying to all profiles.`,
@@ -430,7 +430,7 @@
         <button
           type="button"
           onclick={handleReset}
-          disabled={!settings.has9Router || resetting}
+          disabled={!settings.has7Router || resetting}
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-border text-text-main font-semibold text-xs disabled:opacity-50 cursor-pointer"
         >
           <RotateCcw class="w-3.5 h-3.5" />Reset

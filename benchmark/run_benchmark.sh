@@ -1,5 +1,5 @@
 #!/bin/bash
-# Benchmark: Go proxy vs Legacy Next.js 9Router
+# Benchmark: Go proxy vs Legacy Next.js 7Router
 # Uses a mock upstream server for fair, reproducible comparison.
 set -e
 
@@ -41,7 +41,7 @@ if ! command -v hey &> /dev/null; then
     fi
 fi
 
-echo -e "${BLUE}=== 9Router Benchmark: Go Proxy vs Legacy Next.js ===${NC}"
+echo -e "${BLUE}=== 7Router Benchmark: Go Proxy vs Legacy Next.js ===${NC}"
 echo ""
 
 # Step 1: Start mock upstream

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Benchmark comparison: Go Proxy vs Legacy Next.js 9Router
+# Benchmark comparison: Go Proxy vs Legacy Next.js 7Router
 # Both use same mock upstream + same SQLite DB for fair comparison.
 set -e
 
@@ -45,7 +45,7 @@ if ! command -v hey &> /dev/null; then
 fi
 
 echo -e "${BLUE}╔══════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║    9Router Benchmark: Go Proxy vs Legacy Next.js        ║${NC}"
+echo -e "${BLUE}║    7Router Benchmark: Go Proxy vs Legacy Next.js        ║${NC}"
 echo -e "${BLUE}╚══════════════════════════════════════════════════════════╝${NC}"
 echo ""
 

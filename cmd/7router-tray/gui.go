@@ -44,7 +44,7 @@ type trayBranding struct {
 // The gateway is the only place the setting lives, and this process may start
 // before it, so every failure path is the default title rather than an empty
 // one: a missing port, an unreachable gateway, or an unreadable body all mean
-// "9Router Go". C5 applies — an unreadable state renders the default, never
+// "7Router Go". C5 applies — an unreadable state renders the default, never
 // nothing.
 //
 // The icon is not fetched: tray.ico stays embedded, so a local file or a
@@ -87,7 +87,7 @@ type menu struct {
 // defaultTrayTitle is the tooltip and menu title the tray uses before the
 // gateway answers its settings read. trayAppName overrides it; an unreadable
 // setting means the default, never an empty title bar.
-const defaultTrayTitle = "9Router Go"
+const defaultTrayTitle = "7Router Go"
 
 func runGUI(actions tray.Actions, port int) error {
 	systray.Run(func() {
