@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	internalproxy "9router/proxy/internal/proxy"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	internalproxy "7router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/translator"
 )
 
 // forwardRequest sends the request to the upstream provider and streams/pipes the response.

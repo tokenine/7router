@@ -17,7 +17,7 @@ func rawConfigOf(t *testing.T, overrides map[string]any) jsontext.Value {
 		"method":     "POST",
 		"authType":   "bearer",
 		"authHeader": "X-API-Key",
-		"headers":    map[string]any{"X-App": "9router"},
+		"headers":    map[string]any{"X-App": "7router"},
 		"requestTemplate": map[string]any{
 			"project_id": "{{prompt}}", "history": "{{messages}}", "model": "{{model}}", "stream": "{{stream}}",
 		},
@@ -199,9 +199,9 @@ func TestHeaders(t *testing.T) {
 	}{
 		{
 			name:   "bearer",
-			cfg:    Config{AuthType: AuthBearer, Headers: map[string]string{"X-App": "9router"}},
+			cfg:    Config{AuthType: AuthBearer, Headers: map[string]string{"X-App": "7router"}},
 			apiKey: "secret",
-			want:   map[string]string{"X-App": "9router", "Content-Type": "application/json", "Accept": "application/json", "Authorization": "Bearer secret"},
+			want:   map[string]string{"X-App": "7router", "Content-Type": "application/json", "Accept": "application/json", "Authorization": "Bearer secret"},
 		},
 		{
 			name:   "api key replaces a same-named custom header",

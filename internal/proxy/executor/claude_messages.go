@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // handleClaudeMessagesStream pipes a Claude Messages SSE stream from upstream,

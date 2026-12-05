@@ -13,7 +13,7 @@ import (
 //
 // hasCompletedOnboarding is written but deliberately absent here: it records
 // that the user finished the onboarding flow, and a reset that cleared it would
-// send them through it again for no reason connected to 9router.
+// send them through it again for no reason connected to 7router.
 var claudeEnvKeys = []string{
 	"ANTHROPIC_BASE_URL",
 	"ANTHROPIC_AUTH_TOKEN",
@@ -93,7 +93,7 @@ func isClaudeGatewayURL(rawURL, baseURL string) bool {
 		return normU == normTarget || normU == normTargetV1
 	}
 	// Default ports when baseURL is not explicitly supplied in options
-	return strings.Contains(u, "20130") || strings.Contains(u, "20128") || strings.Contains(u, "9router")
+	return strings.Contains(u, "20130") || strings.Contains(u, "20128") || strings.Contains(u, "7router")
 }
 
 func claudePointsAtUs(file TargetFile, baseURL string) (bool, error) {

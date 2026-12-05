@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Operator knob for the prompt-cache window 9router pins onto the system and
+  // Operator knob for the prompt-cache window 7router pins onto the system and
   // tools head anchors of every Claude request. It lives on both the Claude
   // provider page and the Claude quota tracker because those are the two places
   // where its cost is watched. The tradeoff is spelled out inline: the choice is
@@ -42,7 +42,7 @@
     <div class="min-w-0">
       <p class="text-sm font-semibold text-text-main">Prompt cache TTL (Claude)</p>
       <p class="text-[11px] text-text-muted">
-        Window 9router pins on the system + tools head anchors of every Claude request.
+        Window 7router pins on the system + tools head anchors of every Claude request.
       </p>
     </div>
     <select

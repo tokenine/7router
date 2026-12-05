@@ -9,8 +9,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 // newGatewayTestServer returns an MCP server backed by a real (temp) repo, plus

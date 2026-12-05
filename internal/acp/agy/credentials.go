@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"9router/proxy/internal/atomicfile"
+	"7router/proxy/internal/atomicfile"
 )
 
 // Credentials is an OAuth token pair for one account. Tokens are shared with

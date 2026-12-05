@@ -153,7 +153,7 @@ git commit -m "fix(translator): drop only the message keys known to be foreign"
 - Test: `internal/translator/claude_sanitize_log_test.go` (create)
 
 **Interfaces:**
-- Consumes: `foreignMessageKeys` (Task 2), `knownEmptyBlock` (Task 1), `log.Debug` from `9router/proxy/internal/log`.
+- Consumes: `foreignMessageKeys` (Task 2), `knownEmptyBlock` (Task 1), `log.Debug` from `7router/proxy/internal/log`.
 - Produces: `sanitizeDropLog` — `[]string` of `key:<name>` / `block:<type>` collected during one body's sanitize, emitted as a single `log.Debug("translator", "claude sanitize removed", "items", strings.Join(...))`. Nothing is emitted when `changed` is false.
 
 - [ ] **Step 1: Write the failing test**

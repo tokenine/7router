@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // selfServiceKey is one fixture key plus the masked spelling its ledger rows

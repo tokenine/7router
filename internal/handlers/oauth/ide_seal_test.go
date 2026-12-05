@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/vault"
 )
 
 func setupSealedOAuthHandler(t *testing.T) (*OAuthHandler, *db.Repo) {

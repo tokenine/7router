@@ -15,10 +15,10 @@ import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/customjson"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/customjson"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/proxy"
 )
 
 // HandleValidateProviderNode handles POST /api/provider-nodes/validate.

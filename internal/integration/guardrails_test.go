@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // piiEmail is the value a pii policy must catch. It is a plain address in a

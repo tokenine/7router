@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 var freebuffUsageClient = &http.Client{

@@ -55,14 +55,14 @@ func TestEnsureClaudeMessages_StructuredOutput(t *testing.T) {
 					t.Fatalf("expected one forced tool, got %v", reqMap["tools"])
 				}
 				tool, _ := tools[0].(map[string]any)
-				if tool["name"] != "9router_structured_output" {
-					t.Errorf("forced tool name = %v, want 9router_structured_output", tool["name"])
+				if tool["name"] != "7router_structured_output" {
+					t.Errorf("forced tool name = %v, want 7router_structured_output", tool["name"])
 				}
 				if _, ok := tool["input_schema"]; !ok {
 					t.Errorf("forced tool missing input_schema: %v", tool)
 				}
 				tc, ok := reqMap["tool_choice"].(map[string]any)
-				if !ok || tc["type"] != "tool" || tc["name"] != "9router_structured_output" {
+				if !ok || tc["type"] != "tool" || tc["name"] != "7router_structured_output" {
 					t.Errorf("tool_choice = %v, want pinned to the forced tool", reqMap["tool_choice"])
 				}
 				return

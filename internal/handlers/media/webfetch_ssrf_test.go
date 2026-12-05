@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // A web-fetch URL that names an internal address must be refused before the

@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // newNoProxyRepo builds a handler whose pool table holds one pool per case, so

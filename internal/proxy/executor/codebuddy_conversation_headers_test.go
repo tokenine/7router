@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 var (

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/modelbreaker"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/modelbreaker"
 )
 
 // oneFailureOptions parks a pair after a single model-scoped failure, so a test

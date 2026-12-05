@@ -4,7 +4,7 @@ import (
 	"bytes"
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/guardrails"
+	"7router/proxy/internal/guardrails"
 )
 
 // requestDetailRow is the stored request-detail row. The top level is typed so

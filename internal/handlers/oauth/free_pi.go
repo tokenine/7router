@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // free-pi device-flow login.

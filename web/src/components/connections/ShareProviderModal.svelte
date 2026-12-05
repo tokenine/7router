@@ -267,14 +267,14 @@
     setTimeout(() => (copied = false), 1500)
   }
 
-  /** Downloads the current links as a `.9router.json` file. */
+  /** Downloads the current links as a `.7router.json` file. */
   function downloadFile() {
     if (!fileBody) return
     const blob = new Blob([fileBody], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = '9router-providers.json'
+    a.download = '7router-providers.json'
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -283,7 +283,7 @@
    * Renders a QR code for the scheme token, lazily and without a dependency.
    *
    * The QR encoder is imported on first use: it is a few kilobytes of pure
-   * logic, and a modal that is never switched to the 9router:// form should not
+   * logic, and a modal that is never switched to the 7router:// form should not
    * pay for it. Cached per token, so re-rendering the same token is free.
    */
   const qrCache = new Map<string, string>()
@@ -316,7 +316,7 @@
   {#snippet children()}
     <div class="flex flex-col gap-4">
       <p class="text-sm text-text-muted">
-        Build a link that adds {providerName || providerId} on another 9router-go instance.
+        Build a link that adds {providerName || providerId} on another 7router-go instance.
       </p>
 
       <!-- Scope -->
@@ -542,7 +542,7 @@
       <div class="flex flex-col gap-1.5">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-sm font-medium text-text-main">Share as</span>
-          {#each [{ v: 'url', l: 'URL' }, { v: 'scheme', l: '9router://' }, { v: 'file', l: '.9router.json' }] as opt (opt.v)}
+          {#each [{ v: 'url', l: 'URL' }, { v: 'scheme', l: '7router://' }, { v: 'file', l: '.7router.json' }] as opt (opt.v)}
             <button
               type="button"
               onclick={() => (outputFormat = opt.v as typeof outputFormat)}
@@ -593,7 +593,7 @@
         {#if shownOutputTier === 'refuse' && outputFormat === 'url'}
           <p class="rounded-lg border border-error/40 bg-error/10 p-3 text-xs text-text-main">
             This URL would be {shownOutput.length} characters, which no client can carry reliably. Use the
-            <strong>9router://</strong> token or download a <strong>.9router.json</strong> file instead.
+            <strong>7router://</strong> token or download a <strong>.7router.json</strong> file instead.
           </p>
         {/if}
       </div>

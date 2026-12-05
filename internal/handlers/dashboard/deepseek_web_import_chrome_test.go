@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/browsercookies"
-	"9router/proxy/internal/browserlogin"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/browsercookies"
+	"7router/proxy/internal/browserlogin"
+	"7router/proxy/internal/handlerutil"
 )
 
 // The DeepSeek import answers with BOTH halves of the credential: the

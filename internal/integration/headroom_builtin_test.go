@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/analyticsrange"
-	"9router/proxy/internal/headroom"
+	"7router/proxy/internal/analyticsrange"
+	"7router/proxy/internal/headroom"
 )
 
 // jsonMarshal encodes a request body the same way Env.Post does, so the size

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // newCodexPlanSyncConn seeds one Codex connection whose stored provider-specific

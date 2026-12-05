@@ -8,9 +8,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/models"
 )
 
 // TestParseCommandcodeLiveModels pins the two things the CLI feed carries that

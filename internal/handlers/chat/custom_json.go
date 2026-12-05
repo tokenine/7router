@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"9router/proxy/internal/customjson"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/customjson"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // isCustomJSONConn reports whether a connection targets a custom JSON node

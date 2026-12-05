@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // The Details list endpoint used to return the whole stored payload per row —

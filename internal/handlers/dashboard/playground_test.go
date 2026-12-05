@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/chat"
 )
 
 func TestHandlePlaygroundChat_RejectsExpiredAPIKey(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
 )
 
 // TestGetApiKeyTokenUsageForKeysMatchesPerKeyRead proves the batched page read

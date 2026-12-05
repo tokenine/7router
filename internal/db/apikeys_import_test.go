@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/keikey"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/keikey"
+	"7router/proxy/internal/models"
 	"github.com/google/uuid"
 )
 

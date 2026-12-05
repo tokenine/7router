@@ -13,8 +13,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // readLimited reads at most n bytes of a response body. GitHub's search
@@ -29,7 +29,7 @@ func readLimited(r io.Reader, n int64) []byte {
 //
 // GET /api/skills/search?q=<query> queries GitHub's repository search restricted
 // to the topic:agent-skills ecosystem — the same "live GitHub skills search over
-// 37,000+ skills" surface 9router-rust markets in its skills tab. The gateway
+// 37,000+ skills" surface 7router-rust markets in its skills tab. The gateway
 // already ships a static catalog of its own skills (web/src/components/
 // SkillsView.svelte); this endpoint is the discovery half, and a static
 // featured list covers the cold-start case where an operator has no query yet.
@@ -96,7 +96,7 @@ type skillsCacheEntry struct {
 	fetched time.Time
 }
 
-// featuredSkills is the curated list, sourced from 9router-rust's agent-skills
+// featuredSkills is the curated list, sourced from 7router-rust's agent-skills
 // catalog table. Star counts are deliberately absent: they were a scraped,
 // unverifiable figure in that README, and a number this gateway cannot check is
 // worse than no number.

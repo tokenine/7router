@@ -1,15 +1,15 @@
 package chat
 
 import (
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 	"context"
 	json "encoding/json/v2"
 	"fmt"
 	"strings"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 type oauthTokenResult struct {

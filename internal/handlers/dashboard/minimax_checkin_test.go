@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/minimaxcheckin"
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/minimaxcheckin"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 func writeCheckinJSON(w http.ResponseWriter, v any) {

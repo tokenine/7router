@@ -1,7 +1,7 @@
 package chat
 
 // Issue #840 reproduction: a connection pointed at a private/local gateway
-// (a second 9router on 127.0.0.x) was refused by the SSRF guard's socket-level
+// (a second 7router on 127.0.0.x) was refused by the SSRF guard's socket-level
 // ControlContext, surfacing as a 502 to the chat client. The guard is a
 // deliberate hardening — unlike upstream, Go does not leave chat upstreams
 // unguarded — so the fix must be an opt-in, not a removal.
@@ -13,7 +13,7 @@ package chat
 // this is purely the socket-level guard.
 
 import (
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"bytes"
 	"net/http"
 	"net/http/httptest"

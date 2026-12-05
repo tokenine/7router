@@ -11,7 +11,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 type customJSONUpstream struct {
@@ -66,7 +66,7 @@ func TestForwardCustomJSON_SendsConfiguredRequestAndNormalizesReply(t *testing.T
 	rec := httptest.NewRecorder()
 	err := ForwardCustomJSON(rec, up.request(t, map[string]any{
 		"method": "PATCH", "authType": "api-key", "authHeader": "X-Service-Key",
-		"headers":         map[string]any{"X-App": "9router"},
+		"headers":         map[string]any{"X-App": "7router"},
 		"requestTemplate": map[string]any{"question": "{{prompt}}", "model": "{{model}}"},
 		"responsePath":    "data.answers[0].text",
 	}, false))
@@ -76,7 +76,7 @@ func TestForwardCustomJSON_SendsConfiguredRequestAndNormalizesReply(t *testing.T
 	if up.method != http.MethodPatch {
 		t.Errorf("method = %s, want PATCH", up.method)
 	}
-	if up.header.Get("X-Service-Key") != "test-secret" || up.header.Get("X-App") != "9router" || up.header.Get("Authorization") != "" {
+	if up.header.Get("X-Service-Key") != "test-secret" || up.header.Get("X-App") != "7router" || up.header.Get("Authorization") != "" {
 		t.Errorf("headers = %v", up.header)
 	}
 	if up.body["question"] != "hello" || up.body["model"] != "custom-model" {

@@ -1,11 +1,11 @@
 ---
-name: 9router-chat
+name: 7router-chat
 description: Chat / code generation via 9Router using OpenAI /v1/chat/completions or Anthropic /v1/messages format with streaming + auto-fallback combos. Use when the user wants to ask an LLM, generate code, summarize text, or run prompts through 9Router.
 ---
 
 # 9Router — Chat
 
-Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/9router/SKILL.md for setup.
+Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router/SKILL.md for setup.
 
 ## Endpoints
 

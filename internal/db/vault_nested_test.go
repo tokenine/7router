@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/vault"
 )
 
 // TestVaultNestedProviderSpecificData verifies that when Vault is enabled,

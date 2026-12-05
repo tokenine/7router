@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // exportTestRepo builds a repository with the tables the export walks and a

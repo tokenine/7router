@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // TestHandleModels_Bug2_EnabledModelsPinNotBypassedByCustomModels asserts that when a

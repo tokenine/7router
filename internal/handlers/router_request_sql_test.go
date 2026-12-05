@@ -15,9 +15,9 @@ import (
 	"github.com/go-chi/chi/v5"
 	sqlite "modernc.org/sqlite"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/guardrails"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/guardrails"
+	"7router/proxy/internal/middleware"
 )
 
 // sqlCountDriver counts executed statements containing a substring, so a test

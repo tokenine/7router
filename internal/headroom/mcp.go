@@ -25,7 +25,7 @@ import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // mcpProtocolVersion is the protocol revision this server answers with. Clients
@@ -223,7 +223,7 @@ func (s *MCPServer) dispatch(ctx context.Context, req *MCPRequest) (any, *mcpRPC
 				"resources": map[string]any{},
 			},
 			"serverInfo": map[string]any{
-				"name":    "9router-headroom",
+				"name":    "7router-headroom",
 				"version": "1.0.0",
 			},
 		}, nil

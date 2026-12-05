@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // newWalkRepo builds a handler with one pool of the given URLs and a connection

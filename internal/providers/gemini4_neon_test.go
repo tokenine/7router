@@ -1,7 +1,7 @@
 package providers
 
 import (
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/pricing"
 	"slices"
 	"testing"
 )

@@ -1,7 +1,7 @@
 package chat
 
 import (
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 	"bytes"
 	"context"
 	json "encoding/json/v2"
@@ -10,10 +10,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // isLongDecodeModel reports whether a model supports long-decode

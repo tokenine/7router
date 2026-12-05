@@ -3,7 +3,7 @@ package chat
 import (
 	"context"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 	json "encoding/json/v2"
 	"fmt"
 	"strings"

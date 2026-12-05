@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // Duplicate connection detection.

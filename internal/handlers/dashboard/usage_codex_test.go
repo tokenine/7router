@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/codexquota"
+	"7router/proxy/internal/codexquota"
 )
 
 func TestFetchCodexUsage_RendersBothWindows(t *testing.T) {

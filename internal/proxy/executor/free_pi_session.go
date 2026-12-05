@@ -12,8 +12,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // Free-pi session machinery.

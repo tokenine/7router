@@ -11,10 +11,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 func (h *MediaHandler) forwardMediaRequest(w http.ResponseWriter, r *http.Request, body []byte, defaultModel, endpoint string) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // jsonResponse now folds an event stream into one chat.completion, so the

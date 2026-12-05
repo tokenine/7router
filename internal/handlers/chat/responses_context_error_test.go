@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/translator"
 )
 
 func TestResponsesContextLengthExceededStreaming(t *testing.T) {

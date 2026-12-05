@@ -1,18 +1,18 @@
 package chat
 
 import (
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/promptcache"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/proxy/oauth"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/promptcache"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/resilience"
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/semanticcache"
+	"7router/proxy/internal/semanticcache"
 )
 
 // NewChatHandler creates a ChatHandler with the given repository and a streaming-capable HTTP client.

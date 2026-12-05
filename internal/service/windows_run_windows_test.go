@@ -13,7 +13,7 @@ import (
 
 func TestDefaultWindowsRunRegistryRoundTrip(t *testing.T) {
 	prevKeyPath := windowsRunKeyPath
-	tempKey := fmt.Sprintf(`Software\9router-go-test-%d-%d`, os.Getpid(), time.Now().UnixNano())
+	tempKey := fmt.Sprintf(`Software\7router-go-test-%d-%d`, os.Getpid(), time.Now().UnixNano())
 	windowsRunKeyPath = tempKey
 	t.Cleanup(func() {
 		_ = registry.DeleteKey(registry.CURRENT_USER, tempKey)
@@ -24,7 +24,7 @@ func TestDefaultWindowsRunRegistryRoundTrip(t *testing.T) {
 		t.Fatalf("initial read = (%q, %v, %v), want empty absent", val, ok, err)
 	}
 
-	const wantCmd = `"C:\Program Files\9router-go\9router-go.exe" start`
+	const wantCmd = `"C:\Program Files\7router-go\7router-go.exe" start`
 	if err := defaultWindowsRunWrite(windowsTaskName, wantCmd); err != nil {
 		t.Fatalf("defaultWindowsRunWrite: %v", err)
 	}

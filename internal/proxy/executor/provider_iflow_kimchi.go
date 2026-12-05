@@ -13,7 +13,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 func ForwardIflow(w http.ResponseWriter, req *Request) error {

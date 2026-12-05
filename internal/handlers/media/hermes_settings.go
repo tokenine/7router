@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"9router/proxy/internal/atomicfile"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/atomicfile"
+	"7router/proxy/internal/handlerutil"
 	json "encoding/json/v2"
 )
 
@@ -26,7 +26,7 @@ import (
 
 const (
 	hermesAPIKeyEnv    = "OPENAI_API_KEY"
-	hermesProviderName = "9router"
+	hermesProviderName = "7router"
 )
 
 // HermesHandler serves the Hermes profile list and the profile-scoped
@@ -165,7 +165,7 @@ func (h *HermesHandler) HandlePost(w http.ResponseWriter, r *http.Request) {
 }
 
 // HandleDelete serves DELETE /api/cli-tools/hermes-settings — removes only
-// the blocks 9router wrote, scoped to one profile.
+// the blocks 7router wrote, scoped to one profile.
 func (h *HermesHandler) HandleDelete(w http.ResponseWriter, r *http.Request) {
 	home, ok := resolveHermesHomeParam(w, deleteProfileParam(r))
 	if !ok {
@@ -218,7 +218,7 @@ func deleteProfileParam(r *http.Request) string {
 
 // applyToAllProfiles propagates the endpoint and API key across every profile.
 //
-// A profile already routed through 9router keeps its own model and only has
+// A profile already routed through 7router keeps its own model and only has
 // the endpoint refreshed. A profile on another provider is reported, never
 // rewritten. A profile with no model yet is wired to the model chosen in this
 // request, which is what makes a freshly created profile usable in one click.
@@ -297,7 +297,7 @@ func applyToOneProfile(name, baseURL, apiKey, model string) hermesApplyResult {
 }
 
 // refreshCustomBlocks re-points the delegation and auxiliary blocks a profile
-// already routes through 9router, leaving foreign-provider blocks untouched.
+// already routes through 7router, leaving foreign-provider blocks untouched.
 func refreshCustomBlocks(yaml, baseURL string) string {
 	if d := parseHermesDelegationBlock(yaml); d != nil && d.Model != nil && isCustomBlock(d.provider()) {
 		yaml = upsertDelegationBlock(yaml, buildDelegationBlock(*d.Model, baseURL))
@@ -310,7 +310,7 @@ func refreshCustomBlocks(yaml, baseURL string) string {
 	return yaml
 }
 
-// resetHermesConfig strips the blocks 9router owns and reports both lists.
+// resetHermesConfig strips the blocks 7router owns and reports both lists.
 // A block owned by another provider is this profile's own configuration and
 // must survive a reset, so it is kept and reported instead of deleted.
 func resetHermesConfig(yaml string) (remaining string, removed map[string]any, kept []string) {
@@ -356,7 +356,7 @@ func parseHermesSettings(yaml string) hermesSettings {
 	}
 }
 
-// has9RouterConfig reports whether any block points at a local 9router.
+// has9RouterConfig reports whether any block points at a local 7router.
 func (s hermesSettings) has9RouterConfig() bool {
 	if has9RouterConfig(s.Model.provider(), s.Model.baseURL()) || has9RouterConfig(s.Delegation.provider(), s.Delegation.baseURL()) {
 		return true

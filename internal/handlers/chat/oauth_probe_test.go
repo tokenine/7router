@@ -4,7 +4,7 @@ import (
 	json "encoding/json/v2"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // TestProbeOAuthConnectionMatchesTheGeneralPath is the pin for the probe: for

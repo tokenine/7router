@@ -12,9 +12,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/minimaxcheckin"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/minimaxcheckin"
 )
 
 // MiniMax Code daily check-in (每日签到), ported from magpie-community/plugins

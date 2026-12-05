@@ -206,8 +206,8 @@
         // When login is required, only the server-verified session cookie is authoritative.
         isAuthenticatedState = !!authStatus.authenticated
         if (!isAuthenticatedState) {
-          sessionStorage.removeItem('9router_auth')
-          localStorage.removeItem('9router_auth')
+          sessionStorage.removeItem('7router_auth')
+          localStorage.removeItem('7router_auth')
         }
       } else {
         isAuthenticatedState = true
@@ -225,8 +225,8 @@
     // A share link is read from the fragment on mount, and from the login stash
     // when the redirect to /login lost it. sessionStorage, not localStorage: a
     // pending link must not outlive the tab it was opened in.
-    const stashed = sessionStorage.getItem('9router_pending_add')
-    if (stashed) sessionStorage.removeItem('9router_pending_add')
+    const stashed = sessionStorage.getItem('7router_pending_add')
+    if (stashed) sessionStorage.removeItem('7router_pending_add')
     const parsed = parseProviderShareHash(stashed || window.location.hash)
     if (Array.isArray(parsed)) pendingAddLinks = parsed
     else if (parsed) pendingAddLinks = [parsed]
@@ -235,10 +235,10 @@
     // an operator who arrives unauthenticated would otherwise land on the
     // dashboard instead of the paste surface.
     if (new URLSearchParams(window.location.search).get('import') === '1') {
-      sessionStorage.setItem('9router_pending_import', '1')
+      sessionStorage.setItem('7router_pending_import', '1')
     }
-    if (sessionStorage.getItem('9router_pending_import') === '1') {
-      sessionStorage.removeItem('9router_pending_import')
+    if (sessionStorage.getItem('7router_pending_import') === '1') {
+      sessionStorage.removeItem('7router_pending_import')
       isImportOpen = true
     }
     // Ctrl+K / Cmd+K opens the search palette from anywhere in the dashboard.

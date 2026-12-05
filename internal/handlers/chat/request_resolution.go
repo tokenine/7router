@@ -5,9 +5,9 @@ import (
 	"strings"
 	"sync"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/thinking"
 )
 
 // requestResolutionKey types the context key that carries this request's model

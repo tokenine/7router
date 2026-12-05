@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // Qoder's event stream wraps every OpenAI chunk in a

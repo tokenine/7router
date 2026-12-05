@@ -5,9 +5,9 @@ import (
 	"strings"
 	"sync"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/translator"
 )
 
 // requestJailbreakKey types the context key that carries this request's

@@ -8,8 +8,8 @@ import (
 	"slices"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 
 	"github.com/go-chi/chi/v5"
 )

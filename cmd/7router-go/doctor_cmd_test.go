@@ -14,7 +14,7 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"9router/proxy/internal/config"
+	"7router/proxy/internal/config"
 )
 
 func TestDoctorCheckFormat(t *testing.T) {
@@ -207,7 +207,7 @@ func TestCheckPortNamesAWedgedGatewayAsOurs(t *testing.T) {
 	if !strings.Contains(got.Detail, "wedged") {
 		t.Fatalf("detail does not name the state: %s", got.Detail)
 	}
-	if !strings.Contains(got.Fix, "9router-go restart") {
+	if !strings.Contains(got.Fix, "7router-go restart") {
 		t.Fatalf("fix does not offer a restart: %s", got.Fix)
 	}
 	// The whole point: never advise killing our own daemon.
@@ -309,10 +309,10 @@ func TestDoctorCommandExplicitZeroPortFailsConfigCheck(t *testing.T) {
 	}()
 
 	app := &cli.App{
-		Name:     "9router-go",
+		Name:     "7router-go",
 		Commands: []*cli.Command{doctorCommand()},
 	}
-	runErr := app.Run([]string{"9router-go", "doctor", "--port", "0"})
+	runErr := app.Run([]string{"7router-go", "doctor", "--port", "0"})
 	_ = wPipe.Close()
 	var buf bytes.Buffer
 	_, _ = io.Copy(&buf, rPipe)

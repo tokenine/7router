@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // Watchdog timings, matching the upstream Node implementation so both

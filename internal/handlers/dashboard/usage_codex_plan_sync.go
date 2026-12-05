@@ -5,8 +5,8 @@ import (
 	json "encoding/json/v2"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
 )
 
 // Codex plan auto-sync, ported from diegosouzapw/OmniRoute#20178 ("Auto-Sync

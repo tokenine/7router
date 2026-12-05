@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
 )
 
 // ——— NDJSON event stream ———

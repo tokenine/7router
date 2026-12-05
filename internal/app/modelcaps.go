@@ -1,9 +1,9 @@
 package app
 
 import (
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // installModelCapsOverrideLoader hands the per-model capability overrides to

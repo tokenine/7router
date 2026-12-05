@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 func TestTracker_Lifecycle(t *testing.T) {

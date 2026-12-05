@@ -13,15 +13,15 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlers/dashboard"
-	"9router/proxy/internal/handlers/media"
-	"9router/proxy/internal/handlers/oauth"
-	"9router/proxy/internal/handlers/sso"
-	"9router/proxy/internal/observ"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/dashboard"
+	"7router/proxy/internal/handlers/media"
+	"7router/proxy/internal/handlers/oauth"
+	"7router/proxy/internal/handlers/sso"
+	"7router/proxy/internal/observ"
+	"7router/proxy/internal/usagetracker"
 )
 
 func SetupRoutes(r interface {

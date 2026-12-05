@@ -3,7 +3,7 @@
 package atomicfile
 
 import (
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 	"errors"
 	"os"
 	"syscall"

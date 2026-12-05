@@ -7,8 +7,8 @@ import (
 	"net/url"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // Per-model capability overrides (the "model editor").

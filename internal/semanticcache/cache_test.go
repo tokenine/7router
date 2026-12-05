@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/translator"
 )
 
 func TestSemanticCache_ExactMatch(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/auth"
+	"7router/proxy/internal/auth"
 
 	"github.com/samber/lo"
 )

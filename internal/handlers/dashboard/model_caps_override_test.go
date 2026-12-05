@@ -9,7 +9,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // modelCapsRouter mounts the two endpoints on the same path and verbs the

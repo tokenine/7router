@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // memLeaseStore is an in-memory LeaseStore for tests (two instances simulate

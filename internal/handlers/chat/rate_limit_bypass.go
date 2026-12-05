@@ -3,8 +3,8 @@ package chat
 import (
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
 )
 
 // Operator-controlled bypass of the account-scoped rate-limit cooldown.

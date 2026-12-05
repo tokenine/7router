@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // seedNaraNode stores the custom provider node and one connection pointed at a

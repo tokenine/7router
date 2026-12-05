@@ -1,8 +1,8 @@
 package oauth
 
 import (
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/updater"
 	"bytes"
 	"context"
 	json "encoding/json/v2"

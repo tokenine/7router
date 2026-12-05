@@ -3,7 +3,7 @@ package thinking
 import (
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // writerCtx carries what a per-format writer needs: the body to write into,

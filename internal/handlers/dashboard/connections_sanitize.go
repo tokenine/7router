@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // maskConnectionName mirrors upstream maskName: long token-like names are truncated.

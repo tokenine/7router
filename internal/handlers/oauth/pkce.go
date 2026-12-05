@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // pkceConfig describes a standard OAuth2 authorization_code+PKCE provider.
-// Mirrors the upstream 9router provider modules (src/lib/oauth/providers/*).
+// Mirrors the upstream 7router provider modules (src/lib/oauth/providers/*).
 type pkceConfig struct {
 	providers      []string
 	clientID       string

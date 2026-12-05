@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/shutdown"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/shutdown"
 )
 
 // DefaultStallTimeout is the default maximum idle time (no data) before an SSE

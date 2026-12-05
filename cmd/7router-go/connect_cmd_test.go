@@ -17,10 +17,10 @@ import (
 func runConnectCLI(t *testing.T, out *bytes.Buffer, argv ...string) error {
 	t.Helper()
 	app := &cli.App{Writer: out, Commands: []*cli.Command{connectCommand()}}
-	return app.Run(append([]string{"9router"}, argv...))
+	return app.Run(append([]string{"7router"}, argv...))
 }
 
-// connectResetFixture is a loopback stand-in for a 9router dashboard: a login
+// connectResetFixture is a loopback stand-in for a 7router dashboard: a login
 // that issues a session cookie, a key list, and an empty per-tool settings read.
 func connectResetFixture(t *testing.T) *httptest.Server {
 	t.Helper()

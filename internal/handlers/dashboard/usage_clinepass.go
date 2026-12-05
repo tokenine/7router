@@ -20,8 +20,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/updater"
 )
 
 // clinePassUsageURL is a var so tests can point it at an httptest server.

@@ -41,7 +41,7 @@ describe('Pi models editor', () => {
 
     // The dashboard sends the stored key as a Bearer header; without it the
     // browser's /api/models fetch is 401 and the picker stays empty.
-    await page.evaluate((k) => localStorage.setItem('9router_key', k), seededKey)
+    await page.evaluate((k) => localStorage.setItem('7router_key', k), seededKey)
 
     await page.goto(`${app.baseURL}/dashboard/cli-tools`)
 
@@ -109,7 +109,7 @@ describe('Pi models editor', () => {
       })
       return (await res.json()).key as string
     })
-    await page.evaluate((k) => localStorage.setItem('9router_key', k), seededKey)
+    await page.evaluate((k) => localStorage.setItem('7router_key', k), seededKey)
 
     await page.goto(`${app.baseURL}/dashboard/cli-tools`)
 

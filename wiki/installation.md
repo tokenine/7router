@@ -26,16 +26,16 @@ No flags required:
 | | Default |
 |---|---|
 | Port | `20130` |
-| Data | `~/.9router` (`%APPDATA%/9router` on Windows) |
+| Data | `~/.7router` (`%APPDATA%/7router` on Windows) |
 | Dashboard | `http://localhost:20130` |
 | Initial password | `123456` (localhost only) |
 
 ## Running
 
 ```bash
-9router-go              # run in the foreground
+7router-go              # run in the foreground
 curl http://localhost:20130/health
-./9router-go version
+./7router-go version
 ```
 
 ## Release assets
@@ -44,37 +44,37 @@ Every release publishes one binary per target, plus the checksums:
 
 | Asset | Platform |
 |---|---|
-| `9router-go-linux-amd64` | Linux x86-64 |
-| `9router-go-linux-amd64-noavx` | Linux x86-64, baseline CPU (no AVX) |
-| `9router-go-linux-arm64` | Linux ARM64 |
-| `9router-go-darwin-amd64` | macOS Intel |
-| `9router-go-darwin-arm64` | macOS Apple silicon |
-| `9router-go-windows-amd64.exe` | Windows x86-64 |
-| `9router-go-tray-windows-amd64.exe` | Windows tray companion |
-| `9router-go-android-arm64` | Android ARM64 — the gateway the Android app replaces in place, verified against `SHA256SUMS.txt` |
+| `7router-go-linux-amd64` | Linux x86-64 |
+| `7router-go-linux-amd64-noavx` | Linux x86-64, baseline CPU (no AVX) |
+| `7router-go-linux-arm64` | Linux ARM64 |
+| `7router-go-darwin-amd64` | macOS Intel |
+| `7router-go-darwin-arm64` | macOS Apple silicon |
+| `7router-go-windows-amd64.exe` | Windows x86-64 |
+| `7router-go-tray-windows-amd64.exe` | Windows tray companion |
+| `7router-go-android-arm64` | Android ARM64 — the gateway the Android app replaces in place, verified against `SHA256SUMS.txt` |
 | `SHA256SUMS.txt` | Checksums for every asset above |
 
 The Android asset is not an APK: the Android app downloads it, verifies it,
-writes it to `<DATA_DIR>/bin/lib9router.so`, and the next gateway start runs
+writes it to `<DATA_DIR>/bin/lib7router.so`, and the next gateway start runs
 it — the app updates its gateway without installing a new APK.
 
 Override only when you need something different (`PORT`, `DATA_DIR`/`DB_PATH` — there are no `--port` flags):
 
 ```bash
-PORT=20129 ./9router-go
-DATA_DIR=/srv/9router ./9router-go
-DB_PATH=/srv/9router/data.sqlite ./9router-go
-HOST=127.0.0.1 ./9router-go
+PORT=20129 ./7router-go
+DATA_DIR=/srv/7router ./7router-go
+DB_PATH=/srv/7router/data.sqlite ./7router-go
+HOST=127.0.0.1 ./7router-go
 ```
 
 ## Background mode
 
 ```bash
-9router-go start          # same as: 9router-go --background   (or -d)
-9router-go status         # pid, dashboard, log
-9router-go restart
-9router-go logs -n 100
-9router-go stop
+7router-go start          # same as: 7router-go --background   (or -d)
+7router-go status         # pid, dashboard, log
+7router-go restart
+7router-go logs -n 100
+7router-go stop
 ```
 
 The detached process records itself in `DATA_DIR/run/gateway.pid` and writes its
@@ -83,17 +83,17 @@ refuses instead of fighting over the port.
 
 > Windows stops the process with `TerminateProcess` instead of `SIGTERM`, so
 > `stop` skips the graceful drain; use the dashboard's Shutdown button or
-> `9router-go restart` when you want in-flight streams to finish first.
+> `7router-go restart` when you want in-flight streams to finish first.
 
 ## Start on boot
 
 ```bash
-9router-go service install     # systemd user unit, launchd agent, OpenRC/runit service, cron @reboot, or Windows logon task
-9router-go service status
-9router-go service start
-9router-go service restart
-9router-go service stop
-9router-go service uninstall
+7router-go service install     # systemd user unit, launchd agent, OpenRC/runit service, cron @reboot, or Windows logon task
+7router-go service status
+7router-go service start
+7router-go service restart
+7router-go service stop
+7router-go service uninstall
 ```
 
 `install` picks the native backend for the host. systemd, launchd, and cron all
@@ -106,15 +106,15 @@ pick `--backend cron`), and on Windows install registers a scheduled task via
 ## Docker
 
 ```bash
-docker run -d --name 9router-go --restart unless-stopped \
-  -p 20130:20130 -v "$HOME/.9router:/data" \
+docker run -d --name 7router-go --restart unless-stopped \
+  -p 20130:20130 -v "$HOME/.7router:/data" \
   -e PORT=20130 -e DATA_DIR=/data \
   -e INITIAL_PASSWORD=your-secure-password \
-  luqmenul/9router-go:latest
+  luqmenul/7router-go:latest
 ```
 
 Experimental builds are marked **Pre-release** and never offered to a normal
-install; Docker Hub tags them `exp` (`luqmenul/9router-go:exp`), never `latest`.
+install; Docker Hub tags them `exp` (`luqmenul/7router-go:exp`), never `latest`.
 
 ## Building from source
 
@@ -122,7 +122,7 @@ Prerequisites: Go 1.27 and Bun 1.x (the dashboard is embedded into the binary, s
 
 ```bash
 git clone https://github.com/luqman-v1/9router-go.git
-cd 9router-go
+cd 7router-go
 make web-build   # bun install --frozen-lockfile && bun run build
 make build       # embeds VERSION into the Go binary
 ```
@@ -136,7 +136,7 @@ make build       # embeds VERSION into the Go binary
   password. Either:
   1. Set `INITIAL_PASSWORD` on launch (recommended):
      ```bash
-     INITIAL_PASSWORD="your-secure-password" ./9router-go
+     INITIAL_PASSWORD="your-secure-password" ./7router-go
      ```
   2. Or access via SSH port-forwarding first:
      ```bash

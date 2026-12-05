@@ -23,9 +23,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 const (

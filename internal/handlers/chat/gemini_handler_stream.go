@@ -1,7 +1,7 @@
 package chat
 
 import (
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 	"context"
 	"fmt"
 	"io"
@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/translator"
 )
 
 // handleGeminiStream processes Gemini stream SSE chunks and translates to OpenAI format.

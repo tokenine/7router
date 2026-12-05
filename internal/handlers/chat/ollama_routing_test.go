@@ -6,9 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // #192: an ollama.com API key was forwarded to http://localhost:11434. The

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build 9router-go reproducibly: web assets first (embedded at compile time),
+# Build 7router-go reproducibly: web assets first (embedded at compile time),
 # then the binary with the version from VERSION.
 #
 # web/dist is gitignored, so a fresh clone has no SPA to embed and the Go build
@@ -31,7 +31,7 @@ export CGO_ENABLED="${CGO_ENABLED:-0}"
 export GOAMD64="${GOAMD64:-v1}"
 
 VERSION="$(cat VERSION)"
-echo "==> building 9router-go ${VERSION} (CGO_ENABLED=${CGO_ENABLED} GOAMD64=${GOAMD64})"
-go build -ldflags="-s -w -X 9router/proxy/internal/updater.CurrentVersion=${VERSION}" \
-  -o ./9router-go ./cmd/9router-go/
-echo "==> ./9router-go"
+echo "==> building 7router-go ${VERSION} (CGO_ENABLED=${CGO_ENABLED} GOAMD64=${GOAMD64})"
+go build -ldflags="-s -w -X 7router/proxy/internal/updater.CurrentVersion=${VERSION}" \
+  -o ./7router-go ./cmd/7router-go/
+echo "==> ./7router-go"

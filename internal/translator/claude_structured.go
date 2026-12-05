@@ -13,7 +13,7 @@ import (
 // this exact name gets the system-prompt fallback instead, so its own tool
 // stays callable (parity with KeiRouter transform/structured_output.go, which
 // uses the same reserved-name gate).
-const StructuredOutputTool = "9router_structured_output"
+const StructuredOutputTool = "7router_structured_output"
 
 // claudeResponseFormat is the canonical OpenAI structured-output request:
 // {"type":"json_object"} or {"type":"json_schema","json_schema":{name,schema,strict}}.

@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/providers"
 )
 
 // HandleImages handles /v1/images/generations.

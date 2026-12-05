@@ -7,10 +7,10 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // TestLiveE2E_ModelsFeedWindow runs the live-feed resolver against the real
@@ -22,7 +22,7 @@ import (
 // Gated on 9ROUTER_LIVE_TESTS=1 like every other live test. nous publishes a
 // public catalogue (placeholder bearer suffices); opencode zen/go reject an
 // invalid bearer, so those lanes use the operator's real credential from
-// ~/.9router/db/data.sqlite via getRealUserDB and skip when none is configured.
+// ~/.7router/db/data.sqlite via getRealUserDB and skip when none is configured.
 func TestLiveE2E_ModelsFeedWindow(t *testing.T) {
 	requireLiveUpstream(t)
 	resetLiveCatalog(t)

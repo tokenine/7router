@@ -4,7 +4,7 @@ import (
 	json "encoding/json/v2"
 	"testing"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // TestLoggedMessagesKeepTheStoredShape pins what the request-detail row stores

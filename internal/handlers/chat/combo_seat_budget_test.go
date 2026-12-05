@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func TestComboSeatAttemptBudgetAdvancesToNextMember(t *testing.T) {

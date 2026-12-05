@@ -3,7 +3,7 @@ package chat
 import (
 	"context"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // withRequestSettingsHolder installs the request's settings holder: every

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // qoderFakeTransport stands in for the Qoder device endpoints: the token poll

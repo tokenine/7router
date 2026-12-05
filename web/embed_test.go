@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/web"
+	"7router/proxy/web"
 )
 
 func TestHandler_PWAAssets(t *testing.T) {

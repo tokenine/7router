@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // MediaHandler handles embeddings, responses, audio, video, image, and web tool endpoints.

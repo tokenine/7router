@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/models"
 )
 
 // TestLiveCatalogFlightSurvivesLeaderCancellation pins that the shared catalog

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // CodeBuddy CN anti-ban telemetry.

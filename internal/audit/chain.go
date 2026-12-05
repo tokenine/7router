@@ -16,7 +16,7 @@ import (
 // other derivation the master key might serve.
 func DeriveKey(masterKey []byte) []byte {
 	mac := hmac.New(sha256.New, masterKey)
-	mac.Write([]byte("9router/audit-chain/v1"))
+	mac.Write([]byte("7router/audit-chain/v1"))
 	return mac.Sum(nil)
 }
 

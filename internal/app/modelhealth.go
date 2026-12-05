@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlers/media"
-	"9router/proxy/internal/modelhealth"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/media"
+	"7router/proxy/internal/modelhealth"
 )
 
 // startModelHealthScheduler starts the automatic model-health loop.

@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 func ForwardCodex(w http.ResponseWriter, req *Request) error {

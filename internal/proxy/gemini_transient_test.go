@@ -16,8 +16,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 func TestForwardGemini_TransportTimeout_IsRetryable(t *testing.T) {

@@ -703,7 +703,7 @@
       const a = document.createElement('a')
       const stamp = new Date().toISOString().replace(/[.:]/g, '-')
       a.href = url
-      a.download = `9router-backup-${stamp}.json`
+      a.download = `7router-backup-${stamp}.json`
       document.body.appendChild(a)
       a.click()
       setTimeout(() => {
@@ -934,7 +934,7 @@
             Default Database Location
           </div>
           <div class="font-mono text-xs text-text-main font-semibold">
-            ~/.9router/db/data.sqlite
+            ~/.7router/db/data.sqlite
           </div>
           <div class="text-[11px] text-text-muted pt-1">
             The Go server opens the configured SQLite database in WAL mode. DB_PATH or DATA_DIR may select a different location.
@@ -1220,7 +1220,7 @@
                 id="saml-issuer"
                 type="text"
                 bind:value={samlIssuer}
-                placeholder="https://9router.local"
+                placeholder="https://7router.local"
                 class="w-full px-3 py-1.5 rounded-lg bg-bg border border-border text-xs font-mono text-text-main"
               />
             </div>

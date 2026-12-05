@@ -18,7 +18,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // freePiStatsURL is the quota endpoint, derived per connection so a relayed or

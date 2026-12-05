@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // ExtractSimpleText extracts text from jsontext.Value (string or array[text]).
@@ -76,7 +76,7 @@ func convertUserContent(raw jsontext.Value) map[string]any {
 	return result
 }
 
-// cleanResponsesModel strips the request modifiers a 9router client may wrap a
+// cleanResponsesModel strips the request modifiers a 7router client may wrap a
 // model id in: the opencode provider prefix, and the "(level)" thinking
 // override. Neither is part of the wire id.
 func cleanResponsesModel(model string) string {

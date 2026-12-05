@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/proxy/oauth"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/translator"
 )
 
 // Client identifiers captured from the installed AutoClaw desktop client

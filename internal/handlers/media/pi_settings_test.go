@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 // piTestHome points the home directory at a scratch directory and empties the
@@ -62,10 +62,10 @@ func TestPiSettingsGet(t *testing.T) {
 		}
 	})
 
-	t.Run("an agent-scoped models.json is reported with its 9router state", func(t *testing.T) {
+	t.Run("an agent-scoped models.json is reported with its 7router state", func(t *testing.T) {
 		piTestHome(t)
 		piWriteConfig(t, filepath.Join(".pi", "agent", "models.json"),
-			`{"providers":{"9router":{"baseUrl":"http://localhost:20130/v1"}},"other":1}`)
+			`{"providers":{"7router":{"baseUrl":"http://localhost:20130/v1"}},"other":1}`)
 		rec := httptest.NewRecorder()
 		NewPiHandler(nil).HandleGet(rec, httptest.NewRequest(http.MethodGet, "/api/cli-tools/pi-settings", nil))
 
@@ -124,7 +124,7 @@ func TestPiSettingsPost(t *testing.T) {
 			t.Fatalf("written config is not JSON: %v\n%s", err, raw)
 		}
 		providers := config["providers"].(map[string]any)
-		block := providers["9router"].(map[string]any)
+		block := providers["7router"].(map[string]any)
 		if block["baseUrl"] != "http://localhost:20130/v1" {
 			t.Errorf("expected /v1 appended, got %v", block["baseUrl"])
 		}
@@ -142,7 +142,7 @@ func TestPiSettingsPost(t *testing.T) {
 		piTestHome(t)
 		piWriteConfig(t, filepath.Join(".pi", "agent", "models.json"), `{
 			"providers": {
-				"9router": {"baseUrl":"http://old:1/v1","apiKey":"sk-stored","api":"openai-responses","custom":"keep"},
+				"7router": {"baseUrl":"http://old:1/v1","apiKey":"sk-stored","api":"openai-responses","custom":"keep"},
 				"other": {"baseUrl":"http://elsewhere/v1"}
 			}
 		}`)
@@ -162,7 +162,7 @@ func TestPiSettingsPost(t *testing.T) {
 		if _, ok := providers["other"]; !ok {
 			t.Errorf("foreign provider block was dropped: %v", providers)
 		}
-		block := providers["9router"].(map[string]any)
+		block := providers["7router"].(map[string]any)
 		if block["baseUrl"] != "http://new:20130/v1" {
 			t.Errorf("baseUrl not updated: %v", block)
 		}
@@ -190,7 +190,7 @@ func TestPiSettingsPost(t *testing.T) {
 		if err := json.Unmarshal(raw, &config); err != nil {
 			t.Fatalf("parse: %v", err)
 		}
-		models := config["providers"].(map[string]any)["9router"].(map[string]any)["models"].([]any)
+		models := config["providers"].(map[string]any)["7router"].(map[string]any)["models"].([]any)
 		if len(models) != 3 {
 			t.Fatalf("expected every entry kept with upstream defaults, got %v", models)
 		}
@@ -224,7 +224,7 @@ func TestPiSettingsPost(t *testing.T) {
 		if err := json.Unmarshal(raw, &config); err != nil {
 			t.Fatalf("parse: %v", err)
 		}
-		if got := config["providers"].(map[string]any)["9router"].(map[string]any)["apiKey"]; got != "sk-active" {
+		if got := config["providers"].(map[string]any)["7router"].(map[string]any)["apiKey"]; got != "sk-active" {
 			t.Errorf("expected the active dashboard key, got %v", got)
 		}
 	})
@@ -235,7 +235,7 @@ func TestPiSettingsPostCaps(t *testing.T) {
 		piTestHome(t)
 		piWriteConfig(t, filepath.Join(".pi", "agent", "models.json"), `{
 			"providers": {
-				"9router": {"baseUrl":"http://x/v1","models":[{"id":"m1","name":"My Model","contextWindow":200000,"maxTokens":64000}]}
+				"7router": {"baseUrl":"http://x/v1","models":[{"id":"m1","name":"My Model","contextWindow":200000,"maxTokens":64000}]}
 			}
 		}`)
 		rec := httptest.NewRecorder()
@@ -245,7 +245,7 @@ func TestPiSettingsPostCaps(t *testing.T) {
 		raw, _ := os.ReadFile(piWrittenPath(t))
 		var config map[string]any
 		json.Unmarshal(raw, &config)
-		models := config["providers"].(map[string]any)["9router"].(map[string]any)["models"].([]any)
+		models := config["providers"].(map[string]any)["7router"].(map[string]any)["models"].([]any)
 		first := models[0].(map[string]any)
 		if first["name"] != "My Model" {
 			t.Errorf("hand-set name not preserved: %v", first)
@@ -261,7 +261,7 @@ func TestPiSettingsPostCaps(t *testing.T) {
 		raw, _ := os.ReadFile(piWrittenPath(t))
 		var config map[string]any
 		json.Unmarshal(raw, &config)
-		models := config["providers"].(map[string]any)["9router"].(map[string]any)["models"].([]any)
+		models := config["providers"].(map[string]any)["7router"].(map[string]any)["models"].([]any)
 		first := models[0].(map[string]any)
 		inp := first["input"].([]any)
 		if len(inp) != 2 {
@@ -288,7 +288,7 @@ func TestPiSettingsPostCaps(t *testing.T) {
 		raw, _ := os.ReadFile(piWrittenPath(t))
 		var config map[string]any
 		json.Unmarshal(raw, &config)
-		models := config["providers"].(map[string]any)["9router"].(map[string]any)["models"].([]any)
+		models := config["providers"].(map[string]any)["7router"].(map[string]any)["models"].([]any)
 		first := models[0].(map[string]any)
 		if _, ok := first["thinkingLevelMap"]; ok {
 			t.Errorf("empty map not dropped: %v", first)
@@ -304,7 +304,7 @@ func TestPiSettingsPostCaps(t *testing.T) {
 		raw, _ := os.ReadFile(piWrittenPath(t))
 		var config map[string]any
 		json.Unmarshal(raw, &config)
-		models := config["providers"].(map[string]any)["9router"].(map[string]any)["models"].([]any)
+		models := config["providers"].(map[string]any)["7router"].(map[string]any)["models"].([]any)
 		first := models[0].(map[string]any)
 		if _, ok := first["thinkingLevelMap"]; ok {
 			t.Errorf("expected thinkingLevelMap dropped, got %v", first["thinkingLevelMap"])
@@ -322,10 +322,10 @@ func TestPiSettingsDelete(t *testing.T) {
 		}
 	})
 
-	t.Run("only the 9router block is removed", func(t *testing.T) {
+	t.Run("only the 7router block is removed", func(t *testing.T) {
 		piTestHome(t)
 		path := piWriteConfig(t, filepath.Join(".pi", "models.json"),
-			`{"providers":{"9router":{"baseUrl":"http://x/v1"},"other":{"baseUrl":"http://y/v1"}}}`)
+			`{"providers":{"7router":{"baseUrl":"http://x/v1"},"other":{"baseUrl":"http://y/v1"}}}`)
 		rec := httptest.NewRecorder()
 		NewPiHandler(nil).HandleDelete(rec, httptest.NewRequest(http.MethodDelete, "/api/cli-tools/pi-settings", nil))
 
@@ -341,8 +341,8 @@ func TestPiSettingsDelete(t *testing.T) {
 			t.Fatalf("parse: %v", err)
 		}
 		providers := config["providers"].(map[string]any)
-		if _, ok := providers["9router"]; ok {
-			t.Errorf("9router block survived: %v", providers)
+		if _, ok := providers["7router"]; ok {
+			t.Errorf("7router block survived: %v", providers)
 		}
 		if _, ok := providers["other"]; !ok {
 			t.Errorf("foreign block was dropped: %v", providers)
@@ -352,7 +352,7 @@ func TestPiSettingsDelete(t *testing.T) {
 	t.Run("an emptied providers map is removed with the block", func(t *testing.T) {
 		piTestHome(t)
 		path := piWriteConfig(t, filepath.Join(".pi", "models.json"),
-			`{"providers":{"9router":{"baseUrl":"http://x/v1"}},"extra":true}`)
+			`{"providers":{"7router":{"baseUrl":"http://x/v1"}},"extra":true}`)
 		rec := httptest.NewRecorder()
 		NewPiHandler(nil).HandleDelete(rec, httptest.NewRequest(http.MethodDelete, "/api/cli-tools/pi-settings", nil))
 

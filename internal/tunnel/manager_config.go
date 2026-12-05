@@ -12,7 +12,7 @@ import (
 // by default, and a named-tunnel config sitting there would silently turn a
 // quick tunnel into something else.
 func writeQuickTunnelConfig() (string, func(), error) {
-	dir, err := os.MkdirTemp("", "9router-quick-tunnel-")
+	dir, err := os.MkdirTemp("", "7router-quick-tunnel-")
 	if err != nil {
 		return "", nil, fmt.Errorf("tunnel.writeQuickTunnelConfig: %w", err)
 	}

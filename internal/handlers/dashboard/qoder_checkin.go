@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"path/filepath"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/qodercheckin"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/qodercheckin"
 )
 
 // HandleGetQoderCheckins returns the last daily-credit check-in outcome per

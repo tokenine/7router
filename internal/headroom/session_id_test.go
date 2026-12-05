@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 func TestHeadroomClient_ForwardsSessionID(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 )
 
 const (

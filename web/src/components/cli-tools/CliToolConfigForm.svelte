@@ -88,7 +88,7 @@
   )
 
   let manualApiKey = $derived(
-    effectiveApiKey || (hasStoredApiKey ? 'stored-token' : apiKeys[0]?.key || 'your-9router-api-key')
+    effectiveApiKey || (hasStoredApiKey ? 'stored-token' : apiKeys[0]?.key || 'your-7router-api-key')
   )
 
   async function loadData() {
@@ -151,7 +151,7 @@
 
         model = cfg.model || ''
         if (toolId === 'pi') {
-          const prov = (cfg as any)?.providers?.['9router'] || {}
+          const prov = (cfg as any)?.providers?.['7router'] || {}
           piInitialEntries = Array.isArray(prov?.models) ? prov.models : []
         }
         if (cfg.tiers) {
@@ -430,7 +430,7 @@
               <input
                 type="password"
                 bind:value={customApiKey}
-                placeholder="sk-9router-..."
+                placeholder="sk-7router-..."
                 class="w-full mt-1.5 px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs text-text-main font-mono focus:outline-none focus:border-brand-500"
               />
             {/if}
@@ -441,7 +441,7 @@
             <input
               type="password"
               bind:value={customApiKey}
-              placeholder={hasStoredApiKey ? "Leave empty to keep saved token..." : "sk-9router-..."}
+              placeholder={hasStoredApiKey ? "Leave empty to keep saved token..." : "sk-7router-..."}
               class="w-full px-3 py-1.5 rounded-lg bg-surface-2 border border-border text-xs text-text-main font-mono focus:outline-none focus:border-brand-500"
             />
           {/if}

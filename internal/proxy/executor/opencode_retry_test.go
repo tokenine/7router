@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // The gate occasionally refuses a correctly-fingerprinted request and serves the

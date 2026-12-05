@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"9router/proxy/internal/service"
+	"7router/proxy/internal/service"
 )
 
 // State is what the menu renders. Four values, not two: §C5 forbids showing

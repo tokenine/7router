@@ -11,8 +11,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/schedule"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/schedule"
 )
 
 var (

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // The action is the last colon segment of the path suffix; a model id never

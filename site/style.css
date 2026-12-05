@@ -1,5 +1,5 @@
 /*
- * 9router-go project page.
+ * 7router-go project page.
  *
  * The palette is lifted from the dashboard's own tokens (web/src/index.css):
  * warm paper light theme, charcoal dark theme, terracotta brand. Reason: a
@@ -49,7 +49,7 @@
    The automatic media query is the default, and it stays. What is added is the
    same pair of values behind a class on <html>, which is the mechanism the
    dashboard already uses (`document.documentElement.classList.toggle('dark')`,
-   key `9router-theme` in web/src/components/TopBar.svelte). The wiki is a
+   key `7router-theme` in web/src/components/TopBar.svelte). The wiki is a
    hand-written static site with no framework, so it cannot reuse the component;
    it reuses the contract instead — one toggle, one storage key, one set of
    values. A reader who picks a theme in the dashboard and then opens the docs

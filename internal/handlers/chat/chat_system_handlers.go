@@ -1,12 +1,12 @@
 package chat
 
 import (
-	"9router/proxy/internal/changelogfrag"
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/changelogfrag"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/updater"
 	"fmt"
 	"io"
 	"net/http"
@@ -128,7 +128,7 @@ func (h *ChatHandler) HandleTriggerUpdate(w http.ResponseWriter, r *http.Request
 	if !info.HasUpdate {
 		handlerutil.WriteJSON(w, http.StatusOK, map[string]any{
 			"status":  "up_to_date",
-			"message": "9router-go is already on the latest version",
+			"message": "7router-go is already on the latest version",
 			"version": info.CurrentVersion,
 		})
 		return

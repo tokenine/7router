@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/service"
+	"7router/proxy/internal/service"
 )
 
 // TestDecideStop_SupervisedSendsNoToken is C3's positive half: the four
@@ -57,7 +57,7 @@ func TestDecideStop_CronFallsThrough(t *testing.T) {
 }
 
 // TestDecideStop_WindowsRunFallsThrough: windows-run has no supervisor (it
-// runs `9router-go start` at logon), so it behaves like cron and requires
+// runs `7router-go start` at logon), so it behaves like cron and requires
 // verified socket ownership rather than StopSupervised.
 func TestDecideStop_WindowsRunFallsThrough(t *testing.T) {
 	path, refusal := DecideStop(service.Info{Backend: service.BackendWindowsRun}, true, true)

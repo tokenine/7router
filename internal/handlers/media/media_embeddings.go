@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // HandleEmbeddings forwards /v1/embeddings requests to upstream providers.

@@ -7,8 +7,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 )
 
 // BatchHandler handles batch-related API endpoints.

@@ -15,7 +15,7 @@ export interface PruneUsageResult {
   carriedTokens?: number
   cutoff: string
 }
-// Typed API client for 9router-go Native Dashboard
+// Typed API client for 7router-go Native Dashboard
 
 export interface ProviderConnection {
   id: string
@@ -409,7 +409,7 @@ export interface Settings {
    */
   promptCacheEnabled?: boolean
   semanticCacheTTL?: number
-  // Prompt-cache window 9router pins on Claude head anchors: "5m" (default) or "1h".
+  // Prompt-cache window 7router pins on Claude head anchors: "5m" (default) or "1h".
   claudeCacheTtl?: '5m' | '1h'
   semanticCacheMaxEntries?: number
   autoUpdate?: boolean

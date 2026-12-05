@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/providers"
 )
 
 // TestFetchAntigravityProjectID_outcomes pins the classification that drives the

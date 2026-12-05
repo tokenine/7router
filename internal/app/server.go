@@ -13,21 +13,21 @@ import (
 
 	"go.uber.org/fx"
 
-	"9router/proxy/internal/acp/agy"
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlers/dashboard"
-	"9router/proxy/internal/headroom"
-	"9router/proxy/internal/minimaxcheckin"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/proxy/oauth"
-	"9router/proxy/internal/qodercheckin"
-	"9router/proxy/internal/schedule"
-	"9router/proxy/internal/shutdown"
-	"9router/proxy/internal/updater"
-	"9router/proxy/internal/uptime"
+	"7router/proxy/internal/acp/agy"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/dashboard"
+	"7router/proxy/internal/headroom"
+	"7router/proxy/internal/minimaxcheckin"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/qodercheckin"
+	"7router/proxy/internal/schedule"
+	"7router/proxy/internal/shutdown"
+	"7router/proxy/internal/updater"
+	"7router/proxy/internal/uptime"
 )
 
 // ServerModule provides *http.Server and manages its lifecycle and background tasks.
@@ -158,7 +158,7 @@ func ProvideServer(p ServerParams) *http.Server {
 			// before the server accepts traffic but after the database is up.
 			stopAudit = startAuditTrail(p.Repo)
 
-			log.Printf("9router-go Proxy (%s) starting on port %d", updater.CurrentVersion, p.Config.Port)
+			log.Printf("7router-go Proxy (%s) starting on port %d", updater.CurrentVersion, p.Config.Port)
 
 			go func() {
 				if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
@@ -166,7 +166,7 @@ func ProvideServer(p ServerParams) *http.Server {
 				}
 			}()
 
-			fmt.Fprintf(os.Stdout, "\n  🚀 9router-go Proxy (%s) on %s\n\n", updater.CurrentVersion, addr)
+			fmt.Fprintf(os.Stdout, "\n  🚀 7router-go Proxy (%s) on %s\n\n", updater.CurrentVersion, addr)
 			log.Printf("Server is ready to handle requests at %s", addr)
 			return nil
 		},

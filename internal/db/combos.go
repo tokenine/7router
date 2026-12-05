@@ -5,7 +5,7 @@ import (
 	json "encoding/json/v2"
 	"strings"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // comboColumns is the shared column list for every combos read.

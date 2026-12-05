@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/promptcache"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/promptcache"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/resilience"
 )
 
 // resilienceTestConfig is the minimal provider config the admit path reads.
@@ -232,7 +232,7 @@ func TestResilienceProxyKeySeparatesGates(t *testing.T) {
 // keeps working.
 func TestResilienceProxyKeyIgnoresHeaderOverrides(t *testing.T) {
 	cfg := resilienceTestConfig()
-	cfg.HeaderOverrides = map[string]string{"x-9router-proxy-pool": "legacy-pool"}
+	cfg.HeaderOverrides = map[string]string{"x-7router-proxy-pool": "legacy-pool"}
 	if got := resilienceProxyKey(cfg); got != "legacy-pool" {
 		t.Errorf("resilienceProxyKey(header spelling) = %q, want legacy-pool", got)
 	}
@@ -260,7 +260,7 @@ func TestGetProviderConfigStampsProxyPool(t *testing.T) {
 		t.Errorf("ProxyPoolID = %q, want pool-abc", cfg.ProxyPoolID)
 	}
 	// The stamp must not leak into the headers the request sends upstream.
-	if _, ok := cfg.HeaderOverrides["x-9router-proxy-pool"]; ok {
+	if _, ok := cfg.HeaderOverrides["x-7router-proxy-pool"]; ok {
 		t.Error("the pool id must not be written into HeaderOverrides — that map is forwarded upstream")
 	}
 	// A direct connection keeps the empty stamp, which keys as "direct".

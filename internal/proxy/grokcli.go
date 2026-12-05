@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/kiroidentity"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/kiroidentity"
 )
 
 func setAuth(headers map[string]string, cfg *providers.ProviderConfig, apiKey string) {

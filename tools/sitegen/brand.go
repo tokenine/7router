@@ -1,6 +1,6 @@
 package main
 
-// brandMarkPNG is the 9router-go brand mark - the orange plate with the white
+// brandMarkPNG is the 7router-go brand mark - the orange plate with the white
 // "9r GO" wordmark - as a PNG data URI, generated from the same 512px source
 // that produces web/public/favicon.svg and the PWA icons. The site generator
 // inlines it (as the tab favicon and as every inline wordmark glyph) instead of

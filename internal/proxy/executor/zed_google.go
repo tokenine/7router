@@ -14,9 +14,9 @@ import (
 	"io"
 	"net/http"
 
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // zedGeminiStream translates a Zed google stream into OpenAI chat SSE.

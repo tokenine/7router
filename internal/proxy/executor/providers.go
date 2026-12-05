@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // jsonErrorBody renders an error payload as JSON.

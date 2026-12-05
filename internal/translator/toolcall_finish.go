@@ -3,7 +3,7 @@ package translator
 import (
 	"bytes"
 
-	"9router/proxy/internal/fastjson"
+	"7router/proxy/internal/fastjson"
 )
 
 // NormalizeToolCallFinish repairs a non-streaming (unary) OpenAI chat-completion

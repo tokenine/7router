@@ -166,7 +166,7 @@ var antigravityUpstreamModelIDs = map[string]string{
 // backend expects, applying the registry's upstreamModelId column.
 //
 // The parenthesised effort the registry carries ("gemini-3.8-flash-high(high)")
-// is 9router's own thinking notation, not a Google model id, and it is stripped
+// is 7router's own thinking notation, not a Google model id, and it is stripped
 // before the id reaches the wire — exactly as upstream's chatCore does with
 // stripThinkingSuffix(upstreamModel) on both the passthrough and the
 // translateRequest branch. Cloud Code answers 404 NOT_FOUND for every

@@ -903,7 +903,7 @@
       })
       if (res.key) {
         newlyCreatedKey = res.key
-        localStorage.setItem('9router_key', res.key)
+        localStorage.setItem('7router_key', res.key)
 
         // POST /api/keys only mints the row — it accepts no policy fields — so a
         // preset key is minted and then issued the policy its preset names. The
@@ -994,7 +994,7 @@
       bulkKeyResults = created
       // The last key minted is the one the snippets and the session use, so a
       // batch leaves the dashboard pointed at a credential that exists.
-      localStorage.setItem('9router_key', created[created.length - 1].key)
+      localStorage.setItem('7router_key', created[created.length - 1].key)
       bulkKeyText = ''
       await loadStatus()
       onRefresh?.()
@@ -1014,7 +1014,7 @@
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = '9router-api-keys.txt'
+    a.download = '7router-api-keys.txt'
     a.click()
     URL.revokeObjectURL(url)
   }

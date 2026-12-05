@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 const kiroCRTestSSE = `data: {"type":"response.output_text.delta","delta":"hello"}

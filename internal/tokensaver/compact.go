@@ -47,7 +47,7 @@ type CompactContextResult struct {
 }
 
 // EstimateTokens calculates a fast, conservative token estimate for request content.
-// Consistent with 9router tokensaver standard (~4 chars per token).
+// Consistent with 7router tokensaver standard (~4 chars per token).
 func EstimateTokens(b []byte) int {
 	if len(b) == 0 {
 		return 0

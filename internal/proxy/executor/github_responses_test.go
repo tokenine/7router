@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 const responsesSSE = `data: {"type":"response.created","response":{"id":"resp_1","model":"gpt-6.1-terra"}}

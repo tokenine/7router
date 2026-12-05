@@ -11,7 +11,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // pplxEvent is one decoded event of Perplexity's stream.

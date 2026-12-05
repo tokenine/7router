@@ -10,23 +10,23 @@ import (
 	"path/filepath"
 	"strings"
 
-	"9router/proxy/internal/atomicfile"
+	"7router/proxy/internal/atomicfile"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 )
 
 // Pi settings API. Port of upstream
 // `src/app/api/cli-tools/pi-settings/route.js`, including the POST merge that
-// commit 342ecb0d fixed there: previously saved fields of the 9router block
+// commit 342ecb0d fixed there: previously saved fields of the 7router block
 // (a stored key, a custom `api`) survive an apply instead of being dropped.
 //
 // The config is the pi coding agent's models.json, read and rewritten whole;
 // everything else in the file belongs to pi or the user and is preserved.
 
-const piProviderName = "9router"
+const piProviderName = "7router"
 
 // PiHandler serves the pi settings API. repo backs the API-key fallback for a
 // caller that sends none.
@@ -97,7 +97,7 @@ func readPiConfig() map[string]any {
 }
 
 // piHas9RouterConfig reports whether any provider block points at a local
-// 9router: the named block with a baseUrl, or any block carrying one of the
+// 7router: the named block with a baseUrl, or any block carrying one of the
 // two default gateway ports (20128 upstream's, 20130 this gateway's).
 func piHas9RouterConfig(config map[string]any) bool {
 	providers, _ := config["providers"].(map[string]any)
@@ -147,7 +147,7 @@ type piSettingsRequest struct {
 	Models  []any  `json:"models"`
 }
 
-// HandlePost serves POST /api/cli-tools/pi-settings — writes the 9router
+// HandlePost serves POST /api/cli-tools/pi-settings — writes the 7router
 // provider block into models.json, merging over the previously saved one.
 func (h *PiHandler) HandlePost(w http.ResponseWriter, r *http.Request) {
 	var req piSettingsRequest
@@ -208,7 +208,7 @@ func (h *PiHandler) HandlePost(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// HandleDelete serves DELETE /api/cli-tools/pi-settings — removes the 9router
+// HandleDelete serves DELETE /api/cli-tools/pi-settings — removes the 7router
 // block and leaves every other provider untouched.
 func (h *PiHandler) HandleDelete(w http.ResponseWriter, r *http.Request) {
 	configPath := resolvePiModelsPath()

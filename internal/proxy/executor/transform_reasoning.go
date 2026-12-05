@@ -121,7 +121,7 @@ func InjectReasoningContent(body []byte, provider string) []byte {
 
 	changed := false
 	if provider == "deepseek" {
-		// The -max/-none catalog ids are 9router's own aliases, not wire ids;
+		// The -max/-none catalog ids are 7router's own aliases, not wire ids;
 		// resolve them to the base model with their thinking toggle/effort
 		// attached so the injection below runs against the id the API serves.
 		changed = applyDeepSeekV4ProAlias(reqMap, modelLower)

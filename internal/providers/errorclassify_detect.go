@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/errclass"
+	"7router/proxy/internal/errclass"
 )
 
 // quotaExhaustedPatterns mirror the upstream classify429 QUOTA_EXHAUSTED_PATTERNS

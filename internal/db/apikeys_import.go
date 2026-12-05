@@ -12,8 +12,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/keikey"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/keikey"
+	"7router/proxy/internal/models"
 )
 
 // ErrApiKeyImportConflict reports an import that cannot be applied without

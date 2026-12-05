@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/atomicfile"
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/proc"
+	"7router/proxy/internal/atomicfile"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/proc"
 )
 
 // StartupTimeout is how long start waits for the proxy to stay up.

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/kiroidentity"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/kiroidentity"
 )
 
 // Upstream tries the Amazon surfaces before the Kiro IDE gateway

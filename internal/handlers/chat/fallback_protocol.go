@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/translator"
 )
 
 // requestDeadlineBody is the JSON body that travels with a 504 caused by the

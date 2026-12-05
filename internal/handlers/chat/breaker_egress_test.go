@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/resilience"
 )
 
 // poolConfig returns a config that routes through the named proxy pool. The

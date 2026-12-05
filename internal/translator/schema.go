@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // cleanGeminiSchema recursively removes JSON Schema Draft 7/8 keywords

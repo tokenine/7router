@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // geminiAPIError is the bare Google RPC envelope a Gemini SDK client decodes as

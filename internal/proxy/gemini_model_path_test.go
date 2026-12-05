@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // TestForwardGeminiModelStaysOneSegment pins the boundary with a benign

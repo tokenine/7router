@@ -5,7 +5,7 @@ package bootfx
 import (
 	"context"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"fmt"
 	"io"
 	"net/http"

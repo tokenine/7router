@@ -10,9 +10,9 @@ import (
 
 	"modernc.org/sqlite"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/models"
 )
 
 // settingsRowReads counts how many times one request paid for the settings row.

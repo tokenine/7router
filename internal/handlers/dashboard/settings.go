@@ -13,11 +13,11 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/thinking"
 )
 
 // Dashboard client headers, matching the Next dashboard settings/database route.

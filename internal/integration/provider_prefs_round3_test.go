@@ -9,7 +9,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // imageBody is a chat request whose current turn carries an image, which is

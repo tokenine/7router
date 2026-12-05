@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"time"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/daemon"
-	"9router/proxy/internal/service"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/daemon"
+	"7router/proxy/internal/service"
 )
 
 // Gather reads the facts the state machine needs. One function so the tray

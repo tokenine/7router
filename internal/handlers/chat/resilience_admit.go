@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // Provider-level admission control helpers.
@@ -140,7 +140,7 @@ func resilienceProxyKey(cfg *providers.ProviderConfig) string {
 		return cfg.ProxyPoolID
 	}
 	if cfg.HeaderOverrides != nil {
-		for _, k := range []string{"x-9router-proxy-pool", "X-9Router-Proxy-Pool"} {
+		for _, k := range []string{"x-7router-proxy-pool", "X-9Router-Proxy-Pool"} {
 			if v, ok := cfg.HeaderOverrides[k]; ok && v != "" {
 				return v
 			}

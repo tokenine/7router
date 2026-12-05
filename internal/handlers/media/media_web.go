@@ -10,9 +10,9 @@ import (
 	"net/url"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // defaultWebSearchModel returns "search-combo" if available, then any webSearch combo, then falls back to tavily/search.

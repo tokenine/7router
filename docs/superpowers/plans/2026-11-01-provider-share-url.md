@@ -25,7 +25,7 @@ Parameters: `prov`, `url`, `api`, `models` (`auto`/`ask`/`none`/id list), `prefi
 ## Review Focus
 1. **Credential leakage.** A key in a query string lands in access logs. The design puts it in the fragment; a reviewer must reject any refactor that moves it.
 2. **Silent overwrite.** A link whose `baseUrl` differs from a node already on the receiver must not rewrite the live node without asking.
-3. **Route 404 trap.** `/v1/add` registered only in the test table returns 404 on the real binary (the `9router-go-dashboard-route-two-tables` class of bug).
+3. **Route 404 trap.** `/v1/add` registered only in the test table returns 404 on the real binary (the `7router-go-dashboard-route-two-tables` class of bug).
 4. **Fragment loss across login.** A receiver without a session loses the fragment on the `/login` redirect unless it is stashed and restored.
 5. **`authType` correctness.** A compatible node stores `authType: "compatible"`. Sending `"apikey"` sends the row down the wrong probe path.
 
@@ -123,7 +123,7 @@ Expected: PASS
 
 ```bash
 make build
-./bin/9router-go &  # or make dev
+./bin/7router-go &  # or make dev
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:20130/v1/add   # expect 200
 curl -s http://127.0.0.1:20130/v1/add | head -c 80                        # expect <!doctype html>
 ```
@@ -513,7 +513,7 @@ let pendingAddLink = $state<ProviderShareLink | null>(
 
 ```ts
 if (typeof window !== 'undefined' && pendingAddLink) {
-  sessionStorage.setItem('9router_pending_add', window.location.hash)
+  sessionStorage.setItem('7router_pending_add', window.location.hash)
 }
 ```
 
@@ -521,12 +521,12 @@ Restore it on any mount, before the auth check resolves:
 
 ```ts
 onMount(() => {
-  const stashed = sessionStorage.getItem('9router_pending_add')
+  const stashed = sessionStorage.getItem('7router_pending_add')
   if (stashed && !pendingAddLink) {
     const parsed = parseProviderShareHash(stashed)
     if (parsed) pendingAddLink = parsed
   }
-  sessionStorage.removeItem('9router_pending_add')
+  sessionStorage.removeItem('7router_pending_add')
   …
 })
 ```

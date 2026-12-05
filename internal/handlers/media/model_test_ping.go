@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // The dashboard's per-model Test button pings a model through the same endpoint

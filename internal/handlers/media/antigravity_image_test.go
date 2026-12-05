@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 func TestHandleImage_Antigravity(t *testing.T) {

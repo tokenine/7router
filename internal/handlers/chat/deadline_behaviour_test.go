@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // A hung upstream must be cut and reported as 504, not left to hold the client

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/pricing"
 )
 
 // Price and lane are two different questions that share a vocabulary, and

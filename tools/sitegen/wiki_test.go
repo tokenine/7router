@@ -413,7 +413,7 @@ func TestTeamPageCreditsEveryContributor(t *testing.T) {
 
 // The theme switcher is the wiki's first hand-written control that persists a
 // choice, so its contract is the same one the dashboard's toggle already keeps:
-// a light/dark class on <html>, and the "9router-theme" key in localStorage.
+// a light/dark class on <html>, and the "7router-theme" key in localStorage.
 // A second key or a second class name would mean a reader's choice applies in
 // one surface and is silently ignored in the other.
 func TestThemeSwitcherUsesTheDashboardContract(t *testing.T) {
@@ -439,7 +439,7 @@ func TestThemeSwitcherUsesTheDashboardContract(t *testing.T) {
 
 	// The stored value must be applied before the first paint, in <head>.
 	headScript := wikiTemplate[:strings.Index(wikiTemplate, "<body")]
-	if !strings.Contains(headScript, `localStorage.getItem("9router-theme")`) {
+	if !strings.Contains(headScript, `localStorage.getItem("7router-theme")`) {
 		t.Error("the head does not read the stored theme, so a dark reader gets a light flash on load")
 	}
 	if !strings.Contains(headScript, `classList.toggle("dark"`) {
@@ -447,7 +447,7 @@ func TestThemeSwitcherUsesTheDashboardContract(t *testing.T) {
 	}
 	// The click handler must use the same key, or the choice never comes back.
 	body := wikiTemplate[strings.Index(wikiTemplate, "<body"):]
-	if !strings.Contains(body, `localStorage.setItem("9router-theme", next)`) {
+	if !strings.Contains(body, `localStorage.setItem("7router-theme", next)`) {
 		t.Error("the toggle does not store its choice under the dashboard's key")
 	}
 	// One toggle, in the bar, at every width. It used to be two — a bar copy and
@@ -489,7 +489,7 @@ func TestNoDuplicateProjectLinkInTheArticle(t *testing.T) {
 	if strings.Contains(wikiTemplate, "wiki-back") {
 		t.Error("the article carries its own back-to-project link; the wordmark already does this")
 	}
-	if strings.Contains(wikiTemplate, "9router-go project") {
+	if strings.Contains(wikiTemplate, "7router-go project") {
 		t.Error("the article still names the project page in a link label")
 	}
 	// The wordmark must remain the way back, or removing the article link leaves
@@ -1153,7 +1153,7 @@ func TestHeadingsIgnoresFencedCode(t *testing.T) {
 		"",
 		"```bash",
 		"# a comment inside a sample script",
-		"PORT=20129 ./9router-go",
+		"PORT=20129 ./7router-go",
 		"```",
 		"",
 		"## Another Real Heading",

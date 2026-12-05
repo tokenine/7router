@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func newTestLimiter(now *time.Time) *PerModelRateLimiter {

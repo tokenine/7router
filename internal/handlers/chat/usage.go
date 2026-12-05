@@ -8,15 +8,15 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/detection"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/observ"
-	"9router/proxy/internal/pricing"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/detection"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/observ"
+	"7router/proxy/internal/pricing"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/usagetracker"
 )
 
 // shouldLogRequestDetail reports whether a request detail row may be written.

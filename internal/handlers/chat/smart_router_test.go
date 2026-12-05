@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // upstream f3f86fdd parity: tests/unit/combo-smart-router.test.js covers

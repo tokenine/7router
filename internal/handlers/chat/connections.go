@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // CredentialFallbacks maps search/tool providers to the primary chat provider whose API key can be reused.

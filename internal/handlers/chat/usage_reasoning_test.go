@@ -5,8 +5,8 @@ import (
 	json "encoding/json/v2"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/translator"
 )
 
 // TestUsageHistoryStoresReasoningTokens covers the stored token JSON: the

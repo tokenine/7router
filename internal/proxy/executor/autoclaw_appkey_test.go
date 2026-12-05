@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 // TestAutoclawExecutorSignsWithOperatorSuppliedAppKey pins that the request

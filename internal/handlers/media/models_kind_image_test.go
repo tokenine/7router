@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/chat"
 )
 
 // The image kind listing must emit ids the generation endpoint can resolve.

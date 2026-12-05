@@ -6,11 +6,11 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/analyticsrange"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/keikey"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/analyticsrange"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/keikey"
+	"7router/proxy/internal/models"
 )
 
 // Usage per client API key.

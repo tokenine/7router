@@ -1,6 +1,6 @@
 # Evidence — PR #805 (API key quotas, context ceiling, spend per client key)
 
-Recorded from real `9router-go` binaries on ports 20198 and 20199 with temporary
+Recorded from real `7router-go` binaries on ports 20198 and 20199 with temporary
 `DATA_DIR`s, not from a unit test or a component harness. Date: 2026-11-02.
 
 The **before** shots come from a worktree at `luqman/main` (`7f155d7`), the

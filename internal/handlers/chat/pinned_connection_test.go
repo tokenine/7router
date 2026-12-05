@@ -5,7 +5,7 @@ import (
 
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // A client-pinned connection must not serve a request when the dashboard has

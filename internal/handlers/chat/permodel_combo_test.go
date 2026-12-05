@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // A per-model cap must bind on the COMBO path, not only on the single-provider

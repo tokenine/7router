@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/analyticsrange"
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/analyticsrange"
+	"7router/proxy/internal/pricing"
 )
 
 // InsertCompressionAnalytics inserts a telemetry record of a compression run.

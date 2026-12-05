@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // fakeFreePiAuth is a stand-in for api.freepi.ai's auth surface. It records

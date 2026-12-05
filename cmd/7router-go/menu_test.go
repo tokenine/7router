@@ -12,7 +12,7 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"9router/proxy/internal/daemon"
+	"7router/proxy/internal/daemon"
 )
 
 func TestParseChoice(t *testing.T) {

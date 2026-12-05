@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // TestMain points the free-pi client-version refresh at a closed port for the

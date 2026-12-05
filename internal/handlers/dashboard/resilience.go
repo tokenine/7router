@@ -3,8 +3,8 @@ package dashboard
 import (
 	"net/http"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/resilience"
 )
 
 // Provider-level resilience status for the dashboard.

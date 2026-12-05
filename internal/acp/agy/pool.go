@@ -81,7 +81,7 @@ func poolEnabled() bool {
 // (credKey) so a rotated token pair replaces the worker instead of silently
 // reusing a stale one.
 func poolConfig(opts TurnOptions, bin string) string {
-	root, _ := lo.Coalesce(opts.AccountRoot, filepath.Join(os.TempDir(), "9router-agy-acp-default"))
+	root, _ := lo.Coalesce(opts.AccountRoot, filepath.Join(os.TempDir(), "7router-agy-acp-default"))
 	return strings.Join([]string{root, bin, strings.ToLower(opts.PermissionMode), strings.Join(opts.ExtraEnv, "\x00")}, "\x00")
 }
 
@@ -101,7 +101,7 @@ type lease struct {
 // acquire returns a warm worker for opts, spawning one when none is idle.
 // The returned lease holds the entry exclusively until release.
 func (p *Pool) acquire(ctx context.Context, opts TurnOptions, bin, canonical string) (*lease, error) {
-	root, _ := lo.Coalesce(opts.AccountRoot, filepath.Join(os.TempDir(), "9router-agy-acp-default"))
+	root, _ := lo.Coalesce(opts.AccountRoot, filepath.Join(os.TempDir(), "7router-agy-acp-default"))
 	dir, err := NewAccountDir(root)
 	if err != nil {
 		return nil, err
@@ -186,7 +186,7 @@ func (p *Pool) spawn(ctx context.Context, e *poolEntry, opts TurnOptions, bin st
 	}
 	if _, err := client.Call(hctx, "initialize", map[string]any{
 		"protocolVersion":    1,
-		"clientInfo":         map[string]any{"name": "9router", "version": "1.0"},
+		"clientInfo":         map[string]any{"name": "7router", "version": "1.0"},
 		"clientCapabilities": map[string]any{},
 	}); err != nil {
 		client.Close()

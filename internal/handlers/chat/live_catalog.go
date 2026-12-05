@@ -10,10 +10,10 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // Live model discovery for /v1/models, ported from the upstream

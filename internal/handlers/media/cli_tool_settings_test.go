@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/clientconfig"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	chathandlers "9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/clientconfig"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	chathandlers "7router/proxy/internal/handlers/chat"
 )
 
 // The nine adapters were merged into internal/clientconfig but nothing served
@@ -398,7 +398,7 @@ func TestCLIToolPostResolvesMissingKeyToTheFirstActiveKey(t *testing.T) {
 		{name: "crush writes the active key", id: "crush", body: `{"baseUrl":"http://x"}`, want: "sk-active"},
 		{name: "opencode writes the active key", id: "opencode", body: `{"baseUrl":"http://x"}`, want: "sk-active"},
 		{name: "kilo writes the active key", id: "kilo", body: `{"baseUrl":"http://x"}`, want: "sk-active"},
-		{name: "the placeholder is replaced", id: "crush", body: `{"baseUrl":"http://x","apiKey":"sk_9router"}`, want: "sk-active"},
+		{name: "the placeholder is replaced", id: "crush", body: `{"baseUrl":"http://x","apiKey":"sk_7router"}`, want: "sk-active"},
 		{name: "a caller key wins", id: "crush", body: `{"baseUrl":"http://x","apiKey":"sk-caller"}`, want: "sk-caller"},
 		{name: "droid writes the active key", id: "droid", body: `{"baseUrl":"http://x","model":"m1"}`, seed: "{\n  \"keepMe\": \"yes\"\n}\n", want: "sk-active"},
 	}
@@ -443,7 +443,7 @@ func TestCLIToolPostResolvesMissingKeyToTheFirstActiveKey(t *testing.T) {
 			if !strings.Contains(written, tt.want) {
 				t.Fatalf("%s config does not carry %q:\n%s", tt.id, tt.want, written)
 			}
-			if strings.Contains(written, "sk_9router") || strings.Contains(written, "sk-inactive") {
+			if strings.Contains(written, "sk_7router") || strings.Contains(written, "sk-inactive") {
 				t.Fatalf("%s config carries a placeholder or inactive key:\n%s", tt.id, written)
 			}
 			if strings.Contains(rec.Body.String(), tt.want) {
@@ -492,7 +492,7 @@ func TestCLIToolPostWithoutAnyKeyStillApplies(t *testing.T) {
 		t.Fatalf("status = %d, want 200: %s", rec.Code, rec.Body.String())
 	}
 	for _, p := range cliKeyWrittenFiles(t, home, "crush") {
-		if strings.Contains(p, "sk_9router") {
+		if strings.Contains(p, "sk_7router") {
 			t.Fatalf("placeholder written with no key available:\n%s", p)
 		}
 	}

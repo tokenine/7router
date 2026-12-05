@@ -3,7 +3,7 @@ package executor
 import (
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // Qoder Teams is a third deployment beside qoder and qoder-cn: its own

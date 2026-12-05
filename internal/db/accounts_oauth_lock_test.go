@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // The escalating lockout ladder parks a banned account longer with each

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 	"os"
 )
 

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 func testUsageConn(provider, authType string) *models.ProviderConnection {

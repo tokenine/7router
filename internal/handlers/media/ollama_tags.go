@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // Ollama client model discovery: GET /api/tags.

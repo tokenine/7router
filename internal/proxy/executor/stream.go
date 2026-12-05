@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // ---- Codex Responses API SSE → Chat SSE ----

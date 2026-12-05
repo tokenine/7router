@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func TestHandleSystemone_FieldsPayload(t *testing.T) {

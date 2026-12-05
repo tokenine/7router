@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"9router/proxy/internal/atomicfile"
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/atomicfile"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/constants"
 )
 
 // cliAuthSalt mirrors upstream's CLI_TOKEN_SALT ("9r-cli-auth") in

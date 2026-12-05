@@ -10,8 +10,8 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // Upstream calls for the free-pi device flow, split out from the HTTP handlers

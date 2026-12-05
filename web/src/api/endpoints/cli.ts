@@ -17,7 +17,7 @@ const cliEndpoints = {
     request<HermesSettingsResponse>(
       `/api/cli-tools/hermes-settings${profile ? `?profile=${encodeURIComponent(profile)}` : ''}`
     ),
-  // `applyToAll` carries the endpoint to every 9router-wired profile; the
+  // `applyToAll` carries the endpoint to every 7router-wired profile; the
   // client splits it out because the two shapes share one endpoint.
   applyHermesSettings: (payload: HermesApplyPayload) =>
     request<HermesApplyResponse>('/api/cli-tools/hermes-settings', {

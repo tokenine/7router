@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/translator"
 )
 
 // applyJailbreak is the injection boundary for every chat request. These tests

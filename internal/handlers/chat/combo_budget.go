@@ -5,7 +5,7 @@ import (
 
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // ComboBudgetCalls is the ceiling on how many requests a combo may serve

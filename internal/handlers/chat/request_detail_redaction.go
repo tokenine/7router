@@ -7,8 +7,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/guardrails"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/guardrails"
 )
 
 // storedSecretEngine masks credential-shaped strings in a request-detail

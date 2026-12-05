@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // TestCreateApiKeyAcceptsTheCeilings proves a key can be bounded at the moment

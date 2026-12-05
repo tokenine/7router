@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/middleware"
 )
 
 // Provider-node capacity limits (docs/provider-limits-plan.md, PR4).

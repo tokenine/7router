@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/codexquota"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/schedule"
+	"7router/proxy/internal/codexquota"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/schedule"
 )
 
 // newReactiveAdapterEnv boots a real ChatHandler over a temporary SQLite

@@ -10,10 +10,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 func ForwardKiro(w http.ResponseWriter, req *Request) error {
@@ -158,7 +158,7 @@ func kiroUpstreamBody(req *Request) ([]byte, error) {
 	if _, after, ok := strings.Cut(model, "/"); ok {
 		model = after
 	}
-	// -thinking / -agentic are 9router fictions, stripped before upstream.
+	// -thinking / -agentic are 7router fictions, stripped before upstream.
 	model = strings.TrimSuffix(model, "-thinking")
 	model = strings.TrimSuffix(model, "-agentic")
 	if idx := strings.IndexByte(model, '('); idx > 0 {

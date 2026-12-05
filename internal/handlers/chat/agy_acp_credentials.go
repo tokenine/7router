@@ -7,9 +7,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // resolveACPCredentials returns the OAuth token pair an agy-acp turn should

@@ -23,7 +23,7 @@ Shows where your data lives and lets you move it in and out.
 
 | Field | What it is |
 |---|---|
-| Database location | Shown for reference: `~/.9router/db/data.sqlite`. Change it with `DATA_DIR` or `DB_PATH` — see [CLI](cli.html) |
+| Database location | Shown for reference: `~/.7router/db/data.sqlite`. Change it with `DATA_DIR` or `DB_PATH` — see [CLI](cli.html) |
 
 Two buttons:
 
@@ -206,7 +206,7 @@ set that body, so a page on another origin cannot stop your gateway. It answers
 Where a supervisor will bring the process back (systemd user unit, launchd,
 OpenRC, runit — and only when it is actually running), the endpoint asks for a
 graceful stop and lets the supervisor start it again. Everywhere else — cron,
-the Windows logon entry, a bare `9router-go start`, Docker — it restarts itself
+the Windows logon entry, a bare `7router-go start`, Docker — it restarts itself
 in place. In-flight streams do not survive either path; use the plain Shutdown
 button when you want the drain first.
 
@@ -291,7 +291,7 @@ Rename the product for anyone you share the dashboard with.
 
 | Field | Notes |
 |---|---|
-| Application name | Shown in the sidebar. Leave blank for `9router-go` |
+| Application name | Shown in the sidebar. Leave blank for `7router-go` |
 | Application description | Up to 200 characters |
 | Tagline | Up to 80 characters, shown beneath the app name on the login screen |
 | Logo URL | An HTTPS URL, or a local absolute path such as `/logo.png` |

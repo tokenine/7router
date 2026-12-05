@@ -228,7 +228,7 @@ func TestOmpWritesModelLimitsEntry(t *testing.T) {
 	// omp merges into an existing providers table; the YAML patcher splices
 	// into a document, so the file starts from the shape a previous connect
 	// (or the client itself) leaves behind.
-	writeFixture(t, path, "providers:\n  \"9router\":\n    baseUrl: http://old\n")
+	writeFixture(t, path, "providers:\n  \"7router\":\n    baseUrl: http://old\n")
 	opts := Options{
 		Home: home, BaseURL: "http://h:1", APIKey: "k", Model: "glm/glm-5.3",
 		ModelLimits: map[string]ModelLimits{"glm/glm-5.3": {ContextWindow: 200000, MaxOutput: 32000}},
@@ -254,7 +254,7 @@ func TestOmpWritesModelLimitsEntry(t *testing.T) {
 func TestOmpWithoutLimitsFallsBackToDefaults(t *testing.T) {
 	home := t.TempDir()
 	path := ompPaths(home).Files[0].Path
-	writeFixture(t, path, "providers:\n  \"9router\":\n    baseUrl: http://old\n")
+	writeFixture(t, path, "providers:\n  \"7router\":\n    baseUrl: http://old\n")
 	if _, err := newOmpAdapter().Apply(Options{Home: home, BaseURL: "http://h:1", APIKey: "k", Model: "m"}); err != nil {
 		t.Fatalf("Apply: %v", err)
 	}

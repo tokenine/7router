@@ -18,9 +18,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy/executor"
 )
 
 const maxFreebuffBodyBytes = 1 << 20

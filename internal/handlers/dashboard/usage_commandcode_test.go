@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 func stubCommandCodeAPI(t *testing.T, handler http.HandlerFunc) *httptest.Server {

@@ -18,7 +18,7 @@ import (
 	"github.com/beevik/etree"
 	dsig "github.com/russellhaering/goxmldsig"
 
-	"9router/proxy/internal/auth"
+	"7router/proxy/internal/auth"
 )
 
 // testSAMLIdP mints a certificate and signs assertions with it, so the

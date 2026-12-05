@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // providerConnectionColumns is the single column list every connection read

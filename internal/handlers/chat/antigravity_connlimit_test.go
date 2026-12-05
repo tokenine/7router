@@ -1,7 +1,7 @@
 package chat
 
 import (
-	"9router/proxy/internal/connlimit"
+	"7router/proxy/internal/connlimit"
 	"context"
 	"net/http"
 	"testing"

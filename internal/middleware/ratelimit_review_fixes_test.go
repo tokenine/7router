@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // TestAcquireLeavesQueueOnContextCancel is the regression for the reviewer's

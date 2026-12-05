@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/resilience"
 )
 
 // loggedStalledLoop reports whether entries contain the guard's warning for

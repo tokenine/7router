@@ -7,7 +7,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // The deepseek rewrite chains must serialize deterministically end to end, or

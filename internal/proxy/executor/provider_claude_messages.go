@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 func EnsureClaudeMessages(body []byte, model string) []byte {

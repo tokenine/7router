@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // GrokCliImportItem represents one item in a bulk import payload (supporting snake_case and camelCase).

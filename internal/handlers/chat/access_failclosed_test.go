@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/models"
 )
 
 // errorEnvelope is the OpenAI-style error body the access gate writes.

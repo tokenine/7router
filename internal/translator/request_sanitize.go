@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // SanitizeClaudePassthrough drops foreign server_tool_use blocks that would poison Claude history.
@@ -35,7 +35,7 @@ var claudeToolIDPattern = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
 // SanitizeClaudeToolID rewrites an id to the Messages API alphabet.
 //
 // A tool call that came from another upstream — Codex, DeepSeek, Gemini, a
-// custom node — can carry '.', ':', '/' or spaces in its id. 9router used to
+// custom node — can carry '.', ':', '/' or spaces in its id. 7router used to
 // forward that id verbatim when translating the answer to Claude, the client
 // stored it in its transcript, and every later turn routed to Anthropic was
 // rejected with 400 until the turn aged out. The rewrite is deterministic

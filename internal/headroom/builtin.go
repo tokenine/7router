@@ -6,7 +6,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/tokensaver"
+	"7router/proxy/internal/tokensaver"
 )
 
 // The built-in engine implements the /v1/compress contract in-process, so the

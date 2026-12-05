@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // selfExecutable resolves the binary this process runs, so the tests can point
@@ -97,7 +97,7 @@ func PerformSelfUpdate(downloadURL, expectedSHA256 string) error {
 
 	// Create temporary binary file in the target directory
 	dir := filepath.Dir(execPath)
-	tmpFile, err := os.CreateTemp(dir, ".9router-go-update-*.tmp")
+	tmpFile, err := os.CreateTemp(dir, ".7router-go-update-*.tmp")
 	if err != nil {
 		return fmt.Errorf("create temp file: %w", err)
 	}
@@ -234,7 +234,7 @@ func scoreArchiveEntry(name string, content []byte) int {
 	low := strings.ToLower(name)
 
 	// Prefer entries containing the project name over generic files
-	if strings.Contains(low, "9router-go") || strings.Contains(low, "9router_go") {
+	if strings.Contains(low, "7router-go") || strings.Contains(low, "7router_go") {
 		score += 10
 	}
 

@@ -4,10 +4,10 @@ import (
 	json "encoding/json/v2"
 	"slices"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 // codexAccountServesModel reports whether a codex connection can serve model.

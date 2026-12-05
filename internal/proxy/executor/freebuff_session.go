@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/proxy"
 
 	"github.com/google/uuid"
 )
@@ -378,7 +378,7 @@ func newThirdPartyClientError(w http.ResponseWriter, strikes, limit int) *proxy.
 		}
 		msg += " against the account."
 	}
-	msg += " 9router stops here rather than retrying."
+	msg += " 7router stops here rather than retrying."
 	errBody, _ := json.Marshal(map[string]any{
 		"error": map[string]any{
 			"message": msg,

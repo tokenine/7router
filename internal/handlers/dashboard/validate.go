@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"9router/proxy/internal/customjson"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/customjson"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 const probeMessageContent = "Hi there, how are you?"

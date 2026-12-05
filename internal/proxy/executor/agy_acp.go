@@ -11,9 +11,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"9router/proxy/internal/acp/agy"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/acp/agy"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // ForwardAGYACP serves OpenAI Chat Completions through the official agy CLI
@@ -294,11 +294,11 @@ func acpAccountRoot(req *Request) string {
 		dataRoot := os.Getenv("AGY_ACP_DATA_DIR")
 		if dataRoot == "" {
 			if xdg, ok := os.LookupEnv("XDG_DATA_HOME"); xdg != "" && ok {
-				dataRoot = filepath.Join(xdg, "9router", "agy-acp")
+				dataRoot = filepath.Join(xdg, "7router", "agy-acp")
 			} else if home, err := os.UserHomeDir(); err == nil {
-				dataRoot = filepath.Join(home, ".local", "share", "9router", "agy-acp")
+				dataRoot = filepath.Join(home, ".local", "share", "7router", "agy-acp")
 			} else {
-				dataRoot = filepath.Join(os.TempDir(), "9router-agy-acp")
+				dataRoot = filepath.Join(os.TempDir(), "7router-agy-acp")
 			}
 		}
 		base = filepath.Join(dataRoot, sanitizeID(req.ConnectionID))

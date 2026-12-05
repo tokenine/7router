@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 )
 
 // CAMPAIGNS is where Qoder lists an account's campaigns, the daily credits

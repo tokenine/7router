@@ -3,8 +3,8 @@ package oauth
 import (
 	"net/http"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
 )
 
 // FreePiConsentText is free-pi's first-run consent screen, verbatim from

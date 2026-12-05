@@ -9,10 +9,10 @@ import (
 	"sort"
 	"strings"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/updater"
 )
 
 // HandleGetConnectionModels handles GET /api/providers/{id}/models.

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in 9router-go behaves incorrectly — routing, proxying, dashboard, or build
+description: Something in 7router-go behaves incorrectly — routing, proxying, dashboard, or build
 title: "bug: "
 labels: ["bug"]
 body:
@@ -54,7 +54,7 @@ body:
     attributes:
       label: Logs
       description: |
-        Output of `9router-go logs` around the failure, or the **Translator → Console Logs** tab in the dashboard.
+        Output of `7router-go logs` around the failure, or the **Translator → Console Logs** tab in the dashboard.
         Redact API keys, OAuth tokens, and cookies.
       render: shell
     validations:
@@ -64,7 +64,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Output of `9router-go version`, or the release tag.
+      description: Output of `7router-go version`, or the release tag.
       placeholder: v1.9.9
     validations:
       required: true

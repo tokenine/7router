@@ -6,10 +6,10 @@ import (
 	"os"
 	"strings"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/providers"
-	internalproxy "9router/proxy/internal/proxy"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/providers"
+	internalproxy "7router/proxy/internal/proxy"
+	"7router/proxy/internal/updater"
 )
 
 // GetProviderConfig returns the upstream configuration for a provider.

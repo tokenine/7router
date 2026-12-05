@@ -41,10 +41,10 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 const (
@@ -76,7 +76,7 @@ const (
 	zedHeaderStreamEnded    = "x-zed-client-supports-stream-ended-request-completion-status"
 	zedHeaderSupportsXAI    = "x-zed-client-supports-x-ai"
 	zedHeaderVersion        = "x-zed-version"
-	zedUserAgent            = "9router/zed"
+	zedUserAgent            = "7router/zed"
 	zedVersion              = "0.200.0"
 )
 

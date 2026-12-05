@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/service"
-	"9router/proxy/internal/shutdown"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/service"
+	"7router/proxy/internal/shutdown"
+	"7router/proxy/internal/updater"
 )
 
 // The seams the endpoint works through; a test swaps them so an assertion

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/service"
+	"7router/proxy/internal/service"
 )
 
 func TestHandleRestartGateway(t *testing.T) {

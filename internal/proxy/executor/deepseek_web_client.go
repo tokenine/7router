@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
 )
 
 // chat.deepseek.com's web client API, ported from OmniRoute

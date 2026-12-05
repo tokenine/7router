@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // ProviderNodeAvailabilityStatus is the state shown below the prefix and

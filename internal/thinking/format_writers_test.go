@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func TestApplyClaudeAdaptive(t *testing.T) {

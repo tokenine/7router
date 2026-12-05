@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // LoopInterval is how often accounts are checked. MiniMax's panel decides

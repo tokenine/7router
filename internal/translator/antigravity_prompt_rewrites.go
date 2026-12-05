@@ -13,7 +13,7 @@ import "regexp"
 // fingerprinted phrasing becomes neutral. Rows run in order, so compound
 // identifiers are rewritten before the generic `hermes` catch-all.
 //
-// ag-shield also rewrites its own brand names (`antigravity`, `9router`) and
+// ag-shield also rewrites its own brand names (`antigravity`, `7router`) and
 // locale-specific markers. Those rows are NOT ported: this pipeline already
 // rewrites `opencode` to `antigravity` for parity, so undoing that here would
 // fight the upstream rewrite instead of removing a harness fingerprint.

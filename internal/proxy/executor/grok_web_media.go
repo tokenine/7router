@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // Grok Imagine media generation, ported from the generateMedia half of

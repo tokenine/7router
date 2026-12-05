@@ -9,9 +9,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/translator"
 )
 
 // Oversized inline image compaction on the stored request-detail path.

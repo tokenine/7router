@@ -1,7 +1,7 @@
 # Combo Fusion — Parallel Multi-Model + Judge Synthesis
 
-> **Design doc for combo fusion feature in 9router-go.**
-> Reference: 9router-js `open-sse/services/combo.js` `handleFusionChat()`
+> **Design doc for combo fusion feature in 7router-go.**
+> Reference: 7router-js `open-sse/services/combo.js` `handleFusionChat()`
 
 ## Goal
 

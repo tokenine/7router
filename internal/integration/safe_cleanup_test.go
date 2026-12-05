@@ -9,9 +9,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/app"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers"
+	"7router/proxy/internal/app"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers"
 )
 
 // Safe deterministic cleanup, driven through the real router: a request whose

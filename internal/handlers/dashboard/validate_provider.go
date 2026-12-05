@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/browsercookies"
-	"9router/proxy/internal/handlers/media"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/browsercookies"
+	"7router/proxy/internal/handlers/media"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 func validateProviderKey(ctx context.Context, provider string, cfg providers.ProviderConfig, apiKey string, psd map[string]any) validateOutcome {

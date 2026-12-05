@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func postJSON(ctx context.Context, url string, body any, headers map[string]string) (map[string]any, int, error) {
@@ -248,7 +248,7 @@ func kimiHeaders(deviceID string) map[string]string {
 		deviceID = randomUUID()
 	}
 	return map[string]string{
-		"X-Msh-Platform": "9router", "X-Msh-Version": "1.0",
+		"X-Msh-Platform": "7router", "X-Msh-Version": "1.0",
 		"X-Msh-Device-Name": "unknown", "X-Msh-Device-Model": "server",
 		"X-Msh-Device-Id": strings.TrimSpace(deviceID),
 	}

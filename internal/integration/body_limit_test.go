@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/app"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/app"
+	"7router/proxy/internal/middleware"
 )
 
 // bodyOf returns a JSON payload of exactly n bytes by padding the prompt field.

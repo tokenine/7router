@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // HandleExportDatabase handles GET /api/settings/database (backup download).
@@ -42,7 +42,7 @@ func (h *DashboardHandler) HandleExportDatabase(w http.ResponseWriter, r *http.R
 	}
 
 	nowStr := time.Now().Format("2006-01-02")
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="9router-backup-%s.json"`, nowStr))
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="7router-backup-%s.json"`, nowStr))
 	handlerutil.WriteJSONIndented(w, http.StatusOK, payload)
 }
 

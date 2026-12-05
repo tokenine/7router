@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	internalproxy "9router/proxy/internal/proxy"
+	internalproxy "7router/proxy/internal/proxy"
 )
 
 func TestComboResponseTimeoutPrecommit(t *testing.T) {

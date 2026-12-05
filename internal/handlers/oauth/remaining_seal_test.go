@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 func assertConnectionRedactedAndHydrated(t *testing.T, repo *db.Repo, connID string, secrets ...string) {

@@ -4,8 +4,8 @@ import (
 	"encoding/base64"
 	"testing"
 
-	"9router/proxy/internal/codexplan"
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/codexplan"
+	"7router/proxy/internal/handlers/chat"
 )
 
 // codexplanTestToken builds the smallest JWT the resolver accepts: a header, a

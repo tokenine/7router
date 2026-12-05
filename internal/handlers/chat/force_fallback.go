@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
 )
 
 // forceFallbackEnv is the deployment-level override upstream reads from the

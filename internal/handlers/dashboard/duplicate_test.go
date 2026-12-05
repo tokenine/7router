@@ -5,7 +5,7 @@ import (
 
 	"testing"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 func TestIdentityOf_GitHub(t *testing.T) {

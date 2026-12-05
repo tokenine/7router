@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
 )
 
 // RepoAccounts builds an account source from the stored provider connections.

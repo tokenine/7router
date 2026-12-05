@@ -2,8 +2,8 @@
 
 **Mã phân hệ:** G06, G07, G08, G10, G26  
 **Trạng thái:** CONDITIONAL Discovery Gate (Task 1)  
-**Vị trí tài liệu:** `internal/translator/direct_routes_discovery.md` (repo `D:/Code/9router-go`)  
-**Tài liệu tham chiếu:** `docs/superpowers/specs/2026-10-18-9router-go-translation-design.md`, `docs/superpowers/plans/2026-10-19-9router-go-translation.md`
+**Vị trí tài liệu:** `internal/translator/direct_routes_discovery.md` (repo `D:/Code/7router-go`)  
+**Tài liệu tham chiếu:** `docs/superpowers/specs/2026-10-18-7router-go-translation-design.md`, `docs/superpowers/plans/2026-10-19-7router-go-translation.md`
 
 ---
 

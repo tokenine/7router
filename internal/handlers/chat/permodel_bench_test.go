@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // The two costs the admission decision adds, measured for the perf gate:

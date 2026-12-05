@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"9router/proxy/internal/auth"
+	"7router/proxy/internal/auth"
 )
 
 // The real server mounts its dashboard routes in SetupDashboardRoutes, a table

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
 )
 
 // LoopInterval is how often campaigns are checked. Qoder's daily campaign

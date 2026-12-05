@@ -8,7 +8,7 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"9router/proxy/internal/daemon"
+	"7router/proxy/internal/daemon"
 )
 
 // TestStartDetached_AlreadyRunningVariants pins that both shapes

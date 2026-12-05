@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/budget"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/budget"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 )
 
 // budgetRead is the shape budgetReadPayload renders, read back into a struct so

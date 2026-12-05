@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // newMemoKey creates an api key row and returns the key object the access gate

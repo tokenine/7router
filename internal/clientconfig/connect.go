@@ -13,7 +13,7 @@ import (
 )
 
 // The `connect` runner: one command that points the local CLI tools at a
-// 9router server. It owns no new mechanism — URL validation, the redirect
+// 7router server. It owns no new mechanism — URL validation, the redirect
 // policy, the password prompt, the atomic write path and the nine adapters all
 // already exist here — it only sequences them.
 //
@@ -238,7 +238,7 @@ func parseConnectArgs(argv []string) (connectArgs, error) {
 	return out, nil
 }
 
-// RunConnect is the whole command, exported for cmd/9router-go. argv is the
+// RunConnect is the whole command, exported for cmd/7router-go. argv is the
 // option list without the binary name; a test passes a fixture URL and an
 // isolated home.
 func RunConnect(argv []string, opts ConnectOptions) (ConnectReport, error) {
@@ -260,7 +260,7 @@ func runConnect(argv []string, opts ConnectOptions) (ConnectReport, error) {
 	}
 	dryRun := opts.DryRun || args.dryRun
 	if args.url == "" && !args.reset {
-		return ConnectReport{}, fmt.Errorf("%w: 9router connect <server-url>", ErrInvalidURL)
+		return ConnectReport{}, fmt.Errorf("%w: 7router connect <server-url>", ErrInvalidURL)
 	}
 
 	names := args.tools
@@ -558,7 +558,7 @@ func connectServerModels(ctx context.Context, client *http.Client, server, cooki
 }
 
 // connectToolModel is one client's own settings route, reduced to the model id
-// the operator already chose there. The "9router/" prefix is opencode's, and a
+// the operator already chose there. The "7router/" prefix is opencode's, and a
 // server that does not answer leaves ok false.
 func connectToolModel(ctx context.Context, client *http.Client, server, cookie, id string) (string, bool) {
 	status, body, err := connectRequest(ctx, client, http.MethodGet, server+"/api/cli-tools/"+id+"-settings", cookie, nil)
@@ -573,7 +573,7 @@ func connectToolModel(ctx context.Context, client *http.Client, server, cookie, 
 	if err := json.Unmarshal(body, &resp); err != nil {
 		return "", false
 	}
-	m := strings.TrimPrefix(resp.CurrentConfig.Model, "9router/")
+	m := strings.TrimPrefix(resp.CurrentConfig.Model, "7router/")
 	return m, m != ""
 }
 

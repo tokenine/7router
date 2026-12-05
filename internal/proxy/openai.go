@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/providers"
 )
 
 // ForwardOpenAI sends an OpenAI-format request to the provider endpoint.

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/auth"
+	"7router/proxy/internal/auth"
 )
 
 // authCookieValue pulls the session cookie a response set, or "" when it set

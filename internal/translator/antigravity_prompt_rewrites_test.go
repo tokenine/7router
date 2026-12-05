@@ -202,8 +202,8 @@ func TestRewriteAntigravityFingerprints(t *testing.T) {
 		},
 		{
 			name:  "gateway brand preserved",
-			input: "You are running antigravity through 9router.",
-			want:  "You are running antigravity through 9router.",
+			input: "You are running antigravity through 7router.",
+			want:  "You are running antigravity through 7router.",
 		},
 		{
 			name:  "nous research without hermes untouched",

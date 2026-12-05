@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/log"
 )
 
 // dailyUsageRow is the stored daily aggregate. It replaces the map[string]any the

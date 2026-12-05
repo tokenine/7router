@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // Model access in the shape the Node dashboard writes (upstream

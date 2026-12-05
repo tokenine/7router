@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/constants"
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/resilience"
+	"7router/proxy/internal/constants"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/resilience"
 )
 
 // CheckStalledToolLoopOpenAI logs a stalled tool loop and always returns false:

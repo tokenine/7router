@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/providers"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/providers"
 )
 
 // A per-key context ceiling.

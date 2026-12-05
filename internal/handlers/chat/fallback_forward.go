@@ -11,18 +11,18 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/observ"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/thinking"
-	"9router/proxy/internal/tracing"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/observ"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/thinking"
+	"7router/proxy/internal/tracing"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/usagetracker"
 
-	internalproxy "9router/proxy/internal/proxy"
+	internalproxy "7router/proxy/internal/proxy"
 )
 
 // forwardRequestParams bundles tryForwardWithConnection inputs. Ten positional
@@ -697,7 +697,7 @@ func (h *ChatHandler) tryForwardWithConnection(f forwardRequestParams) error {
 		return fwdErr
 	}
 
-	// Inject served route response headers (x-9router-provider, x-9router-model, etc.)
+	// Inject served route response headers (x-7router-provider, x-7router-model, etc.)
 	// before any executor or forwarding function writes headers to w.
 	injectRouteHeaders(w, provider, model, f.ComboName, f.Attempts)
 

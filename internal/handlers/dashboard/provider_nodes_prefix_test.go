@@ -1,7 +1,7 @@
 package dashboard
 
 import (
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 	"bytes"
 	"net/http"
 	"net/http/httptest"

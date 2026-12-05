@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/budget"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/policy"
+	"7router/proxy/internal/budget"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/policy"
 )
 
 // HandleGetApiKeyBudget handles GET /api/keys/{id}/budget.

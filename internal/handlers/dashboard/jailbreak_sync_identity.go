@@ -1,7 +1,7 @@
 package dashboard
 
 import (
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"strings"
 )
 
@@ -44,7 +44,7 @@ func jailbreakSyncPresetID(src JailbreakSyncSource, filePath string) string {
 //
 // The separator is deliberate: the operator's convention joins the owner and the
 // repository with an underscore ("username_github-model-vX"), which keeps a name
-// that already carries hyphens — "giienew-9router-pro" — readable, and it means a
+// that already carries hyphens — "giienew-7router-pro" — readable, and it means a
 // hyphen inside a repository name can never be mistaken for the boundary between
 // the repository and the model. A URL whose host carries no owner/repo pair has
 // no repository to name, so its host is slugified whole.

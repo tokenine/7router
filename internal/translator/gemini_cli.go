@@ -26,7 +26,7 @@ func GeminiCLIUserAgent(model string) string {
 	return "GeminiCLI/0.34.0/" + GeminiCLIModel(model) + " (win32; x64; terminal)"
 }
 
-// GeminiCLIModel strips the provider prefix and 9router's own effort suffixes:
+// GeminiCLIModel strips the provider prefix and 7router's own effort suffixes:
 // the Cloud Code backend keys on the bare upstream id.
 func GeminiCLIModel(model string) string {
 	if _, after, ok := strings.Cut(model, "/"); ok {

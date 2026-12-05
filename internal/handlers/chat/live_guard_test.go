@@ -8,7 +8,7 @@ import (
 )
 
 // Live tests reach a real provider over the network using the operator's own
-// credentials from ~/.9router/db/data.sqlite. Two things follow, and both are
+// credentials from ~/.7router/db/data.sqlite. Two things follow, and both are
 // reasons such a test must never run in CI:
 //
 //   - The models are free-tier and shared. oc/space-bunny-free and the

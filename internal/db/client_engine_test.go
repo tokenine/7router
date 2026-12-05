@@ -16,8 +16,8 @@ func TestDetectEngine(t *testing.T) {
 		{"postgresql scheme", "postgresql://router:pw@db:5432/router", EnginePostgres},
 		{"postgres with sslmode query", "postgres://router:pw@db:5432/router?sslmode=disable", EnginePostgres},
 		{"sqlite relative path", "data.sqlite", EngineSQLite},
-		{"sqlite absolute path", "/root/.9router/db/data.sqlite", EngineSQLite},
-		{"sqlite DSN with pragma params", "/root/.9router/db/data.sqlite?_pragma=busy_timeout(5000)", EngineSQLite},
+		{"sqlite absolute path", "/root/.7router/db/data.sqlite", EngineSQLite},
+		{"sqlite DSN with pragma params", "/root/.7router/db/data.sqlite?_pragma=busy_timeout(5000)", EngineSQLite},
 		{"empty defaults to sqlite", "", EngineSQLite},
 		{"postgres substring mid-string is not pg", "/data/postgres://backup", EngineSQLite},
 	}

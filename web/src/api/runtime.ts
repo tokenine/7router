@@ -2,7 +2,7 @@ import type { ProviderConnection } from './types'
 
 export function isAuthenticated(): boolean {
   if (typeof window === 'undefined') return false
-  if (sessionStorage.getItem('9router_auth') === 'true' || localStorage.getItem('9router_auth') === 'true') {
+  if (sessionStorage.getItem('7router_auth') === 'true' || localStorage.getItem('7router_auth') === 'true') {
     return true
   }
   if (typeof document !== 'undefined' && document.cookie.includes('auth_token=')) {
@@ -19,7 +19,7 @@ export function isUsableAPIKey(value: string): boolean {
 
 export function getStoredAPIKey(): string {
   if (typeof localStorage === 'undefined') return ''
-  const value = (localStorage.getItem('9router_key') || '').trim()
+  const value = (localStorage.getItem('7router_key') || '').trim()
   return isUsableAPIKey(value) ? value : ''
 }
 
@@ -111,11 +111,11 @@ export function handleUnauthorized(path?: string) {
 
   // Clear stale local auth session tokens and invalid stored keys
   if (typeof sessionStorage !== 'undefined') {
-    sessionStorage.removeItem('9router_auth')
+    sessionStorage.removeItem('7router_auth')
   }
   if (typeof localStorage !== 'undefined') {
-    localStorage.removeItem('9router_auth')
-    localStorage.removeItem('9router_key')
+    localStorage.removeItem('7router_auth')
+    localStorage.removeItem('7router_key')
   }
 
   // Debounce multiple concurrent 401 responses

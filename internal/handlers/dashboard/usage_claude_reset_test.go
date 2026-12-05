@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
 )
 
 func insertClaudeResetConn(t *testing.T, repo *db.Repo, id, provider, authType, data string) {

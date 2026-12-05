@@ -5,8 +5,8 @@ import (
 	json "encoding/json/v2"
 	"sync"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
 )
 
 // extraBodySkipWarn keeps an unparseable client body from flooding the log:

@@ -9,7 +9,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/modelbreaker"
+	"7router/proxy/internal/modelbreaker"
 )
 
 // parkModel puts one pair into the disabled state with a single failure, so an

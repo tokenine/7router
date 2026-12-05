@@ -373,11 +373,11 @@ export function applyModelFilters(models: CatalogModel[], selection: ModelSelect
 }
 
 // ---------------------------------------------------------------------------
-// 9router:// scheme
+// 7router:// scheme
 // ---------------------------------------------------------------------------
 
 /**
- * The scheme form: `9router://<base64url JSON>`.
+ * The scheme form: `7router://<base64url JSON>`.
  *
  * The same payload as `set=`, without the `#`-fragment wrapping. It exists
  * because a query-string URL grows past what a chat client or an SMS will
@@ -388,11 +388,11 @@ export function applyModelFilters(models: CatalogModel[], selection: ModelSelect
  * URL form holds, because an explicit scheme makes the link look ordinary
  * enough to be pasted somewhere it will be logged. Identity and models only.
  */
-export const SHARE_SCHEME = '9router://'
+export const SHARE_SCHEME = '7router://'
 /** Max decoded payload, mirroring SET_CAPS so both forms refuse the same input. */
 export const SCHEME_CAPS = { maxEntries: 8, maxChars: 4000 } as const
 
-/** A `.9router.json` file: the same array, on disk. */
+/** A `.7router.json` file: the same array, on disk. */
 export interface ShareFile {
   version: 1
   links: ProviderShareLink[]
@@ -414,40 +414,40 @@ export function encodeScheme(links: ProviderShareLink[]): string {
   return SHARE_SCHEME + encoded
 }
 
-/** Decodes a `9router://…` token, enforcing the same caps as the encoder. */
+/** Decodes a `7router://…` token, enforcing the same caps as the encoder. */
 export function decodeScheme(token: string): ProviderShareLink[] {
   const trimmed = token.trim()
   const body = trimmed.startsWith(SHARE_SCHEME) ? trimmed.slice(SHARE_SCHEME.length) : trimmed
-  if (!body) throw new Error('share link: the 9router:// payload is empty')
+  if (!body) throw new Error('share link: the 7router:// payload is empty')
   let parsed: unknown
   try {
     parsed = JSON.parse(fromBase64Url(body))
   } catch {
-    throw new Error('share link: the 9router:// payload is not valid base64url JSON')
+    throw new Error('share link: the 7router:// payload is not valid base64url JSON')
   }
   // A bare array is accepted too, so a hand-assembled token without the version
   // wrapper still loads rather than failing on a shape nobody was told about.
   const raw = Array.isArray(parsed)
     ? parsed
     : (parsed as ShareFile | null)?.links
-  if (!Array.isArray(raw)) throw new Error('share link: the 9router:// payload is not a provider list')
-  if (raw.length === 0) throw new Error('share link: the 9router:// payload carries no providers')
+  if (!Array.isArray(raw)) throw new Error('share link: the 7router:// payload is not a provider list')
+  if (raw.length === 0) throw new Error('share link: the 7router:// payload carries no providers')
   if (raw.length > SCHEME_CAPS.maxEntries) {
-    throw new Error(`share link: the 9router:// payload carries ${raw.length} providers, over the ${SCHEME_CAPS.maxEntries} limit`)
+    throw new Error(`share link: the 7router:// payload carries ${raw.length} providers, over the ${SCHEME_CAPS.maxEntries} limit`)
   }
   if (body.length > SCHEME_CAPS.maxChars) {
-    throw new Error(`share link: the 9router:// payload is ${body.length} characters, over the ${SCHEME_CAPS.maxChars} limit`)
+    throw new Error(`share link: the 7router:// payload is ${body.length} characters, over the ${SCHEME_CAPS.maxChars} limit`)
   }
   return raw.map((entry) => normalizeLink(entry as Record<string, unknown>))
 }
 
-/** Serialises links for a `.9router.json` download. */
+/** Serialises links for a `.7router.json` download. */
 export function encodeShareFile(links: ProviderShareLink[]): string {
   const payload: ShareFile = { version: 1, links }
   return JSON.stringify(payload, null, 2)
 }
 
-/** Parses the contents of a `.9router.json` file. */
+/** Parses the contents of a `.7router.json` file. */
 export function decodeShareFile(text: string): ProviderShareLink[] {
   let parsed: unknown
   try {
@@ -467,7 +467,7 @@ export function decodeShareFile(text: string): ProviderShareLink[] {
 /**
  * The one entry point every import path goes through.
  *
- * Accepts, in order: a `9router://` token, a `.9router.json` body, or a
+ * Accepts, in order: a `7router://` token, a `.7router.json` body, or a
  * `/add#…` URL (the original form). Returns `null` for text that is none of
  * those, so a caller can tell "not a share link" from "a malformed one" —
  * the latter throws.

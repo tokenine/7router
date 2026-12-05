@@ -32,14 +32,14 @@ func fakeExitError(t *testing.T, rawOutput string) error {
 	if err == nil {
 		t.Fatal("helper subprocess unexpectedly exited 0")
 	}
-	return fmt.Errorf("service: schtasks.exe /create /tn 9router-go /f: %w: %s", err, strings.TrimSpace(string(out)))
+	return fmt.Errorf("service: schtasks.exe /create /tn 7router-go /f: %w: %s", err, strings.TrimSpace(string(out)))
 }
 
 func TestWindowsRunGuardsOffWindows(t *testing.T) {
 	stubHost(t, hostStub{goos: "linux", euid: 1000})
 	stubRun(t)
 
-	if _, err := installWindowsRun("/usr/local/bin/9router-go", nil); err == nil {
+	if _, err := installWindowsRun("/usr/local/bin/7router-go", nil); err == nil {
 		t.Error("installWindowsRun() error = nil off windows, want guard error")
 	}
 	if _, ok := uninstallWindowsRun(); ok {
@@ -55,7 +55,7 @@ func TestInstallWindowsRun(t *testing.T) {
 		stubHost(t, hostStub{goos: "windows", nonElevated: true})
 		entries := stubWindowsRun(t, nil)
 
-		info, err := installWindowsRun(`C:\Program Files\9router\9router-go.exe`, []string{"--rtk=true"})
+		info, err := installWindowsRun(`C:\Program Files\7router\7router-go.exe`, []string{"--rtk=true"})
 		if err != nil {
 			t.Fatalf("installWindowsRun() error = %v", err)
 		}
@@ -69,7 +69,7 @@ func TestInstallWindowsRun(t *testing.T) {
 		if info.Path != wantPath {
 			t.Errorf("Path = %q, want %q", info.Path, wantPath)
 		}
-		wantCmd := `"C:\Program Files\9router\9router-go.exe" --rtk=true start`
+		wantCmd := `"C:\Program Files\7router\7router-go.exe" --rtk=true start`
 		if info.Exec != wantCmd || entries[windowsTaskName] != wantCmd {
 			t.Errorf("Exec=%q entry=%q, want %q", info.Exec, entries[windowsTaskName], wantCmd)
 		}
@@ -84,7 +84,7 @@ func TestInstallWindowsRun(t *testing.T) {
 		windowsRunWrite = func(string, string) error { return errors.New("registry write blocked") }
 		t.Cleanup(func() { windowsRunWrite = prev })
 
-		info, err := installWindowsRun(`C:\9router-go.exe`, nil)
+		info, err := installWindowsRun(`C:\7router-go.exe`, nil)
 		if err == nil {
 			t.Fatal("installWindowsRun() error = nil on write failure")
 		}
@@ -102,7 +102,7 @@ func TestStatusAndUninstallWindowsRun(t *testing.T) {
 			t.Fatal("statusWindowsRun() = true when Run key has no entry")
 		}
 
-		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\9router-go.exe" start`})
+		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\7router-go.exe" start`})
 		info, ok := statusWindowsRun()
 		if !ok || info.Backend != BackendWindowsRun || !info.Enabled {
 			t.Fatalf("statusWindowsRun() = (%+v, %v), want windows-run enabled", info, ok)
@@ -118,7 +118,7 @@ func TestStatusAndUninstallWindowsRun(t *testing.T) {
 
 	t.Run("uninstall removes present entry and handles absent/error states", func(t *testing.T) {
 		stubHost(t, hostStub{goos: "windows"})
-		entries := stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\9router-go.exe" start`})
+		entries := stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\7router-go.exe" start`})
 		info, ok := uninstallWindowsRun()
 		if !ok || info.Backend != BackendWindowsRun {
 			t.Fatalf("uninstallWindowsRun() = (%+v, %v), want true", info, ok)
@@ -285,7 +285,7 @@ func TestDetectStatusUninstallAndControlWindowsRun(t *testing.T) {
 		redirectInitPaths(t)
 		stubHost(t, hostStub{goos: "windows"})
 		stubCrontab(t, "")
-		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\9router-go.exe" start`})
+		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\7router-go.exe" start`})
 		stubRunFunc(t, func(string, ...string) (string, error) {
 			return "", errors.New("task not found")
 		})
@@ -315,7 +315,7 @@ func TestDetectStatusUninstallAndControlWindowsRun(t *testing.T) {
 		redirectInitPaths(t)
 		stubHost(t, hostStub{goos: "windows"})
 		stubCrontab(t, "")
-		entries := stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\9router-go.exe" start`})
+		entries := stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\7router-go.exe" start`})
 		stubRunFunc(t, func(string, ...string) (string, error) {
 			return "", errors.New("no task")
 		})
@@ -328,7 +328,7 @@ func TestDetectStatusUninstallAndControlWindowsRun(t *testing.T) {
 			t.Fatalf("entries left behind: %v", entries)
 		}
 
-		entries[windowsTaskName] = `"C:\9router-go.exe" start`
+		entries[windowsTaskName] = `"C:\7router-go.exe" start`
 		stubRunFunc(t, func(name string, args ...string) (string, error) {
 			if slices.Contains(args, "/query") {
 				return windowsTaskName + "  Ready", nil
@@ -349,7 +349,7 @@ func TestDetectStatusUninstallAndControlWindowsRun(t *testing.T) {
 		redirectInitPaths(t)
 		stubHost(t, hostStub{goos: "windows"})
 		stubCrontab(t, "")
-		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\9router-go.exe" start`})
+		stubWindowsRun(t, map[string]string{windowsTaskName: `"C:\7router-go.exe" start`})
 		stubRunFunc(t, func(string, ...string) (string, error) {
 			return "", errors.New("no task")
 		})

@@ -5,17 +5,17 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // OpenCode: ~/.config/opencode/opencode.json, JSONC.
 // docs/specs/client-schema-matrix.md §3.3.
 //
-// The one shape worth knowing: every model this writes carries a "9router/"
+// The one shape worth knowing: every model this writes carries a "7router/"
 // prefix, and Reset only touches keys that still carry it. A model the user
 // pointed somewhere else is theirs.
 
-const opencodePrefix = "9router/"
+const opencodePrefix = "7router/"
 
 type opencodeAdapter struct{ baseAdapter }
 
@@ -111,7 +111,7 @@ func (a opencodeAdapter) Reset(opts Options) (Result, error) {
 	return applyPlans([]FilePlan{{File: paths.Files[0], Edits: edits}}, nil)
 }
 
-const opencodeProviderKey = "9router"
+const opencodeProviderKey = "7router"
 
 // opencodeApplyEdits writes the provider block, the default model, and the
 // explorer subagent.
@@ -128,7 +128,7 @@ const opencodeProviderKey = "9router"
 func opencodeApplyEdits(file TargetFile, opts Options) []Edit {
 	// The prefix is stripped here and re-added at each write, so a caller that
 	// passes it already (a user copying a model id out of opencode) does not end
-	// up with "9router/9router/…".
+	// up with "7router/7router/…".
 	model := strings.TrimPrefix(opts.Model, opencodePrefix)
 	// The limit is the whole point of writing the model entry: a model unknown
 	// to opencode's models.dev snapshot has no context percentage and cannot
@@ -206,7 +206,7 @@ func opencodeEffortVariants(file TargetFile, opts Options) string {
 }
 
 // hasExistingVariant reports whether the target config already carries a
-// variants object under provider."9router".models.<model>. Any parse or read
+// variants object under provider."7router".models.<model>. Any parse or read
 // failure returns false, so a file that cannot be inspected gets the generated
 // set rather than a silent no-op.
 func hasExistingVariant(file TargetFile, model string) bool {

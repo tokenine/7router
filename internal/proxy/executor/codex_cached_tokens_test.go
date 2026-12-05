@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // TestCaptureUsageFromSSEChunk_ResponsesSSE verifies that captureUsageFromSSEChunk

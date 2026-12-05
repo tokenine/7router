@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/translator"
 )
 
 // Cache coordinates prompt/response caching with thread-safety and TTL support.

@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/tunnel"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/tunnel"
 )
 
 var unixTailscaleCandidates = []string{

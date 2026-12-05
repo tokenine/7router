@@ -13,14 +13,14 @@ import (
 
 	"github.com/samber/lo"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/observ"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/observ"
+	"7router/proxy/internal/providers"
 
-	internalproxy "9router/proxy/internal/proxy"
+	internalproxy "7router/proxy/internal/proxy"
 )
 
 const StatusClientClosedRequest = 499

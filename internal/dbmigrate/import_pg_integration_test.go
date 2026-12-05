@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	coredb "9router/proxy/internal/db"
+	coredb "7router/proxy/internal/db"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	_ "modernc.org/sqlite"

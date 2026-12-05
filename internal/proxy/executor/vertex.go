@@ -18,11 +18,11 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // Vertex AI.
@@ -430,7 +430,7 @@ func ForwardVertex(w http.ResponseWriter, req *Request) error {
 	return err
 }
 
-// vertexModel strips 9router's provider prefix and effort suffixes.
+// vertexModel strips 7router's provider prefix and effort suffixes.
 func vertexModel(model string) string {
 	if _, after, ok := strings.Cut(model, "/"); ok {
 		model = after

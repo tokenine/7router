@@ -7,13 +7,13 @@ since: 1.9.14
 
 # Advanced Features
 
-Four features in 9router-go came from other projects. Where that happened, the
+Four features in 7router-go came from other projects. Where that happened, the
 source is listed as a link at the end of each feature — you do not need to know
 where something came from to use it.
 
 Each feature below tells you **what it does** and **how to use it, step by step**.
 
-One of those sources is [9Router Pro](https://github.com/giienew/9router-pro), a
+One of those sources is [9Router Pro](https://github.com/giienew/7router-pro), a
 community edition of [9Router](https://github.com/decolua/9router). Only the
 operator-facing feature was ported, never its UI, so the dashboard here stays the
 one this project already has.
@@ -22,7 +22,7 @@ one this project already has.
 
 ## Persona — attach a system prompt to specific models
 
-**Since:** v1.9.15 · **Source:** [arewedaks/9router-go](https://github.com/arewedaks/9router-go)
+**Since:** v1.9.15 · **Source:** [arewedaks/7router-go](https://github.com/arewedaks/7router-go)
 
 ### What it does
 
@@ -338,7 +338,7 @@ key past its budget with hard cutoff on is rejected with `402 budget_exhausted`.
 
 ## Model Breakers — one bad model must not park the whole provider
 
-**Since:** v1.9.18 · **Source:** [giienew/9router-pro](https://github.com/giienew/9router-pro) (pro.28)
+**Since:** v1.9.18 · **Source:** [giienew/7router-pro](https://github.com/giienew/7router-pro) (pro.28)
 
 Two other layers already watch provider health, and both answer the wrong
 question for this case. The provider-level circuit breaker opens the whole

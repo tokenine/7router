@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
 )
 
 // qoderSilentTimeoutDefault bounds how long an attempt may go without its

@@ -154,7 +154,7 @@ func TestNousAttribution(t *testing.T) {
 			}
 		}
 
-		want := []string{"product=9router", "client=9router", "user=9router"}
+		want := []string{"product=7router", "client=7router", "user=7router"}
 		for _, w := range want {
 			if !slices.Contains(tags, w) {
 				t.Errorf("missing tag %q in %v", w, tags)
@@ -183,22 +183,22 @@ func TestNousAttribution(t *testing.T) {
 			}
 		}
 
-		// product=my-app must be preserved, not overwritten with product=9router
+		// product=my-app must be preserved, not overwritten with product=7router
 		if !slices.Contains(tags, "product=my-app") {
 			t.Errorf("expected caller product=my-app preserved, got %v", tags)
 		}
-		if slices.Contains(tags, "product=9router") {
-			t.Errorf("product=9router should not overwrite product=my-app: %v", tags)
+		if slices.Contains(tags, "product=7router") {
+			t.Errorf("product=7router should not overwrite product=my-app: %v", tags)
 		}
 		if !slices.Contains(tags, "custom=value") {
 			t.Errorf("expected custom=value preserved: %v", tags)
 		}
-		// Empty user= and client= should be cleaned up and filled with 9router defaults
-		if !slices.Contains(tags, "client=9router") {
-			t.Errorf("expected client=9router in %v", tags)
+		// Empty user= and client= should be cleaned up and filled with 7router defaults
+		if !slices.Contains(tags, "client=7router") {
+			t.Errorf("expected client=7router in %v", tags)
 		}
-		if !slices.Contains(tags, "user=9router") {
-			t.Errorf("expected user=9router in %v", tags)
+		if !slices.Contains(tags, "user=7router") {
+			t.Errorf("expected user=7router in %v", tags)
 		}
 		if slices.Contains(tags, "user=") || slices.Contains(tags, "client= ") {
 			t.Errorf("empty tags not removed: %v", tags)

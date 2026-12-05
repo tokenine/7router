@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // opencodeClosureError turns a free-tier refusal that survived the executor's

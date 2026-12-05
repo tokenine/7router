@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/browsercookies"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/browsercookies"
+	"7router/proxy/internal/handlerutil"
 )
 
 // createConnectionRequest is the POST /api/connections body. Beyond the legacy

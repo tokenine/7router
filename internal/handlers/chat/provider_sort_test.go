@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // fakeSortSource counts its reads so the cache's expiry is observed

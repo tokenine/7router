@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/middleware"
 )
 
 // A note on the total-size cap this file used to carry: MediaMaxTotalBytes was

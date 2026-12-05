@@ -6,7 +6,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 type kiroCRStream struct {

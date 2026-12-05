@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/log"
 )
 
 // ucMintSession mints the 60s Clerk __session JWT from the durable __client

@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 func TestResolveSearchURL_RejectsPrivateOverride(t *testing.T) {

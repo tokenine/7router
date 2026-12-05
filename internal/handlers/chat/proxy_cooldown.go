@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
 )
 
 // Proxy cooldowns are keyed by provider AND proxy, never by the proxy alone.

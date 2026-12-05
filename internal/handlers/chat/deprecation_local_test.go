@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // recordModelCooldown is the one place a model-level cooldown badge is written,

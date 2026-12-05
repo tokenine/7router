@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/errclass"
+	"7router/proxy/internal/errclass"
 )
 
 // kiro_retry_after.go reads the wait Kiro states in its own carriers. The Kiro
@@ -18,7 +18,7 @@ import (
 // them is a generic upstream carrier, so this file keeps the Kiro-specific
 // reading together and the shared retryAfterWait only sees the result.
 // Ported from magpie-community/plugins packages/kiro saidWait (community
-// reference for Kiro wire behaviour; decolua 9router has no equivalent).
+// reference for Kiro wire behaviour; decolua 7router has no equivalent).
 
 var kiroWaitHeaders = []string{"x-amzn-kiro-ratelimit-retry-after", "x-amz-retry-after"}
 

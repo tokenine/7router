@@ -21,9 +21,9 @@ import (
 	"fmt"
 	"slices"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/vault"
 )
 
 // The three sealed column pairs on providerConnections.

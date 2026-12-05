@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // AutoClaw's OAuth client is registered with exactly one local redirect URI:

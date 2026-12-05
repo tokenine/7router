@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/proc"
+	"7router/proxy/internal/proc"
 )
 
 // pidLine renders a claim the way writePID does.
@@ -71,7 +71,7 @@ func TestRunningPIDReportsThisProcess(t *testing.T) {
 // parse error — but it carries nothing that can be checked, and an unverifiable
 // claim is not a running daemon.
 func TestParseClaim(t *testing.T) {
-	self := "/usr/local/bin/9router-go"
+	self := "/usr/local/bin/7router-go"
 
 	tests := []struct {
 		name string
@@ -110,18 +110,18 @@ func TestParseClaim(t *testing.T) {
 		},
 		{
 			name: "windows Program Files path with spaces",
-			raw:  `20130 C:\Program Files\9router-go\9router-go.exe` + "\r\n",
-			want: claim{pid: 20130, exePath: `C:\Program Files\9router-go\9router-go.exe`},
+			raw:  `20130 C:\Program Files\7router-go\7router-go.exe` + "\r\n",
+			want: claim{pid: 20130, exePath: `C:\Program Files\7router-go\7router-go.exe`},
 		},
 		{
 			name: "windows user profile path with spaces",
-			raw:  `20130 C:\Users\HYPE AMD\AppData\Local\9router-go\9router-go.exe` + "\n",
-			want: claim{pid: 20130, exePath: `C:\Users\HYPE AMD\AppData\Local\9router-go\9router-go.exe`},
+			raw:  `20130 C:\Users\HYPE AMD\AppData\Local\7router-go\7router-go.exe` + "\n",
+			want: claim{pid: 20130, exePath: `C:\Users\HYPE AMD\AppData\Local\7router-go\7router-go.exe`},
 		},
 		{
 			name: "posix path with spaces",
-			raw:  "20130 /Users/Alice Smith/Library/Application Support/9router-go/9router-go\n",
-			want: claim{pid: 20130, exePath: "/Users/Alice Smith/Library/Application Support/9router-go/9router-go"},
+			raw:  "20130 /Users/Alice Smith/Library/Application Support/7router-go/7router-go\n",
+			want: claim{pid: 20130, exePath: "/Users/Alice Smith/Library/Application Support/7router-go/7router-go"},
 		},
 	}
 

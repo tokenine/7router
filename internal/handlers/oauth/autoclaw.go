@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // AutoClaw's desktop client signs every model request with a client-side

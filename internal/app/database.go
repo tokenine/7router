@@ -8,11 +8,11 @@ import (
 
 	"go.uber.org/fx"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/vault"
 )
 
 // DatabaseModule handles database initialization and provides *sql.DB and *db.Repo.
@@ -38,7 +38,7 @@ func ProvideDatabase(lc fx.Lifecycle, cfg *config.Config) (*sql.DB, error) {
 		return nil, fmt.Errorf("database connect: %w", err)
 	}
 
-	// Upstream core schema bootstrap (fresh .9router): create the shared
+	// Upstream core schema bootstrap (fresh .7router): create the shared
 	// tables/indexes when absent, backfill missing columns, and seed the
 	// minimal rows. Idempotent — existing user data is never touched.
 	// Best-effort like leases below: a shared test binary may hand us a

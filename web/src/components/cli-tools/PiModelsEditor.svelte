@@ -29,7 +29,7 @@
   let toAdd = $state('')
 
   onMount(async () => {
-    const parsed = readPiModels({ providers: { '9router': { models: initialEntries } } })
+    const parsed = readPiModels({ providers: { '7router': { models: initialEntries } } })
     if (parsed) {
       selectedModels = parsed.ids
       modelCaps = parsed.caps

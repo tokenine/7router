@@ -326,7 +326,7 @@ func ensureAntigravityIdentity(req *GeminiRequest) {
 // WrapForAntigravity wraps a standard Gemini request in Antigravity API envelope.
 // sessionID scopes conversation and trajectory UUIDs per connection or client session.
 func WrapForAntigravity(geminiBody []byte, projectID, modelName string, sessionID ...string) ([]byte, error) {
-	// The wire id is the registry's upstreamModelId with 9router's own effort
+	// The wire id is the registry's upstreamModelId with 7router's own effort
 	// notation stripped, not the bare synonym the lock and quota paths share.
 	// proxy.ForwardGemini normalises the model before calling this, so the
 	// synonym lookup inside AntigravityUpstreamModel is idempotent and the two

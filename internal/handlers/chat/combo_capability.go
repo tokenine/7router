@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 func isRetryableComboError(ue *upstreamError) bool {

@@ -1,4 +1,4 @@
-module 9router/proxy
+module 7router/proxy
 
 go 1.27
 

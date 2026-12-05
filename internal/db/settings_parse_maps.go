@@ -1,9 +1,9 @@
 package db
 
 import (
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/thinking"
 )
 
 func applyComboStrategies(s *SettingsData, raw map[string]any) {

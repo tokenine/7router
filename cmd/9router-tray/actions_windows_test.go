@@ -10,7 +10,7 @@ import (
 )
 
 func TestHideWindow(t *testing.T) {
-	cmd := exec.Command("9router-go", "status")
+	cmd := exec.Command("7router-go", "status")
 	hideWindow(cmd)
 	hideWindow(nil)
 

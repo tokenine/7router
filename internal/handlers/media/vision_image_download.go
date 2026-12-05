@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // visionImageDownloadClient is the HTTP client the vision bridge uses to pull a

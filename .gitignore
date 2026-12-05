@@ -1,6 +1,6 @@
 # Build artifacts
-/9router-go
-/9router-go-*
+/7router-go
+/7router-go-*
 /SHA256SUMS.txt
 *.exe
 *.exe~
@@ -22,7 +22,7 @@ dist/
 /tmp/*.log
 
 # Data directory
-.9router/
+.7router/
 data/
 # A gateway database started from the repo root lands here. The
 # providerConnections table holds live provider tokens and OAuth data, so a
@@ -34,7 +34,7 @@ data/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
-# Local build output (`go build ./cmd/9router-go` with -o bin/…).
+# Local build output (`go build ./cmd/7router-go` with -o bin/…).
 /bin/
 # Scratch reports an agent writes for one session. Run output, not product.
 /docs/reports/

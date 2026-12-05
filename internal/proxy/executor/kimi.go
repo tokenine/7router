@@ -9,10 +9,10 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/thinking"
 )
 
 // Kimi Code is the second provider whose transport is chosen per request rather

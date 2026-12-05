@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/headroom"
-	"9router/proxy/internal/tokensaver"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/headroom"
+	"7router/proxy/internal/tokensaver"
 )
 
 // seedConnDB inserts a single active connection for the given provider pointing at upstream.

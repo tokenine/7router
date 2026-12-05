@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 func resolveProtocol(endpoint string) string {

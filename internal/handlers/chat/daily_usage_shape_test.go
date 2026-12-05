@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 // snapshotDailyRow drives the daily aggregate the way the request path does —

@@ -15,9 +15,9 @@ import (
 	"github.com/beevik/etree"
 	dsig "github.com/russellhaering/goxmldsig"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // SAML 2.0 SP-initiated login.

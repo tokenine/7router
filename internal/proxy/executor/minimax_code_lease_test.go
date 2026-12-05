@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor/mcodelease"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor/mcodelease"
 )
 
 // newMinimaxLeaseRequest builds the request a lease connection arrives with:

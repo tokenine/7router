@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"strings"
 
-	"9router/proxy/internal/browsercookies"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/browsercookies"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // Probes for the browser-login providers, mirroring OmniRoute's

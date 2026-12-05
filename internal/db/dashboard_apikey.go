@@ -1,8 +1,8 @@
 package db
 
 import (
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
 	"context"
 	"fmt"
 	"time"

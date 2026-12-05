@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/usagetracker"
 )
 
 func TestLogFailure_DifferentiatesCanceledFromError(t *testing.T) {

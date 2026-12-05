@@ -12,7 +12,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func setupProvidersClientRouter(h *DashboardHandler) chi.Router {

@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // vars (not consts) so tests can point them at a local server.

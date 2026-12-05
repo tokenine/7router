@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
 )
 
 // handleUcWebImage serves /v1/images/generations for uc-web.

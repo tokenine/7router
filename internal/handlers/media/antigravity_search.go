@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 const (
@@ -66,7 +66,7 @@ func joinDeduped(items []string, sep string) string {
 	return strings.Join(filtered, sep)
 }
 
-// SearchResponse is the standardized envelope for /v1/search matching upstream 9router.
+// SearchResponse is the standardized envelope for /v1/search matching upstream 7router.
 type SearchResponse struct {
 	Provider string         `json:"provider"`
 	Query    string         `json:"query"`

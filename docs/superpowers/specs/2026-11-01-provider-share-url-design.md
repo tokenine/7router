@@ -1,7 +1,7 @@
 # Provider Share URL & Auto-Add Design
 **Date:** 2026-11-01
 **Status:** Proposed
-**Scope:** share a custom OpenAI/Anthropic-compatible provider node (endpoint + credential + models) as one link, and turn that link back into a live provider on another 9router-go instance.
+**Scope:** share a custom OpenAI/Anthropic-compatible provider node (endpoint + credential + models) as one link, and turn that link back into a live provider on another 7router-go instance.
 
 ---
 
@@ -19,7 +19,7 @@ And, for a pool of accounts, the same link with a structured credential block:
 https://gateway.example.com/v1/add#prov=openai-compatible-chat-myprov&url=…&keys=Office%7Csk-aaa;Home%7Csk-bbb&models=limit%3D50
 ```
 
-Opening either on any 9router-go instance resolves to: create-or-adopt the node, store the key(s), optionally import the model catalogue — with a confirmation step and no silent writes.
+Opening either on any 7router-go instance resolves to: create-or-adopt the node, store the key(s), optionally import the model catalogue — with a confirmation step and no silent writes.
 
 ## 2. Problem
 
@@ -363,7 +363,7 @@ Write sequence, per card, sequential, each failure aborts that card with the err
 Three changes, all local:
 
 1. **Detect the link.** Read `window.location.hash` once on mount: `parseProviderShareHash(window.location.hash)`. Non-null → render `AddProviderFromLinkModal` above the current tab. `/v1/add` falls through `pathToTab` to `'endpoint'`, which is harmless — the modal is driven by the parsed hash, not the tab.
-2. **Survive login.** When `requireLogin` is on and the session is missing, `checkAuth()` navigates to `/login` and the fragment is lost to the redirect. Before that navigation, stash the raw hash: `sessionStorage.setItem('9router_pending_add', window.location.hash)`. On any mount, if that key exists, restore it into the same state and delete the key. `sessionStorage`, not `localStorage` — a pending link should not outlive the tab.
+2. **Survive login.** When `requireLogin` is on and the session is missing, `checkAuth()` navigates to `/login` and the fragment is lost to the redirect. Before that navigation, stash the raw hash: `sessionStorage.setItem('7router_pending_add', window.location.hash)`. On any mount, if that key exists, restore it into the same state and delete the key. `sessionStorage`, not `localStorage` — a pending link should not outlive the tab.
 3. **Do not clobber it.** `navigate()` calls `window.history.replaceState`. Guard the `/` and `/dashboard` normalisation at `App.svelte:211` so it does not fire while an add link is open; otherwise the first navigation drops the hash.
 
 ## 9. Security
@@ -421,7 +421,7 @@ Unit (`web/src/lib/providerShare.test.ts`, following `web/src/lib/bulk-models.te
 - Phase 4: `set=` round-trip through base64url; >8 entries or >4000 chars returns an error.
 - `buildProviderShareURL` round-trips every case the parser accepts.
 
-Integration (`//go:build integration`, `make test-integration`) — the skill `9router-go-dashboard-route-two-tables` requires this, not package tests:
+Integration (`//go:build integration`, `make test-integration`) — the skill `7router-go-dashboard-route-two-tables` requires this, not package tests:
 
 - `GET /v1/add` returns **200 with the SPA document** on a booted router, not 404 — the one assertion that catches a route registered only in the test table.
 - `GET /v1/add` with `requireLogin` on and no session still returns 200.

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // ModelInfo holds the resolved provider and model identifiers.

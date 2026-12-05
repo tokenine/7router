@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"sort"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 	fhttp "github.com/bogdanfinn/fhttp"
 )
 

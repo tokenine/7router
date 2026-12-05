@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 
 	"golang.org/x/crypto/bcrypt"
 )

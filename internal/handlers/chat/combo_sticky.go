@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // ResetComboState clears the sticky state for combos

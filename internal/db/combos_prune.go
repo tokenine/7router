@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 const pruneComboBatchSize = 200

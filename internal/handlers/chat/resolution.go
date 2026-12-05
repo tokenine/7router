@@ -3,9 +3,9 @@ package chat
 import (
 	"context"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/thinking"
 	json "encoding/json/v2"
 	"fmt"
 	"strings"

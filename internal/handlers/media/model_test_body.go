@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // probeBody is a probe response decoded per kind on demand, so one probe never

@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // cacheTablePresent reports whether the semantic cache table exists, so a

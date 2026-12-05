@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 func chatCtx() context.Context {

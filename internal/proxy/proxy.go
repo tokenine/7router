@@ -15,7 +15,7 @@ import (
 	"sync"
 	"syscall"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // UpstreamError captures a non-200 upstream response.

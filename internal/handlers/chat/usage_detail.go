@@ -11,13 +11,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/detection"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/observ"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/detection"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/observ"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/usagetracker"
 )
 
 const maxPersistedErrorLen = 512

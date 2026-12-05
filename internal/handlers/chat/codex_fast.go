@@ -1,8 +1,8 @@
 package chat
 
 import (
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/thinking"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/thinking"
 	"context"
 )
 

@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 // TestDispatch_PrefetchesRemoteImagesForBase64OnlyTargets is the G11 wiring

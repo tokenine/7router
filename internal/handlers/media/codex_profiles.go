@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"9router/proxy/internal/atomicfile"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/atomicfile"
+	"7router/proxy/internal/handlerutil"
 )
 
 // Codex CLI model profiles API. Port of upstream
@@ -24,7 +24,7 @@ const (
 	codexProfileSuffix = ".config.toml"
 	// The provider block every generated profile pins (upstream writes the
 	// same literal), so the CLI dials this gateway for the profile.
-	codexProfileProvider = "9router"
+	codexProfileProvider = "7router"
 )
 
 var (

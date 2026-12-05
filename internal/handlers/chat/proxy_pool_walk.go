@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	internalproxy "9router/proxy/internal/proxy"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	internalproxy "7router/proxy/internal/proxy"
 )
 
 // proxyEgressProbeTimeout bounds the reachability dial on the failure path. It

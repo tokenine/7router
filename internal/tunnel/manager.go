@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/config"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/config"
+	"7router/proxy/internal/log"
 )
 
 // workerBaseURL is the service that maps a shortId onto its tunnel URL, which

@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"testing"
 
-	"9router/proxy/internal/modelhealth"
+	"7router/proxy/internal/modelhealth"
 )
 
 // The two invariants the maintainer's review of #687 called out, driven through

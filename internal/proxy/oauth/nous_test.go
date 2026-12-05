@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func TestRefreshNousToken(t *testing.T) {

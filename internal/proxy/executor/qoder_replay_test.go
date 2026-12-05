@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // A queued model announces itself with a 10605 envelope; the executor must

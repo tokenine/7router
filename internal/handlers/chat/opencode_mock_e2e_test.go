@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // TestE2E_Opencode_MuseSpark_Mock_NonStream_ToolCall verifies deterministic mock E2E for

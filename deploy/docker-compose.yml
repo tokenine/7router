@@ -56,7 +56,7 @@ services:
     networks: [backend]
     # Kalau butuh data SQLite lama untuk migrasi pertama:
     # volumes:
-    #   - ~/.9router:/root/.9router:ro
+    #   - ~/.7router:/root/.7router:ro
 
   migrate:
     image: ghcr.io/luqman-v1/9router-go:latest
@@ -66,12 +66,12 @@ services:
     environment:
       DATABASE_URL: postgres://router:${POSTGRES_PASSWORD}@db:5432/router?sslmode=disable
     volumes:
-      - ~/.9router/db:/sqlite-src:ro
+      - ~/.7router/db:/sqlite-src:ro
       - ./migrate:/migrate
     command: >
       sh -c "
-        9router-go db export --from /sqlite-src/data.sqlite --out /migrate/ &&
-        9router-go db import --to $$DATABASE_URL --from /migrate/
+        7router-go db export --from /sqlite-src/data.sqlite --out /migrate/ &&
+        7router-go db import --to $$DATABASE_URL --from /migrate/
       "
     profiles: ["migrate"]   # hanya jalan kalau: docker compose --profile migrate up migrate
 

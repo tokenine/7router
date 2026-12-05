@@ -8,7 +8,7 @@ import (
 )
 
 // Category mirrors the section a provider is grouped under in the dashboard.
-// The values are the upstream 9router provider registry's own keys, so a
+// The values are the upstream 7router provider registry's own keys, so a
 // dashboard section added upstream lands here without a rename.
 type Category string
 

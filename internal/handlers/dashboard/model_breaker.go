@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"sort"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/modelbreaker"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/modelbreaker"
 )
 
 // Per-model circuit breaker status for the dashboard.

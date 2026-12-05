@@ -3,8 +3,8 @@ package db
 import (
 	"encoding/base64"
 
-	"9router/proxy/internal/audit"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/audit"
+	"7router/proxy/internal/vault"
 )
 
 // The audit recorder lives on the Repo, the same way the vault does: it is

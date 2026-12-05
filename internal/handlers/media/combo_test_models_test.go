@@ -12,8 +12,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
 )
 
 func TestHandleComboTestModels(t *testing.T) {

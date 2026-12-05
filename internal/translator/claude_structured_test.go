@@ -35,7 +35,7 @@ func TestCarryClaudeStructuredOutput(t *testing.T) {
 		},
 		{
 			name:          "reserved tool name declared by client falls back to system instruction",
-			body:          `{"model":"m","messages":[{"role":"user","content":"hi"}],"tools":[{"name":"9router_structured_output","input_schema":{"type":"object"}}],"response_format":{"type":"json_schema","json_schema":{"name":"Answer","schema":{"type":"object","properties":{"answer":{"type":"string"}}}}}}`,
+			body:          `{"model":"m","messages":[{"role":"user","content":"hi"}],"tools":[{"name":"7router_structured_output","input_schema":{"type":"object"}}],"response_format":{"type":"json_schema","json_schema":{"name":"Answer","schema":{"type":"object","properties":{"answer":{"type":"string"}}}}}}`,
 			wantSystemHas: "JSON schema",
 		},
 		{
@@ -126,7 +126,7 @@ func TestTranslateClaudeResponseToOpenAI_StructuredOutputUnwrap(t *testing.T) {
 	t.Run("forced tool becomes content with finish_reason stop", func(t *testing.T) {
 		claudeJSON := []byte(`{
 			"id":"msg_1","type":"message","role":"assistant","model":"claude-sonnet-4-5",
-			"content":[{"type":"tool_use","id":"toolu_1","name":"9router_structured_output","input":{"answer":"42"}}],
+			"content":[{"type":"tool_use","id":"toolu_1","name":"7router_structured_output","input":{"answer":"42"}}],
 			"stop_reason":"tool_use",
 			"usage":{"input_tokens":10,"output_tokens":5}
 		}`)
@@ -201,7 +201,7 @@ func TestTranslateClaudeChunkToOpenAI_StructuredOutputUnwrap(t *testing.T) {
 		t.Fatalf("message_start: %v", err)
 	}
 	// tool_use block start for the forced tool: no tool call, empty content
-	out, err := TranslateClaudeChunkToOpenAI([]byte(`{"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_1","name":"9router_structured_output","input":{}}}`), state)
+	out, err := TranslateClaudeChunkToOpenAI([]byte(`{"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_1","name":"7router_structured_output","input":{}}}`), state)
 	if err != nil {
 		t.Fatalf("block start: %v", err)
 	}

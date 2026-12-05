@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // Injection position and mode. The one rule these tests defend is that empty

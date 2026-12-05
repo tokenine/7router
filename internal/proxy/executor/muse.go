@@ -9,9 +9,9 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // Muse is Meta's Model API (open-sse/providers/registry/muse.js). It is the

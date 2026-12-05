@@ -5,7 +5,7 @@ import (
 	json "encoding/json/v2"
 	"strings"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // validateCustomModelExtraBody checks the optional extraBody of a single

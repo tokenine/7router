@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/executor"
 )
 
 func validateQoder(ctx context.Context, provider, apiKey string, psd map[string]any) validateOutcome {

@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/models"
 )
 
 // openMeTestRepo opens a schema-complete SQLite database in a temp dir.

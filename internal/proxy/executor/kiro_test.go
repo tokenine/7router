@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 func TestKiroUpstreamBody_ConvertsOpenAIToConversationState(t *testing.T) {

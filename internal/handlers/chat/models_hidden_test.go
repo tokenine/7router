@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/providers"
 )
 
 // TestHandleModels_HiddenProviderIsNotAdvertised pins the routing half of the

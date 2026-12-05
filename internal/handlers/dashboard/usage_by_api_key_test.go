@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 )
 
 // writeUsageRow records one usage row for a client key.

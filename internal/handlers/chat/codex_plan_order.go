@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"9router/proxy/internal/codexplan"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/codexplan"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
 )
 
 // Codex plan order is an operator opt-in: when it is on, the Codex candidate

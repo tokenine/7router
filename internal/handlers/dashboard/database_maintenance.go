@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // HandleGetDatabaseStats handles GET /api/settings/database/stats.

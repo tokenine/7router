@@ -8,7 +8,7 @@ since: 1.9.17
 # New-API Ports
 
 Features ported from [QuantumNous/new-api](https://github.com/QuantumNous/new-api), a
-separate AI gateway project (Go + React, 51k stars). 9router-go is not a fork of it —
+separate AI gateway project (Go + React, 51k stars). 7router-go is not a fork of it —
 the two share no code — but new-api solves several of the same problems, and where its
 solution fits this gateway's single-binary model, the feature is ported.
 
@@ -271,7 +271,7 @@ port — the mechanism here is a synthetic request through this gateway's own en
 ## Further reading
 
 - [Governance](governance.html) — the budget, plan and per-key limit reference
-- [Parity](parity.html) — how 9router-go compares with upstream 9Router
+- [Parity](parity.html) — how 7router-go compares with upstream 9Router
 - [Advanced Features](advanced-features.html) — features ported from KeiRouter and
   other projects
 - Upstream new-api: [QuantumNous/new-api](https://github.com/QuantumNous/new-api)

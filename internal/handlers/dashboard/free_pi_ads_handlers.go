@@ -5,10 +5,10 @@ import (
 	"io"
 	"net/http"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // freePiConnectionForAd resolves a free-pi connection and its credential.

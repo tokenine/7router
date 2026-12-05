@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func TestZedWireProviderGoogle(t *testing.T) {

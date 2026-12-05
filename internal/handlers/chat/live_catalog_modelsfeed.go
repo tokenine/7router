@@ -25,11 +25,11 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // modelsFeedCatalogURL resolves the catalogue endpoint for a connection: the

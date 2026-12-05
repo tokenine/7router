@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/customjson"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/customjson"
+	"7router/proxy/internal/proxy"
 
 	json "encoding/json/v2"
 

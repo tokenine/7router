@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers"
 )
 
 // buildSemanticCacheOn arms both cache layers for one Env: the harness

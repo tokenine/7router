@@ -14,7 +14,7 @@ import (
 	"sync"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // sakooLiveKey returns the live key or skips the test. Every test in this file

@@ -1,8 +1,8 @@
 package translator
 
 import (
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/thinking"
 	json "encoding/json/v2"
 	"strings"
 )

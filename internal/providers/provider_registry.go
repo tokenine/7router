@@ -1,6 +1,6 @@
 package providers
 
-// Code generated from the upstream 9router provider registry. DO NOT EDIT.
+// Code generated from the upstream 7router provider registry. DO NOT EDIT.
 //
 // This is the single source of truth for provider display metadata: category,
 // auth type, icon, colour, and the per-provider feature flags the dashboard

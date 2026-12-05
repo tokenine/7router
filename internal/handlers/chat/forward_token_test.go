@@ -9,8 +9,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/db"
 )
 
 // TestForwardRequest_SingleTokenFieldOnWire asserts that an outbound

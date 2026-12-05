@@ -14,10 +14,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // ---- Kiro (AWS CodeWhisperer ListAvailableModels) ----

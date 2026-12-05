@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // expiryFirstMinHours floors the hours a deadline may contribute, so a reset

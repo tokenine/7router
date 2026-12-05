@@ -81,7 +81,7 @@ func (i *testIdP) validClaims() map[string]any {
 	now := time.Now().Unix()
 	return map[string]any{
 		"iss":   "https://idp.example.com",
-		"aud":   "9router-client",
+		"aud":   "7router-client",
 		"sub":   "user-123",
 		"email": "operator@example.com",
 		"name":  "Operator",
@@ -96,7 +96,7 @@ func TestVerifyOIDCIDTokenAcceptsAValidToken(t *testing.T) {
 	token := idp.sign(t, idp.validClaims())
 
 	claims, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce")
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce")
 	if err != nil {
 		t.Fatalf("a valid token was rejected: %v", err)
 	}
@@ -124,7 +124,7 @@ func TestVerifyOIDCIDTokenRejectsAForeignSignature(t *testing.T) {
 	token := unsigned + "." + enc(sig)
 
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("a token signed by the wrong key was accepted")
 	}
 }
@@ -139,7 +139,7 @@ func TestVerifyOIDCIDTokenRejectsAlgNone(t *testing.T) {
 	token := header + "." + enc(claimsJSON) + "."
 
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("an alg:none token was accepted")
 	}
 }
@@ -157,10 +157,10 @@ func TestVerifyOIDCIDTokenRejectsWrongAudience(t *testing.T) {
 func TestVerifyOIDCIDTokenAcceptsArrayAudience(t *testing.T) {
 	idp := newTestIdP(t)
 	claims := idp.validClaims()
-	claims["aud"] = []any{"other-client", "9router-client"}
+	claims["aud"] = []any{"other-client", "7router-client"}
 	token := idp.sign(t, claims)
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err != nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err != nil {
 		t.Fatalf("array audience rejected: %v", err)
 	}
 }
@@ -169,7 +169,7 @@ func TestVerifyOIDCIDTokenRejectsWrongIssuer(t *testing.T) {
 	idp := newTestIdP(t)
 	token := idp.sign(t, idp.validClaims())
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://other-idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://other-idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("a token from another issuer was accepted")
 	}
 }
@@ -180,7 +180,7 @@ func TestVerifyOIDCIDTokenRejectsAnExpiredToken(t *testing.T) {
 	claims["exp"] = time.Now().Add(-time.Minute).Unix()
 	token := idp.sign(t, claims)
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("an expired token was accepted")
 	}
 }
@@ -191,7 +191,7 @@ func TestVerifyOIDCIDTokenRejectsWrongNonce(t *testing.T) {
 	idp := newTestIdP(t)
 	token := idp.sign(t, idp.validClaims())
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "a-different-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "a-different-nonce"); err == nil {
 		t.Fatal("a token with the wrong nonce was accepted")
 	}
 }
@@ -202,7 +202,7 @@ func TestVerifyOIDCIDTokenRejectsMissingIssuer(t *testing.T) {
 	delete(claims, "iss")
 	token := idp.sign(t, claims)
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("a token without an iss claim was accepted")
 	}
 }
@@ -213,7 +213,7 @@ func TestVerifyOIDCIDTokenRejectsMissingExp(t *testing.T) {
 	delete(claims, "exp")
 	token := idp.sign(t, claims)
 	if _, err := verifyOIDCIDToken(context.Background(), token,
-		"https://idp.example.com", "9router-client", idp.jwksURI(), "the-nonce"); err == nil {
+		"https://idp.example.com", "7router-client", idp.jwksURI(), "the-nonce"); err == nil {
 		t.Fatal("a token without an exp claim was accepted")
 	}
 }

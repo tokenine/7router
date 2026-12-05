@@ -3,7 +3,7 @@ package thinking
 import (
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func tcFor(t *testing.T, intent *Intent, format string, supported []string) (map[string]any, int) {

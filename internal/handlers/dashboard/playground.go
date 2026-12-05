@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/models"
 )
 
 // The operator's playground: one chat turn from the dashboard against a model

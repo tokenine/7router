@@ -14,7 +14,7 @@ const CodexImagesMainModel = "gpt-6-sol"
 // gpt-6-sol for image tool hosting (upstream PR #5546).
 const CodexImagesFallbackModel = "gpt-5.6-terra"
 
-// ProviderModels maps provider aliases/IDs to their supported models in 9router.
+// ProviderModels maps provider aliases/IDs to their supported models in 7router.
 // Ported verbatim from open-sse/providers/registry (registry/{id}.js models arrays,
 // keyed by uiAlias/alias and by provider id so both lookups resolve).
 var ProviderModels = map[string][]string{

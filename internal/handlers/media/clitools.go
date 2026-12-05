@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // cliStatus is the per-tool installed/version shape the dashboard expects
@@ -205,7 +205,7 @@ func coworkDirOK() bool {
 
 var claudeREHasBaseURL = regexp.MustCompile(`"(ANTHROPIC_BASE_URL|NINEROUTER_URL)"\s*:\s*"[^"]+"`)
 
-// ToolHas9Router reports whether the named tool has 9router configured.
+// ToolHas9Router reports whether the named tool has 7router configured.
 func ToolHas9Router(id string) bool {
 	for _, t := range cliTools {
 		if t.id == id {
@@ -218,7 +218,7 @@ func ToolHas9Router(id string) bool {
 	return false
 }
 
-// claudeHas9Router reports whether Claude Code is configured to use 9router.
+// claudeHas9Router reports whether Claude Code is configured to use 7router.
 func claudeHas9Router() bool {
 	if u := os.Getenv("ANTHROPIC_BASE_URL"); strings.TrimSpace(u) != "" {
 		return true
@@ -271,7 +271,7 @@ func codexHas9Router() bool {
 		return false
 	}
 	s := string(raw)
-	return strings.Contains(s, `model_provider = "9router"`) || strings.Contains(s, `[model_providers.9router]`)
+	return strings.Contains(s, `model_provider = "7router"`) || strings.Contains(s, `[model_providers.7router]`)
 }
 
 func opencodeHas9Router() bool {
@@ -283,7 +283,7 @@ func opencodeHas9Router() bool {
 	if err != nil {
 		return false
 	}
-	return bytes.Contains(raw, []byte(`"9router"`))
+	return bytes.Contains(raw, []byte(`"7router"`))
 }
 
 func droidHas9Router() bool {
@@ -307,7 +307,7 @@ func crushHas9Router() bool {
 	if err != nil {
 		return false
 	}
-	return bytes.Contains(raw, []byte(`"9router"`))
+	return bytes.Contains(raw, []byte(`"7router"`))
 }
 
 func ompHas9Router() bool {
@@ -319,7 +319,7 @@ func ompHas9Router() bool {
 	if err != nil {
 		return false
 	}
-	return bytes.Contains(raw, []byte("9router"))
+	return bytes.Contains(raw, []byte("7router"))
 }
 
 func hermesHas9Router() bool {

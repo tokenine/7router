@@ -2,8 +2,8 @@
 
 **Mã phân hệ:** G14 (Headroom In-Flight Chat Compression), G18 (SafeTransport / SSRF Protection), G03 (Downstream Lifecycle / Context Cancellation)  
 **Trạng thái:** CONDITIONAL Discovery Gate (Task 2)  
-**Vị trí tài liệu:** `internal/headroom/headroom_discovery.md` (repo `D:/Code/9router-go`)  
-**Tài liệu tham chiếu:** `.superpowers/sdd/2026-10-19-9router-go-optimizations/task-2-brief.md`, `internal/db/settings.go`, `internal/headroom/detect.go`
+**Vị trí tài liệu:** `internal/headroom/headroom_discovery.md` (repo `D:/Code/7router-go`)  
+**Tài liệu tham chiếu:** `.superpowers/sdd/2026-10-19-7router-go-optimizations/task-2-brief.md`, `internal/db/settings.go`, `internal/headroom/detect.go`
 
 ---
 

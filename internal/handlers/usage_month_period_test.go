@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/analyticsrange"
+	"7router/proxy/internal/analyticsrange"
 )
 
 // A fixed instant in the middle of a month, so a month-to-date window and a

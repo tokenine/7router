@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/browsercookies"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/browsercookies"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // The import of a DeepSeek Web credential from a browser that is already

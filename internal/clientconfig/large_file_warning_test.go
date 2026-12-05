@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // The exported warning threshold has to reach the path that writes the file,

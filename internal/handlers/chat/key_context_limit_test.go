@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/middleware"
 )
 
 // longRequest builds a conversation of turns alternating user and assistant,

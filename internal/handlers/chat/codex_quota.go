@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/codexquota"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/codexquota"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
 
 	"github.com/samber/lo"
 )

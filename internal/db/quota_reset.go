@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
 )
 
 // Resetting a key's token budget (#365).

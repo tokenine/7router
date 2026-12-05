@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 func TestHandleClaudeMessagesStream_ClaudeClientCapturesUsage(t *testing.T) {

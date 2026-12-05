@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // Usage evidence records where each token counter came from, so a stored row

@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	internalproxy "9router/proxy/internal/proxy"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	internalproxy "7router/proxy/internal/proxy"
 )
 
 // maxProxyClients caps rotating-proxy growth: each entry pins a Transport

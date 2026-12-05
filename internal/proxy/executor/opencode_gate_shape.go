@@ -1,7 +1,7 @@
 package executor
 
 import (
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/translator"
 )
 
 // shapeOpenCodeFreeBody applies the v2 free-tier gate shaping to a body on one

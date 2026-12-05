@@ -8,10 +8,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/modelhealth"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/modelhealth"
 )
 
 // The disabled-models write must tell the model-health loop what the operator

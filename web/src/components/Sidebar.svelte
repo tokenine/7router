@@ -51,7 +51,7 @@
   // opens that card sees exactly what the sidebar showed before.
   const displayBrandName = $derived(brandName || '7router')
   const displayBrandLogo = $derived(brandLogo || '/favicon.svg')
-  const INSTALL_CMD = '9router-go update'
+  const INSTALL_CMD = '7router-go update'
   let copied = $state(false)
 
   // Which accordions are open, by id, and which labelled groups are collapsed.
@@ -63,8 +63,8 @@
   //
   // Both are persisted because an operator who folds Media Providers once means
   // it — the sidebar is the surface they arrange, not a dialog they dismiss.
-  const ACCORDION_STATE_KEY = '9router-nav-accordions'
-  const GROUP_STATE_KEY = '9router-nav-groups'
+  const ACCORDION_STATE_KEY = '7router-nav-accordions'
+  const GROUP_STATE_KEY = '7router-nav-groups'
   let openAccordions = $state<Set<string>>(new Set())
   let collapsedGroups = $state<Set<string>>(new Set())
   $effect(() => {
@@ -255,7 +255,7 @@
       {/if}
     </a>
 
-    <!-- Update notification banner below version (matches upstream 9router) -->
+    <!-- Update notification banner below version (matches upstream 7router) -->
     {#if updateInfo && updateInfo.hasUpdate}
       <div
         class="flex flex-col gap-1.5 rounded-lg p-2 bg-green-500/10 dark:bg-amber-500/10 border border-green-500/30 dark:border-amber-500/30 text-green-700 dark:text-amber-400 mt-0.5 animate-in fade-in duration-200"

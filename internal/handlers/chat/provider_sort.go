@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/pricing"
 )
 
 // provider.sort is the one field of OpenRouter's provider preferences

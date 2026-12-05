@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // Issue #121: every Qoder chat request answered

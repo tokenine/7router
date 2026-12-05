@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/atomicfile"
+	"7router/proxy/internal/atomicfile"
 )
 
 const (
@@ -129,8 +129,8 @@ func generateRootCA() (*x509.Certificate, crypto.PrivateKey, error) {
 	template := &x509.Certificate{
 		SerialNumber: serial,
 		Subject: pkix.Name{
-			CommonName:   "9router MITM Root CA",
-			Organization: []string{"9router"},
+			CommonName:   "7router MITM Root CA",
+			Organization: []string{"7router"},
 		},
 		NotBefore:             now.Add(-24 * time.Hour),
 		NotAfter:              now.Add(caValidity),
@@ -179,7 +179,7 @@ func installRootCA(certPath string) error {
 	case "darwin":
 		return exec.Command("sudo", "security", "add-trusted-cert", "-d", "-r", "trustRoot", "-k", "/Library/Keychains/System.keychain", certPath).Run()
 	case "linux":
-		dest := "/usr/local/share/ca-certificates/9router-mitm-root.crt"
+		dest := "/usr/local/share/ca-certificates/7router-mitm-root.crt"
 		if err := exec.Command("sudo", "cp", certPath, dest).Run(); err != nil {
 			return err
 		}
@@ -189,7 +189,7 @@ func installRootCA(certPath string) error {
 		if err != nil {
 			return fmt.Errorf("unsupported platform: %s", runtime.GOOS)
 		}
-		fmt.Fprintf(os.Stderr, "[mitm] Install root CA manually:\n  cp %s %s/.9router-mitm-root.crt\n", certPath, currentUser.HomeDir)
+		fmt.Fprintf(os.Stderr, "[mitm] Install root CA manually:\n  cp %s %s/.7router-mitm-root.crt\n", certPath, currentUser.HomeDir)
 		return nil
 	}
 }

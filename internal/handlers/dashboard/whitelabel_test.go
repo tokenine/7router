@@ -148,7 +148,7 @@ func TestNormalizeTrayAppName(t *testing.T) {
 		want  string
 		ok    bool
 	}{
-		{name: "a plain name passes through", input: "9router-go", want: "9router-go", ok: true},
+		{name: "a plain name passes through", input: "7router-go", want: "7router-go", ok: true},
 		{name: "surrounding space is trimmed", input: "  My Tray  ", want: "My Tray", ok: true},
 		{name: "empty string clears the name", input: "  ", want: "", ok: true},
 		{name: "a number is not a name", input: 42, ok: false},

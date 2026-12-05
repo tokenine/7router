@@ -12,7 +12,7 @@ func TestClineIdentityHeaders(t *testing.T) {
 		"X-Title":          "Cline",
 		"User-Agent":       "9Router/1.2.3",
 		"X-PLATFORM":       nodePlatform(),
-		"X-CLIENT-TYPE":    "9router",
+		"X-CLIENT-TYPE":    "7router",
 		"X-CLIENT-VERSION": "1.2.3",
 		"X-CORE-VERSION":   "1.2.3",
 		"X-IS-MULTIROOT":   "false",

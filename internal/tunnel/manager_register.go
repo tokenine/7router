@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // registerURL maps a shortId onto its current tunnel URL at the worker. It is

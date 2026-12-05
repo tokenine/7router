@@ -11,7 +11,7 @@ permissions:
   packages: write
 
 env:
-  REGISTRY_IMAGE: luqmenul/9router-go
+  REGISTRY_IMAGE: luqmenul/7router-go
 
 jobs:
   # The release channel is derived from the tag and nothing else — not the
@@ -72,7 +72,7 @@ jobs:
             *-*)
               CHANNEL=experimental
               PRERELEASE=true
-              # version.json is the manifest `9router-go update` polls from the
+              # version.json is the manifest `7router-go update` polls from the
               # main branch, and checkManifest offers whatever it names. An
               # experimental version sitting in it is pushed to every install,
               # so this has to fail the release rather than warn.
@@ -247,7 +247,7 @@ jobs:
             # the whole script. The heredoc terminator only looks unindented
             # after GitHub removes the common prefix.
             cat > /tmp/notes.md <<BANNER
-          > **Experimental build.** Not published to \`latest\`, and \`9router-go update\`
+          > **Experimental build.** Not published to \`latest\`, and \`7router-go update\`
           > will not offer it to an install running a stable release. Track it
           > explicitly:
           >
@@ -288,14 +288,14 @@ jobs:
           # string output of the channel job.
           prerelease: ${{ needs.channel.outputs.prerelease == 'true' }}
           files: |
-            9router-go-linux-amd64
-            9router-go-linux-amd64-noavx
-            9router-go-linux-arm64
-            9router-go-darwin-amd64
-            9router-go-darwin-arm64
-            9router-go-windows-amd64.exe
-            9router-go-tray-windows-amd64.exe
-            9router-go-android-arm64
+            7router-go-linux-amd64
+            7router-go-linux-amd64-noavx
+            7router-go-linux-arm64
+            7router-go-darwin-amd64
+            7router-go-darwin-arm64
+            7router-go-windows-amd64.exe
+            7router-go-tray-windows-amd64.exe
+            7router-go-android-arm64
             SHA256SUMS.txt
           body_path: /tmp/notes.md
           generate_release_notes: false
@@ -372,7 +372,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID }}
 
-      # Ask the Android companion (9router-go/android) to build for this tag.
+      # Ask the Android companion (7router-go/android) to build for this tag.
       #
       # It lives here rather than in its own job because it must run *after*
       # the release exists: the companion's pipeline reads this repository's
@@ -393,7 +393,7 @@ jobs:
       #
       # A dispatch needs a receiver. The companion declares
       # `repository_dispatch: types: [gateway-release]` on its release workflow
-      # in 9router-go/android#9; without that trigger the POST is accepted
+      # in 7router-go/android#9; without that trigger the POST is accepted
       # (GitHub answers 204 No Content, not 404) and starts nothing, which is
       # why this step says so out loud rather than reporting a success it did
       # not achieve. Until that PR lands this step is a no-op and the companion
@@ -426,11 +426,11 @@ jobs:
             *) CHANNEL=stable ;;
           esac
 
-          echo "dispatching 9router-go/android for $TAG ($CHANNEL)"
+          echo "dispatching 7router-go/android for $TAG ($CHANNEL)"
           curl -fsSL -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $TOKEN" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/9router-go/android/dispatches" \
+            "https://api.github.com/repos/7router-go/android/dispatches" \
             -d "{\"event_type\":\"gateway-release\",\"client_payload\":{\"tag\":\"$TAG\",\"channel\":\"$CHANNEL\"}}"
-          echo "dispatch accepted by 9router-go/android (204 means the repository has no matching subscriber)"
+          echo "dispatch accepted by 7router-go/android (204 means the repository has no matching subscriber)"

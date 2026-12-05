@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 // errNoSuchApiKey signals an update that matched no row.

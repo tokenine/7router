@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // GetUsageDaily returns the daily usage JSON data for a given date key.
@@ -45,7 +45,7 @@ func (r *Repo) InsertUsageHistory(provider, model, connectionID, apiKey, endpoin
 }
 
 // UpsertUsageDaily inserts or replaces a daily usage aggregation record.
-// The data parameter should be a JSON string matching the 9router-go daily aggregation format.
+// The data parameter should be a JSON string matching the 7router-go daily aggregation format.
 // NOTE: the ON CONFLICT upsert is an atomic full-row replace of the pre-merged
 // JSON blob. Merging happens in-process (see handlers/chat/usage.go dailyUsageMu), so
 // concurrent writers from MULTIPLE processes can still clobber each other. This

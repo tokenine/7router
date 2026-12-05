@@ -97,7 +97,7 @@ func (b *MCPBridge) handleMCP(w http.ResponseWriter, r *http.Request) {
 		result = map[string]any{
 			"protocolVersion": "2024-11-05",
 			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "9router-client-tools", "version": "1.0"},
+			"serverInfo":      map[string]any{"name": "7router-client-tools", "version": "1.0"},
 		}
 	case "tools/list":
 		b.mu.Lock()

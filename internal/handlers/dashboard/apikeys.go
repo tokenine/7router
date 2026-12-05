@@ -9,12 +9,12 @@ import (
 
 	"github.com/google/uuid"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/keikey"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/keikey"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/models"
 )
 
 // HandleGetApiKeys handles GET /api/keys.

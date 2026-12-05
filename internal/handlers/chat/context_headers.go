@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/providers"
 )
 
 // Context-budget response headers.
@@ -75,13 +75,13 @@ func injectContextHeaders(w http.ResponseWriter, budget contextBudget) {
 		return
 	}
 	h := w.Header()
-	h.Set("X-9router-Context-Window", strconv.Itoa(budget.window))
-	h.Set("X-9router-Max-Input-Tokens", strconv.Itoa(budget.maxInput()))
-	h.Set("X-9router-Input-Tokens", strconv.Itoa(budget.input))
-	h.Set("X-9router-Remaining-Input-Tokens", strconv.Itoa(budget.remainingInput()))
+	h.Set("X-7router-Context-Window", strconv.Itoa(budget.window))
+	h.Set("X-7router-Max-Input-Tokens", strconv.Itoa(budget.maxInput()))
+	h.Set("X-7router-Input-Tokens", strconv.Itoa(budget.input))
+	h.Set("X-7router-Remaining-Input-Tokens", strconv.Itoa(budget.remainingInput()))
 	if budget.maxOutput > 0 {
-		h.Set("X-9router-Max-Output-Tokens", strconv.Itoa(budget.maxOutput))
-		h.Set("X-9router-Remaining-Output-Tokens", strconv.Itoa(budget.maxOutput))
+		h.Set("X-7router-Max-Output-Tokens", strconv.Itoa(budget.maxOutput))
+		h.Set("X-7router-Remaining-Output-Tokens", strconv.Itoa(budget.maxOutput))
 	}
 }
 
@@ -92,10 +92,10 @@ func clearContextHeaders(w http.ResponseWriter) {
 		return
 	}
 	h := w.Header()
-	h.Del("X-9router-Context-Window")
-	h.Del("X-9router-Max-Input-Tokens")
-	h.Del("X-9router-Max-Output-Tokens")
-	h.Del("X-9router-Input-Tokens")
-	h.Del("X-9router-Remaining-Input-Tokens")
-	h.Del("X-9router-Remaining-Output-Tokens")
+	h.Del("X-7router-Context-Window")
+	h.Del("X-7router-Max-Input-Tokens")
+	h.Del("X-7router-Max-Output-Tokens")
+	h.Del("X-7router-Input-Tokens")
+	h.Del("X-7router-Remaining-Input-Tokens")
+	h.Del("X-7router-Remaining-Output-Tokens")
 }

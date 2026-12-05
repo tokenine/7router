@@ -13,11 +13,11 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/app"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/modelbreaker"
+	"7router/proxy/internal/app"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/modelbreaker"
 )
 
 // testAPIKey is the client key seeded into every Env. The engine routes are
@@ -25,7 +25,7 @@ import (
 // table, so a runnable integration test must own one.
 const testAPIKey = "sk-integration-test-key"
 
-// Env is a fully wired 9router-go instance: the production chi router from
+// Env is a fully wired 7router-go instance: the production chi router from
 // app.ProvideRouter (same middleware stack, same route table), a private
 // on-disk SQLite database built by the real schema bootstrap, and a real HTTP
 // listener on a random port.
@@ -84,7 +84,7 @@ func newEnvWithTokenSaver(t *testing.T, build func(*db.Repo) *handlers.TokenSave
 	t.Cleanup(modelbreaker.ResetAll)
 
 	// DATA_DIR keeps auth.CLIToken() and config.LoadConfig() from reading or
-	// writing the developer's real ~/.9router. JWT_SECRET pins the HS256
+	// writing the developer's real ~/.7router. JWT_SECRET pins the HS256
 	// session secret so a minted cookie verifies regardless of the machine.
 	t.Setenv("DATA_DIR", t.TempDir())
 	t.Setenv("JWT_SECRET", "integration-suite-jwt-secret")

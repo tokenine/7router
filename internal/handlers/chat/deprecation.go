@@ -1,13 +1,13 @@
 package chat
 
 import (
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 	"context"
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // deprecationRecordTTL bounds how long a deprecation is cached in memory after

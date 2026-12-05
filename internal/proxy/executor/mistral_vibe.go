@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/fastjson"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/fastjson"
+	"7router/proxy/internal/providers"
 )
 
 // The Mistral Vibe wire contract from github.com/Classic298/mistral-gateway.

@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 // Port of upstream src/app/api/providers/[id]/test/testUtils.js: a real probe

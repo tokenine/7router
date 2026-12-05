@@ -3,10 +3,10 @@ package shared
 import (
 	"sync"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/headroom"
-	"9router/proxy/internal/tokensaver"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/headroom"
+	"7router/proxy/internal/tokensaver"
+	"7router/proxy/internal/translator"
 )
 
 // TokenSaverConfig holds runtime-configurable token saver flags and levels.

@@ -4,7 +4,7 @@ import (
 	json "encoding/json/v2"
 	"strings"
 
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 // ExtractAPIKey gets the API key from a connection's data.

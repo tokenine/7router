@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // dashscopeCacheProviders are the DashScope-family providers that keep Claude

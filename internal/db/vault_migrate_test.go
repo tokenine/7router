@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/vault"
 )
 
 // migrationEnv is a Repo over a throwaway file database with a vault attached.

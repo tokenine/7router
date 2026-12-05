@@ -14,13 +14,13 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
 )
 
 // setupSettingsTestDB extends the shared dashboard schema with the tables the
 // backup export walks (providerNodes/proxyPools are created elsewhere in prod).
-// DATA_DIR is isolated per test so the CLI-token files never touch ~/.9router.
+// DATA_DIR is isolated per test so the CLI-token files never touch ~/.7router.
 func setupSettingsTestDB(t *testing.T) (*db.Repo, func()) {
 	t.Helper()
 	t.Setenv("DATA_DIR", t.TempDir())
@@ -473,7 +473,7 @@ func TestHandleImportDatabase_LegacyZipArchive(t *testing.T) {
 	payload := `{"settings":{"requireLogin":true},"providerConnections":[{"id":"conn-zip","provider":"deepseek","authType":"apikey","isActive":true,"priority":1,"apiKey":"sk-zip"}],"customModels":[]}`
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
-	f, err := zw.Create("9router-backup.json")
+	f, err := zw.Create("7router-backup.json")
 	if err != nil {
 		t.Fatalf("create zip entry: %v", err)
 	}

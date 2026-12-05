@@ -16,8 +16,8 @@ import (
 
 	"modernc.org/sqlite"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 // requestReads counts the exact SQL statements a request path pays for, so a

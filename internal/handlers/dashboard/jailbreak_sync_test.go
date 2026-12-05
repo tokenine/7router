@@ -1,7 +1,7 @@
 package dashboard
 
 import (
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -291,7 +291,7 @@ func TestJailbreakSyncPresetID(t *testing.T) {
 		want   string
 	}{
 		{"owner prefix", "togg53192-cmd/jailbreaks", "DeepSeek/deepseek v4.md", "togg53192-cmd_jailbreaks-deepseek-v4"},
-		{"url form", "https://github.com/giienew/9router-pro", "Opus v2.md", "giienew_9router-pro-opus-v2"},
+		{"url form", "https://github.com/giienew/7router-pro", "Opus v2.md", "giienew_7router-pro-opus-v2"},
 		{"already prefixed", "me/repo", "me_repo-model-v1.md", "me-repo-model-v1"},
 		{"underscore prefixed", "me/repo", "me-repo-model-v1.md", "me-repo-model-v1"},
 	}

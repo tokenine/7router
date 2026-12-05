@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func tallyFirst(h *ChatHandler, models []string, comboName string, stickyLimit int, calls int, weights ...map[string]int) map[string]int {

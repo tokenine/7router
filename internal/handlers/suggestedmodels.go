@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/pricing"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/pricing"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // suggestedModel mirrors the shape returned by the Next.js
@@ -24,7 +24,7 @@ type suggestedModel struct {
 }
 
 // Port of the FILTERS map in
-// src/app/api/providers/suggested-models/filters.js (upstream 9router).
+// src/app/api/providers/suggested-models/filters.js (upstream 7router).
 var (
 	knownFreeOpencodeModels = pricing.KnownFreeModels
 	deadFreeOpencodeModels  = map[string]bool{"deepseek-v4-flash-free": true}

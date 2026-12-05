@@ -14,12 +14,12 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/audit"
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/audit"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
 	"github.com/go-chi/chi/v5"
 	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 )
@@ -398,7 +398,7 @@ func (h *DashboardHandler) HandleAuditExport(w http.ResponseWriter, r *http.Requ
 	}
 	f.Limit = 1000
 	w.Header().Set("Content-Type", "application/x-ndjson")
-	w.Header().Set("Content-Disposition", `attachment; filename="9router-audit-`+time.Now().UTC().Format("20060102-150405")+`.jsonl"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="7router-audit-`+time.Now().UTC().Format("20060102-150405")+`.jsonl"`)
 	bw := newExportWriter(w)
 	enc := json.NewEncoder(bw)
 	written := 0

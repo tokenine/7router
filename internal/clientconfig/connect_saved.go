@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"9router/proxy/internal/atomicfile"
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/atomicfile"
+	"7router/proxy/internal/constants"
 )
 
 // The `connect` credential file: the masked key the report shows, the default
@@ -51,9 +51,9 @@ func connectSavedPath(env func(string) string) string {
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
-		return filepath.Join(".9router", "connect.env")
+		return filepath.Join(".7router", "connect.env")
 	}
-	return filepath.Join(home, ".9router", "connect.env")
+	return filepath.Join(home, ".7router", "connect.env")
 }
 
 // connectSavedPassword returns the stored password only for the server it was

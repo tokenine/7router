@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func nestedMap(m map[string]any, key string) map[string]any {

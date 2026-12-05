@@ -13,8 +13,8 @@ import (
 	"sync"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 )
 
 // planOrderToken builds the smallest JWT the resolver accepts: a header, a

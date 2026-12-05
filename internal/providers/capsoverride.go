@@ -17,7 +17,7 @@ import (
 // An operator can pin any of the eleven capability fields on one provider+model
 // pair. The override is SPARSE: a field the operator left on Auto is absent, so
 // detection still answers it. This mirrors upstream
-// src/lib/userModelCaps.js + MODEL_CAPS_OVERRIDE_META (9router-pro v0.5.109).
+// src/lib/userModelCaps.js + MODEL_CAPS_OVERRIDE_META (7router-pro v0.5.109).
 //
 // The package stays DB-free the same way the synced catalog does: the server
 // pushes a loader in with InstallModelCapsOverrideLoader, and this file holds

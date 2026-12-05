@@ -17,7 +17,7 @@ import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // gatewayToolDefs are the tool definitions added to mcpTools when a Repo is

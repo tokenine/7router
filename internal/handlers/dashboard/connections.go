@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // HandleGetConnections handles GET /api/connections.
@@ -34,7 +34,7 @@ func (h *DashboardHandler) HandleGetConnections(w http.ResponseWriter, r *http.R
 }
 
 // HandleGetProvidersClient handles GET /api/providers and GET /api/providers/client.
-// Mirrors upstream 9router providers/client route: usage-eligible connections
+// Mirrors upstream 7router providers/client route: usage-eligible connections
 // only, with provider/accountStatus filters, priority|provider sort, and
 // page/pageSize pagination plus providerOptions and totals.
 func (h *DashboardHandler) HandleGetProvidersClient(w http.ResponseWriter, r *http.Request) {

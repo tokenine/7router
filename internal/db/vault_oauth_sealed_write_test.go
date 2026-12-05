@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/vault"
 )
 
 // TestVaultOAuthWriteSealsCredentials pins that credentials written through

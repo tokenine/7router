@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/errclass"
+	"7router/proxy/internal/errclass"
 )
 
 // The registry is keyed on provider plus model, with both lowercased: the same

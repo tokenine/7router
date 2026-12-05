@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // TestOpencodeProxyFromFallbackTransport pins the stealth-lane fix: the

@@ -195,7 +195,7 @@ type SettingsData struct {
 	// Off by default: an unconfigured proxy must not be a slow path on every
 	// request.
 	HeadroomEnabled bool `json:"headroomEnabled"`
-	// HeadroomAutostart launches the local Headroom proxy daemon on 9router boot.
+	// HeadroomAutostart launches the local Headroom proxy daemon on 7router boot.
 	// It is decoupled from HeadroomEnabled so operators who run Headroom standalone or
 	// selectively toggle request compression still have the proxy ready on startup.
 	HeadroomAutostart bool `json:"headroomAutostart"`
@@ -232,7 +232,7 @@ type SettingsData struct {
 	SemanticCacheEnabled    bool `json:"semanticCacheEnabled"`
 	SemanticCacheTTL        int  `json:"semanticCacheTTL,omitempty"`
 	SemanticCacheMaxEntries int  `json:"semanticCacheMaxEntries,omitempty"`
-	// ClaudeCacheTTL picks the prompt-cache window for the head anchors 9router
+	// ClaudeCacheTTL picks the prompt-cache window for the head anchors 7router
 	// writes onto Claude requests: "5m" (default) or "1h". The two are billed
 	// differently — a cache write costs 1.25x at 5m and 2x at 1h — and which is
 	// cheaper depends on how long the operator's sessions pause between turns.

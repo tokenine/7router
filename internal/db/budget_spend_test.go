@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/budget"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/budget"
+	"7router/proxy/internal/handlerutil"
 )
 
 // TestSpendForKeySinceQueryPlan pins the plan the per-request budget read

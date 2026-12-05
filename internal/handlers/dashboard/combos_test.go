@@ -9,9 +9,9 @@ import (
 	"slices"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // seedConnection inserts one providerConnections row so the auto free-tier

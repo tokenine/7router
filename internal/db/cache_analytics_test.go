@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/analyticsrange"
+	"7router/proxy/internal/analyticsrange"
 )
 
 func setupAnalyticsTestDB(t *testing.T) (*Repo, func()) {

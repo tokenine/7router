@@ -5,7 +5,7 @@ import (
 
 	"time"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // liveCooldown is a cooldown badge whose window is still open, which is the only

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"9router/proxy/internal/guardrails"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/guardrails"
+	"7router/proxy/internal/proxy"
 )
 
 // guardrailBlockFailure converts a policy refusal into the failure the routing

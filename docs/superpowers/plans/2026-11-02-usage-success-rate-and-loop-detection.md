@@ -20,7 +20,7 @@
 - **Performance:** Module detection phải thực thi $< 0.1\text{ms}$ mỗi request, không làm chậm pipeline proxy.
 - **Client aborts:** Yêu cầu bị hủy bởi người dùng (Ctrl+C / client context canceled / 499) được đánh dấu `canceled` và KHÔNG tính vào `TotalErrors`.
 - **Backward compatibility:** Không phá vỡ định dạng API cũ của `/api/usage/stats`, `/api/usage/dashboard` và `/api/usage/stream`.
-- **UI Design System:** Tuân thủ design token và theme màu hiện có của 9router-go (dark/light, text-success, text-warning, text-red-500, surface, border).
+- **UI Design System:** Tuân thủ design token và theme màu hiện có của 7router-go (dark/light, text-success, text-warning, text-red-500, surface, border).
 
 ## Review Focus
 
@@ -181,8 +181,8 @@ import (
 	"errors"
 	"net/http"
 	"testing"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/usagetracker"
 )
 
 func TestRecordFailureUsage_DifferentiatesCanceledFromError(t *testing.T) {
@@ -270,7 +270,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func TestUsageStats_CalculatesSuccessRate(t *testing.T) {

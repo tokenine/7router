@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/tokensaver"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/tokensaver"
 	json "encoding/json/v2"
 )
 

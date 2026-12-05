@@ -3,7 +3,7 @@ package modelbreaker
 import (
 	"testing"
 
-	"9router/proxy/internal/errclass"
+	"7router/proxy/internal/errclass"
 )
 
 // TestCountsTowardBreaker pins the #1450 rule: only an availability failure

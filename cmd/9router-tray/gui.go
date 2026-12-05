@@ -10,7 +10,7 @@
 // Windows is in the constraint without a tag because systray reaches the Win32
 // API directly there: no cgo, no pkg-config, nothing to install. Requiring a
 // tag on the one platform that builds out of the box would mean a plain
-// `go build ./cmd/9router-tray/` silently produces the stub instead.
+// `go build ./cmd/7router-tray/` silently produces the stub instead.
 package main
 
 import (
@@ -26,7 +26,7 @@ import (
 
 	"github.com/getlantern/systray"
 
-	"9router/proxy/internal/tray"
+	"7router/proxy/internal/tray"
 )
 
 //go:embed tray.ico

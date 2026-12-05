@@ -3,7 +3,7 @@ package chat
 import (
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // compatibleNodeLaneURL completes a custom provider node's baseUrl into the

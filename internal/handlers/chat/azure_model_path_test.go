@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // TestForwardAzureRequest_EscapesDeploymentSegment pins the boundary with a

@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 
-	"9router/proxy/internal/atomicfile"
+	"7router/proxy/internal/atomicfile"
 )
 
 // RunLogMaxBytes is the cap the background log is trimmed to at open time.

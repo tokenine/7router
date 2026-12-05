@@ -21,7 +21,7 @@ import (
 )
 
 // scopeName is the instrumentation scope of exported audit records.
-const scopeName = "9router/proxy/internal/audit"
+const scopeName = "7router/proxy/internal/audit"
 
 // EventNamePrefix prefixes every exported event.name. The keirouter.audit.*
 // namespaces are kept deliberately: the audit-log wire contract (column names,
@@ -31,7 +31,7 @@ const EventNamePrefix = "keirouter.audit."
 
 // defaultServiceName is the service.name resource attribute when neither the
 // OTEL_SERVICE_NAME variable nor a caller-supplied name sets it.
-const defaultServiceName = "9router-go"
+const defaultServiceName = "7router-go"
 
 // OTLPConfig configures an OTLPExporter. Build it with ResolveOTLPConfig.
 type OTLPConfig struct {

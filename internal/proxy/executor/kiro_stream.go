@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // ---- Kiro EventStream → OpenAI SSE ----
@@ -387,7 +387,7 @@ func handleKiroStream(w http.ResponseWriter, req *Request, upstream io.Reader) e
 }
 
 // kiroCatalogModel maps the requested model onto its catalog key: the
-// provider prefix and the 9router-only -thinking/-agentic suffixes go, the
+// provider prefix and the 7router-only -thinking/-agentic suffixes go, the
 // dashed spelling stays (the dotted upstream alias is not a catalog key).
 func kiroCatalogModel(model string) string {
 	if _, after, ok := strings.Cut(model, "/"); ok {

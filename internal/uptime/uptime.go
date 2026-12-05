@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // DefaultInterval is how often a heartbeat is pushed when the operator has not

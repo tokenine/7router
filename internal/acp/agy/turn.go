@@ -126,7 +126,7 @@ func runPooledTurn(ctx context.Context, opts TurnOptions, bin, canonical string,
 func runColdTurn(ctx context.Context, opts TurnOptions, bin, canonical string, prompt []PromptBlock, onEvent func(TurnEvent)) error {
 	root := opts.AccountRoot
 	if root == "" {
-		root = filepath.Join(os.TempDir(), "9router-agy-acp-default")
+		root = filepath.Join(os.TempDir(), "7router-agy-acp-default")
 	}
 	dir, err := NewAccountDir(root)
 	if err != nil {
@@ -149,7 +149,7 @@ func runColdTurn(ctx context.Context, opts TurnOptions, bin, canonical string, p
 	// initialize — protocolVersion 1 is what agy 1.5.9 answers.
 	if _, err := client.Call(ctx, "initialize", map[string]any{
 		"protocolVersion":    1,
-		"clientInfo":         map[string]any{"name": "9router", "version": "1.0"},
+		"clientInfo":         map[string]any{"name": "7router", "version": "1.0"},
 		"clientCapabilities": map[string]any{},
 	}); err != nil {
 		return classifyError(err)

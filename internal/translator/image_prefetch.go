@@ -14,8 +14,8 @@ import (
 	"syscall"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/netguard"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/netguard"
 )
 
 // Safe image prefetch (G11). Remote image URLs in an inbound request are

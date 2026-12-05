@@ -55,7 +55,7 @@ func groupBySection(pages []*page) []pageGroup {
 // stylesheet the project page uses, a sidebar built from every page, the article
 // itself, and the client-side search box.
 //
-// Paths are relative because the site is served from the /9router-go/ project
+// Paths are relative because the site is served from the /7router-go/ project
 // subpath, where a root-absolute /style.css would 404. The README is one level
 // up at index.html, so the wordmark points there.
 //
@@ -68,8 +68,8 @@ const wikiTemplate = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ .Page.Title }} — 9router-go Wiki</title>
-    <meta name="description" content="9router-go documentation: {{ .Page.Title }}" />
+    <title>{{ .Page.Title }} — 7router-go Wiki</title>
+    <meta name="description" content="7router-go documentation: {{ .Page.Title }}" />
     <link rel="stylesheet" href="style.css" />
     <!-- The product's own icon, not a stand-in: the same SVG the dashboard
          serves from web/public/favicon.svg. The dark plate, the orange core and
@@ -83,13 +83,13 @@ const wikiTemplate = `<!doctype html>
       // Apply the stored theme before the first paint. Without this the page
       // renders in whatever the OS prefers and then repaints a moment later,
       // which is a white flash on a reader who chose dark — the exact symptom
-      // the dashboard's own boot avoids. Reads "9router-theme", the same key
+      // the dashboard's own boot avoids. Reads "7router-theme", the same key
       // TopBar.svelte writes, so a choice made in either surface holds in both.
       // Falls back to the OS preference, which is what the media query in
       // style.css provides on its own.
       (function () {
         try {
-          var stored = localStorage.getItem("9router-theme");
+          var stored = localStorage.getItem("7router-theme");
           if (stored !== "light" && stored !== "dark") return;
           var root = document.documentElement;
           root.classList.toggle("dark", stored === "dark");
@@ -988,7 +988,7 @@ const wikiTemplate = `<!doctype html>
               <image width="512" height="512" href="` + brandMarkPNG + `"/>
             </svg>
           </span>
-          <span>9router-go</span>
+          <span>7router-go</span>
         </a>
         <!-- The theme switcher, in the bar's far right. It sits beside the
              wordmark because it acts on this page, not on the wiki's contents,
@@ -1055,7 +1055,7 @@ const wikiTemplate = `<!doctype html>
                 <image width="512" height="512" href="` + brandMarkPNG + `"/>
               </svg>
             </span>
-            9router-go
+            7router-go
           </strong>
           <!-- The phone copy of search. Desktop has its own in the masthead,
                after the theme switcher; below 60rem the bar has no room for a
@@ -1427,7 +1427,7 @@ const wikiTemplate = `<!doctype html>
       })();
 
       // Theme switcher. Same contract as the dashboard's toggle: a "light" or
-      // "dark" class on <html>, stored under "9router-theme". The wiki is a
+      // "dark" class on <html>, stored under "7router-theme". The wiki is a
       // hand-written static page with no framework, so it cannot import the
       // Svelte component — it reuses the storage key and the class names, so a
       // reader's choice carries between the two surfaces instead of being asked
@@ -1465,7 +1465,7 @@ const wikiTemplate = `<!doctype html>
           document.documentElement.classList.toggle("dark", next === "dark");
           document.documentElement.classList.toggle("light", next === "light");
           try {
-            localStorage.setItem("9router-theme", next);
+            localStorage.setItem("7router-theme", next);
           } catch (e) {
             // Private browsing and some embedded contexts refuse storage. The
             // theme still applies for this visit; it just will not persist.
@@ -1477,7 +1477,7 @@ const wikiTemplate = `<!doctype html>
         });
         // Another tab changed the theme: follow it, so the two stay in step.
         window.addEventListener("storage", function (e) {
-          if (e.key !== "9router-theme") return;
+          if (e.key !== "7router-theme") return;
           if (e.newValue !== "light" && e.newValue !== "dark") return;
           document.documentElement.classList.toggle("dark", e.newValue === "dark");
           document.documentElement.classList.toggle("light", e.newValue === "light");

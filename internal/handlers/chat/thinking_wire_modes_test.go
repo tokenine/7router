@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/thinking"
 )
 
 // TestInjectProviderThinkingDialectKeys dispositions the operator-override keys

@@ -10,9 +10,9 @@ import (
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/customjson"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/customjson"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/proxy"
 )
 
 // customJSONProbePrompt is the user text the explicit "Send Test Request"

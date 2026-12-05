@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"math"
 	"strings"
 )

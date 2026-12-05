@@ -14,13 +14,13 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
+	"7router/proxy/internal/usagetracker"
 )
 
 func detectAudioMime(filename string) string {

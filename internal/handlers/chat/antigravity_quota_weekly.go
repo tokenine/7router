@@ -1,10 +1,10 @@
 package chat
 
 import (
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 	"bytes"
 	"context"
 	"fmt"

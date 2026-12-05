@@ -7,9 +7,9 @@ import (
 	"os"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
-	"9router/proxy/internal/keikey"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
+	"7router/proxy/internal/keikey"
 )
 
 // newHashTestRepo builds a database with the real schema and no seeded keys,

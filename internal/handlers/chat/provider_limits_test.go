@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/middleware"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/middleware"
 )
 
 // Provider-scope enforcement, request side. These tests cover the properties the

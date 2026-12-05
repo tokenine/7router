@@ -5,8 +5,8 @@ import (
 	"io"
 	"net/http"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/modelhealth"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/modelhealth"
 )
 
 // HandleGetModelHealth handles GET /api/models/health.

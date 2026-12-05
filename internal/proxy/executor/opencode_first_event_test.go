@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
 )
 
 // bodyFunc adapts a function to io.ReadCloser so a test can script reads.

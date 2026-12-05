@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/translator"
 )
 
 // encoding/json/v2 rejects a repeated member name and invalid UTF-8, so a

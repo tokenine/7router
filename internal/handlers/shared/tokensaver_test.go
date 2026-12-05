@@ -3,7 +3,7 @@ package shared
 import (
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func TestNewTokenSaverConfig(t *testing.T) {

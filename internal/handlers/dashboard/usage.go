@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/fetchgate"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/fetchgate"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
 )
 
 // quotaFetchGate paces every live quota read this handler makes (issue #30).

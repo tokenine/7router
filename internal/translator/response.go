@@ -1,7 +1,7 @@
 package translator
 
 import (
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 	"bytes"
 	"encoding/json/jsontext"
 	json "encoding/json/v2"

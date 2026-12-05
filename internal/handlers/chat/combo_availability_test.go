@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func seedAvailabilityConnection(t testing.TB, database *db.Repo, id, provider string, active int, baseURL string) {

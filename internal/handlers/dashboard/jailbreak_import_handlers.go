@@ -1,8 +1,8 @@
 package dashboard
 
 import (
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
 	"encoding/json"
 	"errors"
 	"fmt"

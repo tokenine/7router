@@ -10,8 +10,8 @@ import (
 
 	"github.com/samber/lo"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/pricing"
 )
 
 // providerPreferences is the request-level provider routing object, the
@@ -134,7 +134,7 @@ func (c *maxPriceCeiling) summary() string {
 }
 
 // providerPreferencesKey is the body field the object arrives under. It is
-// a 9router-go client-side routing hint, not an upstream request field, so
+// a 7router-go client-side routing hint, not an upstream request field, so
 // it is stripped from the body before forwarding.
 const providerPreferencesKey = "provider"
 

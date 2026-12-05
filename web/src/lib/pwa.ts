@@ -24,7 +24,7 @@ export function isStandalone(): boolean {
 // then fails a dynamic import with a 404 and shows a blank screen. Reload
 // once (guarded so a persistently broken deploy cannot loop) after clearing
 // the SW caches, which may hold the stale index that requested the dead chunk.
-const CHUNK_RELOAD_KEY = '9router-chunk-reload'
+const CHUNK_RELOAD_KEY = '7router-chunk-reload'
 
 export function selfHealStaleChunks() {
   if (typeof window === 'undefined') return

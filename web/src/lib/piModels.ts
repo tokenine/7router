@@ -1,8 +1,8 @@
-// Pi model entries for the `9router` provider in ~/.pi/agent/models.json.
+// Pi model entries for the `7router` provider in ~/.pi/agent/models.json.
 //
 // Port of upstream `src/shared/utils/piModels.js`.
 
-export const PI_PROVIDER_KEY = '9router'
+export const PI_PROVIDER_KEY = '7router'
 
 export const PI_CONTEXT_WINDOWS = [200000, 400000, 600000, 1000000]
 export const PI_MAX_TOKENS = [16000, 32000, 64000, 128000]

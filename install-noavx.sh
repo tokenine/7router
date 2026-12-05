@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the no-AVX variant of 9router-go: a linux-amd64 build that starts on
+# Install the no-AVX variant of 7router-go: a linux-amd64 build that starts on
 # x86-64 CPUs without AVX/AVX2 (Celeron/Pentium N-series, older Atom, some
 # VMs). The default asset is built with the same settings today; this name
 # exists so the choice is explicit and scriptable.

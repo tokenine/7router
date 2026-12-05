@@ -1,8 +1,8 @@
 package oauth
 
 import (
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/updater"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/updater"
 	"context"
 	"errors"
 	"io"
@@ -66,8 +66,8 @@ func TestRefreshCline(t *testing.T) {
 	if capturedUA != "9Router/"+updater.CurrentVersion {
 		t.Errorf("expected User-Agent '9Router/%s', got: %s", updater.CurrentVersion, capturedUA)
 	}
-	if capturedClientType != "9router" {
-		t.Errorf("expected X-CLIENT-TYPE '9router', got: %s", capturedClientType)
+	if capturedClientType != "7router" {
+		t.Errorf("expected X-CLIENT-TYPE '7router', got: %s", capturedClientType)
 	}
 
 	// Verify clinepass is registered in oauth registry

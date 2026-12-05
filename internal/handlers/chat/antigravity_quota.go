@@ -1,8 +1,8 @@
 package chat
 
 import (
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/translator"
 	"strings"
 	"sync"
 	"time"

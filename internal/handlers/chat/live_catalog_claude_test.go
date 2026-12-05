@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/models"
 )
 
 // The Claude Code OAuth connection (provider id "claude", the sk-ant-oat

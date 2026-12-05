@@ -13,7 +13,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // bedrockEventStream builds the AWS EventStream body Bedrock's

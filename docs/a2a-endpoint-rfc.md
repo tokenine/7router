@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03
 **Status:** Proposed — design for owner approval, no code written
-**Scope:** one new agent-facing surface on 9router-go: `GET /.well-known/agent.json` and
+**Scope:** one new agent-facing surface on 7router-go: `GET /.well-known/agent.json` and
 `POST /a2a` (JSON-RPC 2.0, v0.3 method names, SSE for the streaming method), mapped onto the
 chat lanes this gateway already serves.
 
@@ -54,7 +54,7 @@ same card always renders byte-identical).
 
 ```json
 {
-  "name": "9router-go",
+  "name": "7router-go",
   "description": "One gateway, 120+ providers: chat, messages, embeddings, media.",
   "url": "https://gateway.example.com/a2a",
   "version": "1.9.10",

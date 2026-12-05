@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // The reported failure: a connection whose stored x-client-version was pinned

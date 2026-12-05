@@ -11,7 +11,7 @@ Issues and pull requests use templates, so pick the right one rather than openin
 a blank report:
 
 - **Bug report** — something behaves incorrectly. Include a reproduction,
-  `9router-go version`, OS, and the log excerpt around the failure.
+  `7router-go version`, OS, and the log excerpt around the failure.
 - **Feature request** — the problem you cannot solve today, the surface it
   touches, and whether upstream already has it.
 - **Upstream parity** — a behaviour `decolua/9router` has that this gateway does
@@ -39,7 +39,7 @@ Every PR targets `main`. Branch from a clean `origin/main`:
 
 ```bash
 git fetch origin
-git worktree add ../9router-go-<slug> -b fix/<slug> origin/main
+git worktree add ../7router-go-<slug> -b fix/<slug> origin/main
 ```
 
 ## Changelog

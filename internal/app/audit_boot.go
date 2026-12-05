@@ -8,11 +8,11 @@ import (
 	"os"
 	"time"
 
-	"9router/proxy/internal/audit"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/updater"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/audit"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/updater"
+	"7router/proxy/internal/vault"
 )
 
 // auditStop stops the retention sweeper and the recorder (which drains its
@@ -85,7 +85,7 @@ func auditInstanceID() string {
 	if h, err := os.Hostname(); err == nil && h != "" {
 		return h
 	}
-	return "9router-go"
+	return "7router-go"
 }
 
 // resolveAuditChainKey returns the chain-signing key and a short name of its

@@ -11,7 +11,7 @@ package main
 import (
 	"fmt"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 func main() {

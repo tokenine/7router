@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
 )
 
 // newAccountEnv starts a gateway with an empty console buffer, so a case can

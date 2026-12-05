@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/models"
 )
 
 // TestInjectContextHeadersWritesTheBudget proves the response carries the
@@ -22,12 +22,12 @@ func TestInjectContextHeadersWritesTheBudget(t *testing.T) {
 	})
 
 	want := map[string]string{
-		"X-9router-Context-Window":          "132096",
-		"X-9router-Max-Input-Tokens":        "128000",
-		"X-9router-Max-Output-Tokens":       "4096",
-		"X-9router-Input-Tokens":            "130000",
-		"X-9router-Remaining-Input-Tokens":  "0",
-		"X-9router-Remaining-Output-Tokens": "4096",
+		"X-7router-Context-Window":          "132096",
+		"X-7router-Max-Input-Tokens":        "128000",
+		"X-7router-Max-Output-Tokens":       "4096",
+		"X-7router-Input-Tokens":            "130000",
+		"X-7router-Remaining-Input-Tokens":  "0",
+		"X-7router-Remaining-Output-Tokens": "4096",
 	}
 	for name, value := range want {
 		if got := rec.Header().Get(name); got != value {
@@ -41,8 +41,8 @@ func TestInjectContextHeadersWritesTheBudget(t *testing.T) {
 func TestInjectContextHeadersSkipsAnUnknownWindow(t *testing.T) {
 	rec := httptest.NewRecorder()
 	injectContextHeaders(rec, contextBudget{input: 10})
-	if got := rec.Header().Get("X-9router-Context-Window"); got != "" {
-		t.Errorf("X-9router-Context-Window = %q, want empty", got)
+	if got := rec.Header().Get("X-7router-Context-Window"); got != "" {
+		t.Errorf("X-7router-Context-Window = %q, want empty", got)
 	}
 }
 
@@ -82,12 +82,12 @@ func TestClearContextHeadersRemovesThem(t *testing.T) {
 	clearContextHeaders(rec)
 
 	for _, name := range []string{
-		"X-9router-Context-Window",
-		"X-9router-Max-Input-Tokens",
-		"X-9router-Max-Output-Tokens",
-		"X-9router-Input-Tokens",
-		"X-9router-Remaining-Input-Tokens",
-		"X-9router-Remaining-Output-Tokens",
+		"X-7router-Context-Window",
+		"X-7router-Max-Input-Tokens",
+		"X-7router-Max-Output-Tokens",
+		"X-7router-Input-Tokens",
+		"X-7router-Remaining-Input-Tokens",
+		"X-7router-Remaining-Output-Tokens",
 	} {
 		if got := rec.Header().Get(name); got != "" {
 			t.Errorf("%s = %q, want empty after clear", name, got)

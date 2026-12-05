@@ -3,7 +3,7 @@ package chat
 import (
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func inventoryProvider(t *testing.T, inv []ModelVisibilityProvider, key string) ModelVisibilityProvider {

@@ -121,7 +121,7 @@ func TestCLIDetectors_ClaudeHas9Router(t *testing.T) {
 			t.Fatal(err)
 		}
 		content := `{
-			// custom endpoint for 9router
+			// custom endpoint for 7router
 			"env": {
 				"ANTHROPIC_BASE_URL": "http://127.0.0.1:20130/v1",
 			}

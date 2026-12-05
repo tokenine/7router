@@ -7,11 +7,11 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"9router/proxy/internal/clientconfig"
+	"7router/proxy/internal/clientconfig"
 )
 
 // connectCommand is the `connect` subcommand: point the local CLI tools at a
-// 9router server. It logs in, reuses or creates an API key, reads the model
+// 7router server. It logs in, reuses or creates an API key, reads the model
 // choices the operator already made on the server, and writes each selected
 // client's own config file.
 //
@@ -21,7 +21,7 @@ import (
 func connectCommand() *cli.Command {
 	return &cli.Command{
 		Name:      "connect",
-		Usage:     "Point the local CLI tools at a 9router server",
+		Usage:     "Point the local CLI tools at a 7router server",
 		ArgsUsage: "<server-url>",
 		// The argv is parsed by internal/clientconfig, not by urfave: that
 		// parser accepts the flags on either side of the URL, which is how the
@@ -64,7 +64,7 @@ func connectRun(cCtx *cli.Context) error {
 	}
 	argv := connectArgv(cCtx)
 	if hasConnectFlag(argv, "help") || hasConnectFlag(argv, "h") {
-		_, _ = fmt.Fprint(out, "9router connect <server-url> [options]\n\n"+connectUsage)
+		_, _ = fmt.Fprint(out, "7router connect <server-url> [options]\n\n"+connectUsage)
 		return nil
 	}
 	report, err := clientconfig.RunConnect(argv, clientconfig.ConnectOptions{
@@ -85,7 +85,7 @@ func connectRun(cCtx *cli.Context) error {
 	if hasConnectFlag(argv, "print-env") {
 		_, _ = fmt.Fprintf(out, "   export OPENAI_BASE_URL=%s\n", report.BaseURL)
 	}
-	_, _ = fmt.Fprintf(out, "   Undo with: 9router connect --reset --tools %s\n", connectFlagValue(argv, "tools", "claude"))
+	_, _ = fmt.Fprintf(out, "   Undo with: 7router connect --reset --tools %s\n", connectFlagValue(argv, "tools", "claude"))
 	return nil
 }
 

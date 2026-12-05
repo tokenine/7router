@@ -10,13 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/guardrails"
-	"9router/proxy/internal/jsonfence"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/shutdown"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/guardrails"
+	"7router/proxy/internal/jsonfence"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/shutdown"
+	"7router/proxy/internal/translator"
 )
 
 // sseSniffBytes bounds the head read that decides a mislabelled stream: SSE

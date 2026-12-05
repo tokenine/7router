@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 // TestResolveImageInput_RefusesPrivateAndLoopback pins that the vision bridge

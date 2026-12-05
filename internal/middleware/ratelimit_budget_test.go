@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/budget"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/budget"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/models"
 )
 
 // stubBudget is a budget.Reader with a fixed reading.

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	internalproxy "9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	internalproxy "7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 func TestParityRepeatedArgumentDelta(t *testing.T) {

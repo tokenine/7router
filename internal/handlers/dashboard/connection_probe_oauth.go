@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/executor"
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/oauth"
 )
 
 // probeOAuthConnection ports testOAuthConnection, including the gemini-cli /

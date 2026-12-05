@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func setupOAuthTestDB(t *testing.T) (*sql.DB, func()) {

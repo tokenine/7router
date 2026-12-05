@@ -9,7 +9,7 @@ import (
 // request can serialize to different bytes on every attempt. Prefix-based
 // prompt caches upstream (DeepSeek, Anthropic, OpenAI, Kimi, ...) key on the
 // exact request bytes, so a randomized order turns the shared prefix of every
-// turn after the first into a full cache miss. The JavaScript 9router this
+// turn after the first into a full cache miss. The JavaScript 7router this
 // project rewrites keeps insertion order and is deterministic by construction;
 // sorting restores that property here.
 var deterministicOpts = json.Deterministic(true)

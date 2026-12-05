@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/guardrails"
+	"7router/proxy/internal/guardrails"
 )
 
 // detailRowFixture builds the typed row the success path stores, with the same

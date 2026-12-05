@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/acp/agy"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/acp/agy"
+	"7router/proxy/internal/providers"
 )
 
 // buildFakeAGY writes a tiny ACP-speaking Go binary used as AGY_PATH.

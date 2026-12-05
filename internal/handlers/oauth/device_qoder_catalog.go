@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // Qoder post-login catalog fill — local compatibility fix.

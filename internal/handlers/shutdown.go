@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/shutdown"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/shutdown"
 )
 
 // HandleShutdown handles POST /api/version/shutdown: acknowledges the request

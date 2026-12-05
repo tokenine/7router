@@ -3,7 +3,7 @@ package handlerutil
 import (
 	"testing"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 )
 
 func TestWithDefaultUserAgent(t *testing.T) {

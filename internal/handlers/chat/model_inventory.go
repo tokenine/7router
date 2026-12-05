@@ -5,10 +5,10 @@ import (
 	"sort"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // ModelVisibilityEntry is one model on the dashboard's Models page.

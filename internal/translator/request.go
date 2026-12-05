@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/thinking"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/thinking"
 )
 
 var billingHeaderRegex = regexp.MustCompile(`(?i)^x-anthropic-billing-header:[^\n]*(?:\r?\n)?`)

@@ -6,7 +6,7 @@ import (
 
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // The Custom Headers feature is only real if the header reaches the upstream.

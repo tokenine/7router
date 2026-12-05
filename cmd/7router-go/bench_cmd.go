@@ -7,13 +7,13 @@ import (
 
 	"github.com/urfave/cli/v2"
 
-	"9router/proxy/internal/bench"
+	"7router/proxy/internal/bench"
 )
 
 // benchCommand is the `bench` subcommand: a one-command reproducible load
-// profile against the running gateway (parity with 9router-rust's
-// `9router bench`). The default target is this process's own daemon URL with
-// the health path, so a plain `9router-go bench` measures the local gateway
+// profile against the running gateway (parity with 7router-rust's
+// `7router bench`). The default target is this process's own daemon URL with
+// the health path, so a plain `7router-go bench` measures the local gateway
 // with no arguments.
 func benchCommand() *cli.Command {
 	return &cli.Command{

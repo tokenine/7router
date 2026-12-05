@@ -846,7 +846,7 @@ f6e5d4c3b2a1   redis:7-alpine "docker-entrypoint.s…"   2 hours ago     Up 2 ho
 
   onMount(async () => {
     try {
-      const savedLocale = localStorage.getItem('9router-locale') || localStorage.getItem('locale')
+      const savedLocale = localStorage.getItem('7router-locale') || localStorage.getItem('locale')
       if (savedLocale) locale = savedLocale
     } catch {}
 
@@ -1513,11 +1513,11 @@ f6e5d4c3b2a1   redis:7-alpine "docker-entrypoint.s…"   2 hours ago     Up 2 ho
 
     {#if headroomStatus.installed && headroomExpanded}
       <div class="mb-3 ml-1 pl-3 pb-4 border-l-2 border-border">
-        <!-- Autostart with 9router -->
+        <!-- Autostart with 7router -->
         <div class="flex items-center justify-between gap-4 py-2 border-b border-border/50 mb-3 max-w-lg">
           <div>
-            <p class="text-xs font-medium text-text-main">Autostart with 9router</p>
-            <p class="text-[11px] text-text-muted">Automatically launch local Headroom proxy when 9router-go boots</p>
+            <p class="text-xs font-medium text-text-main">Autostart with 7router</p>
+            <p class="text-[11px] text-text-muted">Automatically launch local Headroom proxy when 7router-go boots</p>
           </div>
           <Toggle
             size="sm"
@@ -2299,11 +2299,11 @@ f6e5d4c3b2a1   redis:7-alpine "docker-entrypoint.s…"   2 hours ago     Up 2 ho
 
     <div class="flex items-center justify-between py-2 border-t border-border">
       <div>
-        <p class="text-sm font-medium text-text-main">Autostart with 9router</p>
+        <p class="text-sm font-medium text-text-main">Autostart with 7router</p>
         <p class="text-xs text-text-muted">
           {!headroomStatus?.installed
             ? 'Requires Headroom to be installed first'
-            : 'Launch local Headroom proxy on 9router-go startup'}
+            : 'Launch local Headroom proxy on 7router-go startup'}
         </p>
       </div>
       <Toggle

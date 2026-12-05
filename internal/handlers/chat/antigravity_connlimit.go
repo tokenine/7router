@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/connlimit"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/connlimit"
+	"7router/proxy/internal/proxy"
 	"sync"
 )
 

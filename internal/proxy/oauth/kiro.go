@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/kiroidentity"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/kiroidentity"
 )
 
 func init() {

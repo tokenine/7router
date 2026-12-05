@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/connlimit"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/connlimit"
+	"7router/proxy/internal/handlerutil"
 )
 
 // HandleReorderConnection handles POST /api/connections/{id}/reorder.

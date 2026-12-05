@@ -49,8 +49,8 @@ const authEndpoints = {
       body: JSON.stringify({ password, ...(advancedMode === undefined ? {} : { advancedMode }) }),
     })
     if (res.ok) {
-      sessionStorage.setItem('9router_auth', 'true')
-      localStorage.setItem('9router_auth', 'true')
+      sessionStorage.setItem('7router_auth', 'true')
+      localStorage.setItem('7router_auth', 'true')
       return { success: true }
     }
     let errText = 'Setup failed'
@@ -72,8 +72,8 @@ const authEndpoints = {
     if (res.ok) {
       // The server sets the httpOnly auth_token cookie on success; the client
       // gate mirrors what api.login does.
-      sessionStorage.setItem('9router_auth', 'true')
-      localStorage.setItem('9router_auth', 'true')
+      sessionStorage.setItem('7router_auth', 'true')
+      localStorage.setItem('7router_auth', 'true')
       return { success: true }
     }
     let errText = 'Setup failed'
@@ -93,8 +93,8 @@ const authEndpoints = {
       const data = await res.json()
       // The server sets the httpOnly auth_token cookie; this flag only drives
       // the client-side gate (isAuthenticated) since JS cannot read it.
-      sessionStorage.setItem('9router_auth', 'true')
-      localStorage.setItem('9router_auth', 'true')
+      sessionStorage.setItem('7router_auth', 'true')
+      localStorage.setItem('7router_auth', 'true')
       return { success: true, mustChangePassword: !!data.mustChangePassword }
     }
     let errText = 'Invalid password'
@@ -181,8 +181,8 @@ const authEndpoints = {
     try {
       await fetch('/api/auth/logout', { method: 'POST' })
     } catch {}
-    sessionStorage.removeItem('9router_auth')
-    localStorage.removeItem('9router_auth')
+    sessionStorage.removeItem('7router_auth')
+    localStorage.removeItem('7router_auth')
   },
 }
 

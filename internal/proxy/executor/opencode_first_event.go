@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/proxy"
 )
 
 // The OpenCode free-tier gate is unusual in two ways that only matter before

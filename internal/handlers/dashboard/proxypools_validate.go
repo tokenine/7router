@@ -11,9 +11,9 @@ import (
 	"reflect"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/proxy"
 )
 
 // proxyPoolType enumerates the valid proxy pool types accepted by /api/proxy-pools.

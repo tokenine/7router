@@ -75,8 +75,8 @@ func TestCodexProfiles_ListEmpty(t *testing.T) {
 
 func TestCodexProfiles_ListAndModel(t *testing.T) {
 	codexProfilesSeed(t, map[string]string{
-		"fast.config.toml":  "# codex -p fast\nmodel = \"gpt-5.5\"\nmodel_provider = \"9router\"\n",
-		"slow.config.toml":  "# codex -p slow\nmodel = 'claude-opus-5'\nmodel_provider = \"9router\"\n",
+		"fast.config.toml":  "# codex -p fast\nmodel = \"gpt-5.5\"\nmodel_provider = \"7router\"\n",
+		"slow.config.toml":  "# codex -p slow\nmodel = 'claude-opus-5'\nmodel_provider = \"7router\"\n",
 		"config.toml":       "model = \"the-default-profile\"\n", // never listed
 		"hand-written.toml": "model = \"ignored\"\n",             // not a profile file
 	})
@@ -122,7 +122,7 @@ func TestCodexProfiles_Create(t *testing.T) {
 	if !strings.Contains(string(raw), wantContent) {
 		t.Errorf("file = %q, want %q", raw, wantContent)
 	}
-	if !strings.Contains(string(raw), "model_provider = \"9router\"") {
+	if !strings.Contains(string(raw), "model_provider = \"7router\"") {
 		t.Errorf("file = %q, want the provider pin", raw)
 	}
 

@@ -17,7 +17,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy"
 )
 
 //go:embed zcode_identity_system.json
@@ -137,7 +137,7 @@ func zcodeSessionID(conversationKey, seed string) string {
 	}
 	seed = strings.TrimSpace(seed)
 	if seed == "" {
-		seed = zcodeEnvOr("ZCODE_SESSION_SEED", "9router-zcode")
+		seed = zcodeEnvOr("ZCODE_SESSION_SEED", "7router-zcode")
 	}
 	mac := hmac.New(sha256.New, []byte(seed))
 	mac.Write([]byte{0})

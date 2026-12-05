@@ -144,7 +144,7 @@ Mỗi bên một gateway thật, state synthetic riêng, không chung DB:
 
 | | Node | Go |
 | --- | --- | --- |
-| artifact | bản standalone đã publish (`0.5.99-local.4`), không build lại trong lúc đo | `go build ./cmd/9router-go` |
+| artifact | bản standalone đã publish (`0.5.99-local.4`), không build lại trong lúc đo | `go build ./cmd/7router-go` |
 | port | 20928 | 20130 |
 | `DATA_DIR` | thư mục riêng, ngoài home thật | thư mục riêng, ngoài home thật |
 | state | `POST /api/provider-nodes` → `POST /api/providers` → `POST /api/keys` → `PUT /api/models/alias` | `POST /api/provider-nodes` → `POST /api/connections` → `POST /api/keys` → `PUT /api/models/alias` |

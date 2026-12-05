@@ -8,7 +8,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // compatibleResponsesWire is what the fake /responses upstream received.

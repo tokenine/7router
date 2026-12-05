@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // End-to-end coverage for the closed-free-tier path: the 503 mapping, the

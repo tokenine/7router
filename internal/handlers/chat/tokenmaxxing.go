@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/models"
 )
 
 type QuotaWindow struct {

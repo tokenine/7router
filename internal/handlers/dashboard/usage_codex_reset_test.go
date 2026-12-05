@@ -6,16 +6,16 @@ import (
 	"io"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 	"bytes"
 	json "encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/codexquota"
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/codexquota"
+	"7router/proxy/internal/handlers/chat"
 )
 
 // insertResetCreditConn seeds a provider connection the reset-credit handlers

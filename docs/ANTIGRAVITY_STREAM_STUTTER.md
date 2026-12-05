@@ -1,6 +1,6 @@
 # Antigravity Streaming Stutter — Akar Masalah & Rencana Optimasi
 
-Tanggal: 2026-11-15 · Model diuji: `ag/gemini-3.8-flash-high` · Gateway: 9router-go @ `921db441b`
+Tanggal: 2026-11-15 · Model diuji: `ag/gemini-3.8-flash-high` · Gateway: 7router-go @ `921db441b`
 
 ## Gejala
 
@@ -44,5 +44,5 @@ Idealnya output antigravity tiba sebagai rangkaian chunk bertahap seperti provid
 ## Verifikasi
 
 - Pengukuran: `curl -N` dengan timestamp per baris (`date +%s%N`) di sisi klien, 7 run, model sama, prompt 80–400 kata.
-- Log relay: `E:/project/database/9router/run/gateway.log` (`stream ended chunks=... bytesWritten=...` dan `[usage] ... ttft_ms=... latency_ms=...`).
+- Log relay: `E:/project/database/7router/run/gateway.log` (`stream ended chunks=... bytesWritten=...` dan `[usage] ... ttft_ms=... latency_ms=...`).
 - Buktikan klaim "gateway tidak menggumpalkan" dengan: log `chunks=N` == jumlah `data:` event yang diterima klien untuk stream yang sama.

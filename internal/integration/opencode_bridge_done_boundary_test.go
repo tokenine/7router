@@ -15,7 +15,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // Regression for the free-tier-model-watch cron failures of 2026-11-19:

@@ -8,8 +8,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/proxy/executor"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/proxy/executor"
 )
 
 // Grok Imagine's media lane, ported from upstream

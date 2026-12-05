@@ -275,10 +275,10 @@ const baseLink = {
   models: 'auto' as const, prefix: 'a', name: 'A', note: '', type: 'openai-compatible', apiType: 'chat',
 }
 
-describe('9router:// scheme', () => {
+describe('7router:// scheme', () => {
   it('round-trips through base64url', () => {
     const token = encodeScheme([baseLink])
-    expect(token.startsWith('9router://')).toBe(true)
+    expect(token.startsWith('7router://')).toBe(true)
     expect(decodeScheme(token)).toEqual([baseLink])
   })
 
@@ -301,26 +301,26 @@ describe('9router:// scheme', () => {
 
   it('rejects an empty payload', () => {
     expect(() => encodeScheme([])).toThrow(/nothing to encode/)
-    expect(() => decodeScheme('9router://')).toThrow(/empty/)
+    expect(() => decodeScheme('7router://')).toThrow(/empty/)
   })
 
   it('rejects malformed base64', () => {
-    expect(() => decodeScheme('9router://not-base64!!')).toThrow(/not valid base64url/)
+    expect(() => decodeScheme('7router://not-base64!!')).toThrow(/not valid base64url/)
   })
 
   it('re-enforces the caps on decode', () => {
     const nine = Array.from({ length: 9 }, (_, i) => ({ ...baseLink, prov: `p${i}` }))
     const b64 = btoa(JSON.stringify({ version: 1, links: nine })).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-    expect(() => decodeScheme('9router://' + b64)).toThrow(/over the 8 limit/)
+    expect(() => decodeScheme('7router://' + b64)).toThrow(/over the 8 limit/)
   })
 
   it('accepts a bare array without the version wrapper', () => {
     const b64 = btoa(JSON.stringify([baseLink])).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-    expect(decodeScheme('9router://' + b64)).toEqual([baseLink])
+    expect(decodeScheme('7router://' + b64)).toEqual([baseLink])
   })
 })
 
-describe('.9router.json file', () => {
+describe('.7router.json file', () => {
   it('round-trips', () => {
     const text = encodeShareFile([baseLink, { ...baseLink, prov: 'anthropic-compatible-b', type: 'anthropic-compatible', apiType: '' }])
     const parsed = JSON.parse(text)
@@ -369,6 +369,6 @@ describe('parseShareInput — the unified entry point', () => {
   })
 
   it('throws for a malformed scheme token rather than returning null', () => {
-    expect(() => parseShareInput('9router://garbage!!')).toThrow()
+    expect(() => parseShareInput('7router://garbage!!')).toThrow()
   })
 })

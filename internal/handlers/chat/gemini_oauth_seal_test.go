@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/proxy/oauth"
-	"9router/proxy/internal/vault"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/vault"
 )
 
 func TestChatOAuthRefresh_VaultSealedConnections(t *testing.T) {

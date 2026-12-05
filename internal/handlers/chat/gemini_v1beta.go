@@ -9,10 +9,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	internalproxy "9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	internalproxy "7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // Gemini API surface: GET /v1beta/models and
@@ -98,7 +98,7 @@ func (h *ChatHandler) HandleGeminiListModels(w http.ResponseWriter, r *http.Requ
 		out.Models = append(out.Models, GeminiListModel{
 			Name:        "models/" + id,
 			DisplayName: id,
-			Description: "Routed by 9router",
+			Description: "Routed by 7router",
 			SupportedGenerationMethods: []string{
 				"generateContent",
 				"streamGenerateContent",

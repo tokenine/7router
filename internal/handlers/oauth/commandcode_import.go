@@ -8,7 +8,7 @@ import (
 	"runtime"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // commandcodeAuthCandidates lists the paths the Command Code CLI writes its

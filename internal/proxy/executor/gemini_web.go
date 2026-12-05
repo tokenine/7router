@@ -9,8 +9,8 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // ForwardGeminiWeb routes a chat completion to gemini.google.com.

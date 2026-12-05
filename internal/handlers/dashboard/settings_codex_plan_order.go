@@ -3,7 +3,7 @@ package dashboard
 import (
 	"strings"
 
-	"9router/proxy/internal/codexplan"
+	"7router/proxy/internal/codexplan"
 )
 
 // applyCodexPlanOrderUpdate normalizes the two Codex plan-order keys in place,

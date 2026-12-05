@@ -9,9 +9,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/proxy/executor/mcodelease"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/proxy/executor/mcodelease"
 )
 
 // leaseProviders are the MiniMax Code connections that can borrow the desktop

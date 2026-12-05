@@ -9,10 +9,10 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/codexquota"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/codexquota"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/log"
 )
 
 // Codex reset credits — port of OmniRoute's

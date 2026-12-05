@@ -111,7 +111,7 @@ describe("readPiModels reads the card state back out", () => {
   it("reads capabilities, tolerating plain string entries", () => {
     const parsed = readPiModels({
       providers: {
-        "9router": {
+        "7router": {
           models: [
             "plain/string-entry",
             {

@@ -14,13 +14,13 @@ import (
 	"testing"
 )
 
-// `9router connect <server-url>` drives the pieces this package already owns —
+// `7router connect <server-url>` drives the pieces this package already owns —
 // URL validation, the redirect policy, the password prompt, the nine adapters —
 // from one entry point. These tests pin what the operator observes: the files
 // written under an isolated home, the credential that never reaches stdout, and
 // the zero-write/zero-request guarantee of --dry-run.
 
-// connectFixture is one fake 9router server: a dashboard login, a key list and
+// connectFixture is one fake 7router server: a dashboard login, a key list and
 // the per-tool settings reads. Everything is loopback, so no test reaches a
 // real host or a real credential.
 type connectFixture struct {
@@ -132,7 +132,7 @@ func (f *connectFixture) handleToolSettings(w http.ResponseWriter, r *http.Reque
 	case "codex":
 		_, _ = w.Write([]byte(`{"tool":"codex","currentConfig":{"model":"fixture-codex-model"}}`))
 	case "opencode":
-		_, _ = w.Write([]byte(`{"tool":"opencode","currentConfig":{"model":"9router/ocg/deepseek-flash"}}`))
+		_, _ = w.Write([]byte(`{"tool":"opencode","currentConfig":{"model":"7router/ocg/deepseek-flash"}}`))
 	default:
 		_, _ = w.Write([]byte(`{"tool":"` + id + `"}`))
 	}

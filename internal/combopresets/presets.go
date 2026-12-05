@@ -12,7 +12,7 @@ import (
 	"regexp"
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // ErrUnknownSource is returned by Build for anything that is not a preset

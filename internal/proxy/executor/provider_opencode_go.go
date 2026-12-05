@@ -10,11 +10,11 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/constants"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/constants"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/translator"
 )
 
 // isOpencodeResponsesModel ports the upstream free-executor lane rule
@@ -115,7 +115,7 @@ func outputBudgetOf(v any) (int64, bool) {
 }
 
 // museSparkEffortSuffix returns the reasoning effort a caller encoded in the
-// model id, e.g. "muse-spark-1.3(high)". The parenthesised level is 9router
+// model id, e.g. "muse-spark-1.3(high)". The parenthesised level is 7router
 // request notation and never part of the wire id — which is why the callers
 // strip it before dispatch — but the intent it carried is still the caller's.
 func museSparkEffortSuffix(rawModel string) string {

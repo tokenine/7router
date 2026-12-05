@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/proxy"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/proxy"
 )
 
 // deviceProviders lists providers supporting the device-code family.

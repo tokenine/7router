@@ -9,7 +9,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // TestHandleChatCompletions_ProviderPreferences drives the feature through

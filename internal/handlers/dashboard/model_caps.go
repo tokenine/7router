@@ -5,10 +5,10 @@ import (
 	"slices"
 	"strings"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/pricing"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/pricing"
+	"7router/proxy/internal/providers"
 )
 
 // isModelFree evaluates whether a model is free by combining suffix heuristic

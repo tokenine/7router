@@ -40,7 +40,7 @@ func RewriteAntigravityUserAgent(userAgent, version string) string {
 	return userAgent
 }
 
-// HandleAntigravity intercepts Antigravity Gemini-native requests and forwards to 9router.
+// HandleAntigravity intercepts Antigravity Gemini-native requests and forwards to 7router.
 // It preserves client identity for catalog requests (fetchAvailableModels) and only
 // overrides IDE version for generation endpoints (:generateContent/:streamGenerateContent)
 // to keep compatibility while letting the IDE see new models (#3414).

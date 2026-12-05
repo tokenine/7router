@@ -3,19 +3,19 @@ package chat
 import (
 	"context"
 
-	json "9router/proxy/internal/fastjson"
-	"9router/proxy/internal/middleware"
+	json "7router/proxy/internal/fastjson"
+	"7router/proxy/internal/middleware"
 	"bytes"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
+	"7router/proxy/internal/providers"
 )
 
 // multimodalPath returns the sub-endpoint URL for a multimodal service.

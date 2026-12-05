@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy"
-	"9router/proxy/internal/proxy/executor/mcodelease"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy"
+	"7router/proxy/internal/proxy/executor/mcodelease"
+	"7router/proxy/internal/translator"
 )
 
 // MiniMax Code (mcode) — the credits lane. Anthropic Messages on MiniMax's
@@ -237,7 +237,7 @@ func miniMaxCodeSessionID(req *Request) string {
 func randomSessionID() string {
 	var b [16]byte
 	if _, err := rand.Read(b[:]); err != nil {
-		return "9router-go-session"
+		return "7router-go-session"
 	}
 	return hex.EncodeToString(b[:])
 }

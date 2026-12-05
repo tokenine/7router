@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/chat"
 )
 
 // The Models page reads one endpoint, and that endpoint must answer with the

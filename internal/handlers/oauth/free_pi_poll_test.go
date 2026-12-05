@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 )
 
 // The token-poll shapes, pinned against what api.freepi.ai actually answers

@@ -5,10 +5,10 @@ import (
 	"sync"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/middleware"
-	"9router/proxy/internal/observ"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/middleware"
+	"7router/proxy/internal/observ"
 )
 
 // Per-custom-provider capacity limits, request side — docs/provider-limits-plan.md.

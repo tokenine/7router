@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/handlerutil"
 )
 
 // TestLedgerPrunePreservesKeyQuotaEnforcement drives the whole chain:

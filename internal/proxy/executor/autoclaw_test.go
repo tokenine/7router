@@ -1,8 +1,8 @@
 package executor
 
 import (
-	"9router/proxy/internal/providers"
-	"9router/proxy/internal/proxy/oauth"
+	"7router/proxy/internal/providers"
+	"7router/proxy/internal/proxy/oauth"
 	"context"
 	"encoding/json"
 	"fmt"

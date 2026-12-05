@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/headroom"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/tokensaver"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/headroom"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/tokensaver"
+	"7router/proxy/internal/translator"
 )
 
 // snapshot the chat handler refreshes after every dashboard save.

@@ -3,7 +3,7 @@ package chat
 import (
 	"testing"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // TestInfoEnabledFollowsTheLevel pins the gate the usage line now uses, so a

@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"9router/proxy/internal/daemon"
-	"9router/proxy/internal/log"
-	"9router/proxy/internal/shutdown"
+	"7router/proxy/internal/daemon"
+	"7router/proxy/internal/log"
+	"7router/proxy/internal/shutdown"
 )
 
 // resolveSelfExecutable is the binary the replacement process re-execs, with

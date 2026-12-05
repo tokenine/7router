@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 )
 
 // The catalogue fetch and the connection test both leave User-Agent unset, and

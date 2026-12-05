@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/shutdown"
-	"9router/proxy/internal/usagetracker"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/shutdown"
+	"7router/proxy/internal/usagetracker"
 )
 
 const usagePingInterval = 25 * time.Second

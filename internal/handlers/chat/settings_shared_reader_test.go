@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/dbtest"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/dbtest"
 )
 
 // TestSettingsForRequestHandsOutTheSharedValue pins the call-site change: the

@@ -7,8 +7,8 @@ import (
 	"io"
 	"strings"
 
-	"9router/proxy/internal/fastjson"
-	"9router/proxy/internal/translator"
+	"7router/proxy/internal/fastjson"
+	"7router/proxy/internal/translator"
 )
 
 // BuildCacheKey generates a deterministic, collision-resistant cache key

@@ -7,7 +7,7 @@ since: 1.9.14
 
 # Providers
 
-9router-go supports 150+ providers and 1000+ models. Every provider is **isolated
+7router-go supports 150+ providers and 1000+ models. Every provider is **isolated
 and independent** — no provider is merged, cross-aliased, or redirected into
 another.
 

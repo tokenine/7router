@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlers/chat"
 )
 
 // TestHandleTestModelLLMProbeKind covers the exact default kind the Add Custom

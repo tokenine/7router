@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/auth"
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/auth"
+	"7router/proxy/internal/db"
 
 	"github.com/go-chi/chi/v5"
 )

@@ -88,7 +88,7 @@ func TestFetchClinePassUsage_OAuthUsesWorkOSIdentity(t *testing.T) {
 	if *auth != "Bearer workos:"+jwt {
 		t.Errorf("OAuth token must take the workos: prefix, got %q", *auth)
 	}
-	if hdr.Get("X-Client-Type") != "9router" {
+	if hdr.Get("X-Client-Type") != "7router" {
 		t.Errorf("OAuth reads must carry the Cline identity headers, got %q", hdr.Get("X-Client-Type"))
 	}
 	five, _ := res.quotas["Session (5h)"].(map[string]any)

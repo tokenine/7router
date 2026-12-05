@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func TestModelScoped429_DoesNotBlockUnrelatedModelsOnSameAccount(t *testing.T) {

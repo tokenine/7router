@@ -36,7 +36,7 @@ messages and responses lanes:
   must never be served by it silently.
 - **Empty survivor sets are an error**, not a silent fall-through to the
   unfiltered list.
-- The object is a 9router-go routing hint and is stripped from the body
+- The object is a 7router-go routing hint and is stripped from the body
   before it is forwarded upstream, so a strict provider never sees the
   field. It never reaches translation or usage accounting either.
 - The steer is part of both cache keys (semantic and exact-prompt), in

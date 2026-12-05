@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 // openTestSignatureRepo builds a real SQLite database through the normal schema

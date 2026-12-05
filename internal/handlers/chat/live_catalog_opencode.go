@@ -8,9 +8,9 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/handlers/shared"
-	"9router/proxy/internal/handlerutil"
-	"9router/proxy/internal/models"
+	"7router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/handlerutil"
+	"7router/proxy/internal/models"
 )
 
 const opencodeLiveCatalogURL = "https://opencode.ai/zen/v1/models"

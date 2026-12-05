@@ -10,10 +10,10 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/clientconfig"
-	"9router/proxy/internal/db"
-	chathandlers "9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/clientconfig"
+	"7router/proxy/internal/db"
+	chathandlers "7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/handlerutil"
 )
 
 // Handler for the nine CLI-client config adapters.

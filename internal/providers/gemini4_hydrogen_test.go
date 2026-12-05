@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"9router/proxy/internal/pricing"
+	"7router/proxy/internal/pricing"
 )
 
 // Gemini 4 Hydrogen (2026-11): unified 1M window, tunable thinking low|medium|high|xhigh

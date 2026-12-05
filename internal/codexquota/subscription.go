@@ -60,7 +60,7 @@ type wireSubscriptionEntitlement struct {
 // Precedence mirrors cockpit-tools' parse_account_check_snapshot: an exact
 // account-id match wins, then the record flagged is_default, then the first one
 // on a paid tier, then the first record at all. The account id comes from the
-// id_token claim 9router already stores, so a multi-workspace account resolves
+// id_token claim 7router already stores, so a multi-workspace account resolves
 // to its own seat rather than to whichever record happens to come first.
 func ParseSubscription(body []byte, accountID string) (*Subscription, error) {
 	return parseSubscriptionAt(body, accountID, time.Now())

@@ -3,7 +3,7 @@ package executor
 import (
 	"strings"
 
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/providers"
 	"encoding/json/jsontext"
 	json "encoding/json/v2"
 )

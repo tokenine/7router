@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/guardrails"
+	"7router/proxy/internal/guardrails"
 )
 
 // detailPayloadFixture builds the request-detail payload shape logUsage

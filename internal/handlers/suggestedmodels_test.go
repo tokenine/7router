@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"testing"
 
-	"9router/proxy/internal/constants"
+	"7router/proxy/internal/constants"
 )
 
 // TestSuggestedModelsVercelFree covers the Vercel AI Gateway free-tier filter.

@@ -21,7 +21,7 @@ type ChatRequest struct {
 // line and then emits no further chunks, leaving the client waiting forever
 // with no answer. The preamble tells the agent to finish the answer in the
 // same turn; it is protocol data for this gateway, not a user message.
-const gatewayPreamble = `[9router gateway instruction]
+const gatewayPreamble = `[7router gateway instruction]
 Answer the request below directly and completely in THIS turn. Do not reply
 with a status note such as "checking model and configuration in the
 background" and do not defer the answer to a later message. Any progress

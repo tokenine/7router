@@ -16,7 +16,7 @@ import (
 
 // codexProviderKey is the model_providers entry name; `model_provider` selects
 // it and must hold the same string.
-const codexProviderKey = "9router"
+const codexProviderKey = "7router"
 
 type codexAdapter struct{ baseAdapter }
 
@@ -47,7 +47,7 @@ func (a codexAdapter) Reset(opts Options) (Result, error) {
 	}
 	// Order matters in one place only: the provider table is removed after the
 	// keys that reference it, so a half-finished reset never leaves
-	// `model_provider = "9router"` pointing at a table that is already gone.
+	// `model_provider = "7router"` pointing at a table that is already gone.
 	// The limit keys are removed unconditionally: they are global in codex's
 	// config, so one left behind would silently describe this gateway's
 	// window to whatever provider the user configures next.
@@ -80,7 +80,7 @@ func (a codexAdapter) Reset(opts Options) (Result, error) {
 //
 // Every key is CreateIfMissing, which for TOML also appends the [table] header
 // when the table does not exist yet — so the first edit creates
-// [model_providers.9router] and the rest land inside it, in the order listed.
+// [model_providers.7router] and the rest land inside it, in the order listed.
 func codexApplyEdits(opts Options) []Edit {
 	model := opts.Model
 	// A codex model id carries no routing prefix on this path: the gateway is

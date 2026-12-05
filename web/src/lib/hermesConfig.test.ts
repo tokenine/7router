@@ -79,11 +79,11 @@ const profile = (over: Partial<HermesProfileSummary> = {}): HermesProfileSummary
 })
 
 describe('profileStatus', () => {
-  it('is configured when the backend flagged it as 9router-wired', () => {
+  it('is configured when the backend flagged it as 7router-wired', () => {
     expect(profileStatus(profile({ has9Router: true }), ctx)).toBe('configured')
   })
 
-  it('is configured when its base_url points at a known 9router endpoint', () => {
+  it('is configured when its base_url points at a known 7router endpoint', () => {
     expect(profileStatus(profile({ baseUrl: `${LOCAL}/v1` }), ctx)).toBe('configured')
   })
 
@@ -134,6 +134,6 @@ describe('hermesConfigYaml', () => {
 
 describe('hermesEnvContent', () => {
   it('exports the key the yaml references by name', () => {
-    expect(hermesEnvContent('sk-9router-local-token')).toBe('OPENAI_API_KEY=sk-9router-local-token\n')
+    expect(hermesEnvContent('sk-7router-local-token')).toBe('OPENAI_API_KEY=sk-7router-local-token\n')
   })
 })

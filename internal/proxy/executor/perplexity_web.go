@@ -14,7 +14,7 @@ import (
 
 	json "encoding/json/v2"
 
-	"9router/proxy/internal/log"
+	"7router/proxy/internal/log"
 )
 
 // Perplexity Web (perplexity.ai via a signed-in browser session).
@@ -35,7 +35,7 @@ const (
 	perplexityWebUA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 )
 
-// perplexityModelMap maps a 9router model id to (mode, model_preference).
+// perplexityModelMap maps a 7router model id to (mode, model_preference).
 var perplexityModelMap = map[string][2]string{
 	"pplx-auto":     {"concise", "pplx_pro"},
 	"pplx-sonar":    {"copilot", "experimental"},

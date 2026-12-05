@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/shared"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/shared"
 )
 
 func TestNewChatHandler_DefaultsAllOff(t *testing.T) {

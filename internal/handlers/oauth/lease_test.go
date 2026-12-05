@@ -13,8 +13,8 @@ import (
 
 	jsonv2 "encoding/json/v2"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/proxy/executor/mcodelease"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/proxy/executor/mcodelease"
 )
 
 // leaseTestHandler boots the handler against a real temp database, so the

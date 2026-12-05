@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/db"
+	"7router/proxy/internal/db"
 )
 
 func seedCompatibleAMDNode(t *testing.T, baseURL, settingsJSON string) *db.Repo {

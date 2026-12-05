@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"9router/proxy/internal/app"
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers"
+	"7router/proxy/internal/app"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers"
 )
 
 // The two token-saver wiring defects, driven through the real router: the

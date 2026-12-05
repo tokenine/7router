@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // HandleGetModelDeprecations handles GET /api/models/deprecations.

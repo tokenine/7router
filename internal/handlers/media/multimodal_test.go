@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
-	"9router/proxy/internal/db"
-	"9router/proxy/internal/handlers/chat"
-	"9router/proxy/internal/providers"
+	"7router/proxy/internal/db"
+	"7router/proxy/internal/handlers/chat"
+	"7router/proxy/internal/providers"
 )
 
 func setupMultimodalTestDB(t *testing.T) (*sql.DB, func()) {

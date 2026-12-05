@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"9router/proxy/internal/handlerutil"
+	"7router/proxy/internal/handlerutil"
 )
 
 // Claude OAuth tool-cloak response decloaking (mirrors decloakToolNames /

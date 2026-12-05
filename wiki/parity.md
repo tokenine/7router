@@ -11,7 +11,7 @@ Both projects share the same database and schema. What differs is the runtime.
 
 ## Comparison
 
-| | 9router-go | 9Router (upstream) |
+| | 7router-go | 9Router (upstream) |
 |---|---|---|
 | Runtime | Single Go binary | Node.js + Next.js |
 | Dashboard | Embedded Svelte 5 | React 19 |
@@ -28,7 +28,7 @@ Both projects share the same database and schema. What differs is the runtime.
   ProviderNodes, Usage, Auth.
 - Combo expansion, model fallback, account rotation, and strike-breaker quota
   handling.
-- SQLite database compatibility (`~/.9router/db/data.sqlite`).
+- SQLite database compatibility (`~/.7router/db/data.sqlite`).
 
 Both projects share the same database and schema, so a connection you add in
 either dashboard shows up in the other. The supported setup is one active writer.
@@ -36,7 +36,7 @@ either dashboard shows up in the other. The supported setup is one active writer
 ## What version am I running?
 
 ```bash
-9router-go version
+7router-go version
 ```
 
 The dashboard's changelog modal shows both `CHANGELOG.md` and any fragment merged
@@ -53,7 +53,7 @@ since the last tag, so what you read there is current even between releases.
 
 ## Go-only features
 
-Some features exist only in 9router-go and do not collide with upstream:
+Some features exist only in 7router-go and do not collide with upstream:
 
 - Per-custom-provider limits (RPM/TPM/concurrency/quota/expiry)
 - Per-API-key rate limiting with a FIFO queue
