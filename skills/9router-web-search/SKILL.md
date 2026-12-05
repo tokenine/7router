@@ -1,11 +1,11 @@
 ---
-name: 7router-web-search
+name: 9router-web-search
 description: Web and X search via 7Router /v1/search using Tavily / Exa / Brave / Serper / SearXNG / Google PSE / Linkup / SearchAPI / You.com / Perplexity / Xquik. Use when the user wants to search the web, find articles, or search public X posts.
 ---
 
 # 7Router — Web Search
 
-Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md for setup.
+Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router/SKILL.md for setup.
 
 ## Discover
 

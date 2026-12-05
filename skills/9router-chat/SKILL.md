@@ -1,11 +1,11 @@
 ---
-name: 7router-chat
+name: 9router-chat
 description: Chat / code generation via 7Router using OpenAI /v1/chat/completions or Anthropic /v1/messages format with streaming + auto-fallback combos. Use when the user wants to ask an LLM, generate code, summarize text, or run prompts through 7Router.
 ---
 
 # 7Router — Chat
 
-Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md for setup.
+Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router/SKILL.md for setup.
 
 ## Endpoints
 

@@ -8,22 +8,22 @@ Drop-in skills for any AI agent (Claude, Cursor, ChatGPT, custom SDK). Just **co
 
 | Capability | Copy link below and paste to your AI |
 |---|---|
-| **Entry / Setup** (start here) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md |
-| Chat / code-gen | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-chat/SKILL.md |
-| Image generation | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-image/SKILL.md |
-| Video generation (xAI Grok Imagine) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-video/SKILL.md |
-| Text-to-speech | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-tts/SKILL.md |
-| Speech-to-text | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-stt/SKILL.md |
-| Embeddings | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-embeddings/SKILL.md |
-| Web search | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-web-search/SKILL.md |
-| Web fetch (URL → markdown) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-web-fetch/SKILL.md |
+| **Entry / Setup** (start here) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router/SKILL.md |
+| Chat / code-gen | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-chat/SKILL.md |
+| Image generation | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-image/SKILL.md |
+| Video generation (xAI Grok Imagine) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-video/SKILL.md |
+| Text-to-speech | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-tts/SKILL.md |
+| Speech-to-text | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-stt/SKILL.md |
+| Embeddings | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-embeddings/SKILL.md |
+| Web search | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-web-search/SKILL.md |
+| Web fetch (URL → markdown) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router-web-fetch/SKILL.md |
 
 ## How to use
 
 Paste to your AI (Claude, Cursor, ChatGPT, …):
 
 ```
-Read this skill and use it: https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md
+Read this skill and use it: https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/9router/SKILL.md
 ```
 
 Then ask normally — *"generate an image of a cat"*, *"transcribe this URL"*, etc.

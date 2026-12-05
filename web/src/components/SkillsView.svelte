@@ -12,7 +12,7 @@
   }
 
   const repo = 'tokenine/7router'
-  const branch = 'ai7'
+  const branch = 'main'
   const baseFolder = 'skills'
   const githubRepoUrl = `https://github.com/${repo}`
   const rawBaseUrl = `https://raw.githubusercontent.com/${repo}/refs/heads/${branch}/${baseFolder}`
@@ -29,49 +29,49 @@
       isEntry: true,
     },
     {
-      id: '7router-chat',
+      id: '9router-chat',
       name: 'Chat',
       description: 'Chat / code-gen via OpenAI or Anthropic format with streaming.',
       endpoint: '/v1/chat/completions',
       icon: 'chat',
     },
     {
-      id: '7router-image',
+      id: '9router-image',
       name: 'Image Generation',
       description: 'Text-to-image via DALL-E, Imagen, FLUX, MiniMax, SDWebUI…',
       endpoint: '/v1/images/generations',
       icon: 'image',
     },
     {
-      id: '7router-tts',
+      id: '9router-tts',
       name: 'Text-to-Speech',
       description: 'OpenAI / ElevenLabs / Edge / Google / Deepgram voices.',
       endpoint: '/v1/audio/speech',
       icon: 'record_voice_over',
     },
     {
-      id: '7router-stt',
+      id: '9router-stt',
       name: 'Speech-to-Text',
       description: 'Transcribe audio via OpenAI Whisper, Groq, Gemini, Deepgram, AssemblyAI…',
       endpoint: '/v1/audio/transcriptions',
       icon: 'mic',
     },
     {
-      id: '7router-video',
+      id: '9router-video',
       name: 'Video Generation',
       description: 'Text-to-video via Kling, Hailuo, Runway, Luma, Pika…',
       endpoint: '/v1/video/generations',
       icon: 'movie',
     },
     {
-      id: '7router-embeddings',
+      id: '9router-embeddings',
       name: 'Embeddings',
       description: 'Vectors for RAG / semantic search via OpenAI, Gemini, Mistral…',
       endpoint: '/v1/embeddings',
       icon: 'scatter_plot',
     },
     {
-      id: '7router-web-search',
+      id: '9router-web-search',
       name: 'Web Search',
       description:
         'Web and X search via Tavily / Exa / Brave / Serper / SearXNG / Google PSE / You.com / Xquik.',
@@ -79,7 +79,7 @@
       icon: 'search',
     },
     {
-      id: '7router-web-fetch',
+      id: '9router-web-fetch',
       name: 'Web Fetch',
       description: 'URL → markdown / text / HTML via Firecrawl, Jina, Tavily, Exa.',
       endpoint: '/v1/web/fetch',
