@@ -13,7 +13,7 @@ carries no priority logic of its own. Also OmniRoute `v3.8.54`
 (`open-sse/services/codexPlanEligibility.ts`,
 `open-sse/services/combo/accountPreferences.ts`).
 
-This is an original 7router-go proposal. It is not a port of an upstream feature,
+This is an original 7router proposal. It is not a port of an upstream feature,
 and nothing here claims upstream routing parity. No runtime or UI behaviour
 changes until the maintainer approves the scope.
 

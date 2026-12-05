@@ -191,7 +191,7 @@ func TestParseStoredAt_ReadsBothFormats(t *testing.T) {
 	}
 }
 
-// The provider-routing steer is a 7router-go client hint that decides which
+// The provider-routing steer is a 7router client hint that decides which
 // providers may answer, so it must reach the semantic key too: without it a
 // request steered away from a provider would be answered by that provider's
 // stored response.

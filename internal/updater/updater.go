@@ -14,16 +14,16 @@ import (
 	"github.com/samber/lo"
 )
 
-// CurrentVersion is the active 7router-go application version.
+// CurrentVersion is the active 7router application version.
 // Can be overridden at build time via -ldflags "-X 7router/proxy/internal/updater.CurrentVersion=1.8.8"
 // Default fallback is read from version.json at init if not overridden.
 var CurrentVersion = "1.9.18-exp.10"
 
 // DefaultUpdateURL is the primary remote version manifest URL.
-var DefaultUpdateURL = "https://raw.githubusercontent.com/luqman-v1/9router-go/main/version.json"
+var DefaultUpdateURL = "https://raw.githubusercontent.com/tokenine/7router/main/version.json"
 
 // DefaultGitHubRepo is the repository for GitHub Releases API fallback.
-var DefaultGitHubRepo = "luqman-v1/9router-go"
+var DefaultGitHubRepo = "tokenine/7router"
 
 // DefaultCheckInterval is the periodic background update check interval (6 hours).
 const DefaultCheckInterval = 6 * time.Hour
@@ -145,7 +145,7 @@ var githubReleasesAPI = lo.CoalesceOrEmpty(os.Getenv("UPSTREAM_API_BASE"), "http
 // every install that reaches it, and the fallback that CAN fill the digest from
 // the release's SHA256SUMS.txt would never run. version.json ships exactly
 // three keys — downloadUrl, latestVersion, releaseNotes — so taking it on trust
-// made the checksum path unreachable in production and broke `7router-go
+// made the checksum path unreachable in production and broke `7router
 // update` outright. A manifest without a digest therefore falls through to the
 // GitHub Releases API, and its version metadata is used only if that fails too.
 func CheckUpdate(ctx context.Context) (*UpdateInfo, error) {
@@ -261,7 +261,7 @@ func runCheckCycle(ctx context.Context) {
 	}
 
 	if !info.HasUpdate {
-		log.Debug("updater", "7router-go is up to date", "version", info.CurrentVersion)
+		log.Debug("updater", "7router is up to date", "version", info.CurrentVersion)
 		return
 	}
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Install the no-AVX variant of 7router-go: a linux-amd64 build that starts on
+# Install the no-AVX variant of 7router: a linux-amd64 build that starts on
 # x86-64 CPUs without AVX/AVX2 (Celeron/Pentium N-series, older Atom, some
 # VMs). The default asset is built with the same settings today; this name
 # exists so the choice is explicit and scriptable.
 #
-#   curl -fsSL https://raw.githubusercontent.com/luqman-v1/9router-go/main/install-noavx.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/tokenine/7router/main/install-noavx.sh | bash
 #
 # Env overrides are the ones install.sh accepts: VERSION (incl. "exp" for the
 # newest experimental pre-release), BINDIR, REPO.
@@ -13,7 +13,7 @@
 # post-install version check live in exactly one place.
 set -euo pipefail
 
-REPO="${REPO:-luqman-v1/9router-go}"
+REPO="${REPO:-tokenine/7router}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
 
 if [ -n "$here" ] && [ -f "$here/install.sh" ]; then

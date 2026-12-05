@@ -32,7 +32,7 @@ func stdinIsTerminal() bool {
 	return fi.Mode()&os.ModeCharDevice != 0
 }
 
-// runMenu is the bare-`7router-go` entry point on a terminal: the same
+// runMenu is the bare-`7router` entry point on a terminal: the same
 // interface picker the Node CLI shows instead of silently booting a server.
 func runMenu(cCtx *cli.Context) error {
 	in := bufio.NewReader(os.Stdin)

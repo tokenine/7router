@@ -1,5 +1,5 @@
 // Command sitegen renders the project page published at
-// https://luqman-v1.github.io/7router-go.
+// https://luqman-v1.github.io/7router.
 //
 // The homepage is the README, not a second copy of it: a landing page written
 // separately drifts from the README within a release, and every fix then has to
@@ -43,11 +43,11 @@ func main() {
 	assetsDir := flag.String("assets", "site", "directory of static files copied verbatim into the site")
 	outDir := flag.String("out", "_site", "directory the site is written to")
 	wikiDir := flag.String("wiki", "wiki", "directory of wiki pages rendered next to the README")
-	repo := flag.String("repo", "luqman-v1/9router-go", "owner/name used to resolve relative repository links")
+	repo := flag.String("repo", "tokenine/7router", "owner/name used to resolve relative repository links")
 	version := flag.String("version", "", "release version rendered in the wiki sidebar footer; empty omits it")
 	// The release the wiki documents, as distinct from the version the binary
 	// was built from. `VERSION` carries the build being developed — an
-	// experimental line such as 1.9.15-exp.16 — while `7router-go update`
+	// experimental line such as 1.9.15-exp.16 — while `7router update`
 	// advertises whatever `version.json` names, which for that build is still
 	// 1.9.14. Rendering the build instead of the manifest told readers the docs
 	// described a release nobody had. When this is empty the build version is

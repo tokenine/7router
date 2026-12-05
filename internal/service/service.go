@@ -32,7 +32,7 @@ const (
 )
 
 // ErrNotInstalled is returned when no autostart entry exists to remove.
-var ErrNotInstalled = errors.New("7router-go autostart is not installed")
+var ErrNotInstalled = errors.New("7router autostart is not installed")
 
 // Test seams. CI only runs one OS, so the live host facts detection and the
 // Windows guard depend on are read through these instead of the runtime

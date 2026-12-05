@@ -8,7 +8,7 @@ since: 1.9.14
 # Database
 
 No conversion is needed to read an upstream 9Router SQLite database — point
-7router-go at it and it renders the same data. (Moving 7router-go's own data
+7router at it and it renders the same data. (Moving 7router's own data
 to PostgreSQL is different, and is covered below.)
 
 ## Engines
@@ -35,17 +35,17 @@ is the only thing the DSN decides — provider/model routing never inspects it.
 
 ## Sharing with 9Router
 
-Stop 9Router, run 7router-go, and log in with your existing password. Your
+Stop 9Router, run 7router, and log in with your existing password. Your
 provider connections, proxy pools, combos, API keys, model aliases, and usage
-history are all there — 7router-go's dashboard renders them because it *is* the
+history are all there — 7router's dashboard renders them because it *is* the
 same data.
 
 You **do not have to stop 9Router** if you want to keep the Node.js dashboard
-around. Run 7router-go on a different port against the same `DATA_DIR`:
+around. Run 7router on a different port against the same `DATA_DIR`:
 
 ```bash
-# 9Router on :20128 (Next.js)  ·  7router-go on :20130 (Go, same DB)
-PORT=20130 DATA_DIR=/home/you/.7router ./7router-go
+# 9Router on :20128 (Next.js)  ·  7router on :20130 (Go, same DB)
+PORT=20130 DATA_DIR=/home/you/.7router ./7router
 ```
 
 Both read the same tables, so a connection you add in either dashboard shows up
@@ -53,8 +53,8 @@ in the other. SQLite serialises the writes; the supported setup is one active
 writer, so avoid editing the same combo or settings entry in both at the same
 moment.
 
-**Running it the other way round** (7router-go first, then pointing 9Router at the
-same directory) works the same way. 7router-go will have added two columns to
+**Running it the other way round** (7router first, then pointing 9Router at the
+same directory) works the same way. 7router will have added two columns to
 `providerConnections` (`lastUsedAt`, `consecutiveUseCount`) and one extra table
 (`upstream_leases`). Upstream ignores both — its schema sync is additive and
 doesn't drop unknown columns.
@@ -65,16 +65,16 @@ The gateway ships a migration path, and it is two commands:
 
 ```bash
 # 1. Export every table of the SQLite database to JSONL
-7router-go db export --from ~/.7router/db/data.sqlite --out ./db-dump
+7router db export --from ~/.7router/db/data.sqlite --out ./db-dump
 
 # 2. Import the dump into PostgreSQL
-7router-go db import --to "postgres://user:pass@host:5432/7router" --from ./db-dump
+7router db import --to "postgres://user:pass@host:5432/7router" --from ./db-dump
 ```
 
 Then run the gateway against PostgreSQL:
 
 ```bash
-DATABASE_URL="postgres://user:pass@host:5432/7router" ./7router-go
+DATABASE_URL="postgres://user:pass@host:5432/7router" ./7router
 ```
 
 The import normalises the SQLite shapes PostgreSQL rejects out of the box:

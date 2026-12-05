@@ -107,11 +107,11 @@ curl -X POST http://localhost:20130/api/tokensaver/caveman/test \
 ## Runtime flags
 
 ```bash
-./7router-go --rtk=false            # disable RTK for this run
-./7router-go --caveman=true         # enable Caveman
-./7router-go --ponytail=true        # enable Ponytail
-./7router-go --adhd=true            # enable the ADHD style
-./7router-go --no-injection-guard   # disable the injection guard
+./7router --rtk=false            # disable RTK for this run
+./7router --caveman=true         # enable Caveman
+./7router --ponytail=true        # enable Ponytail
+./7router --adhd=true            # enable the ADHD style
+./7router --no-injection-guard   # disable the injection guard
 ```
 
 Dashboard settings win unless a flag is passed explicitly, so a flag is the way

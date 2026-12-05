@@ -370,14 +370,14 @@ milik sesi lain. Pakai worktree supaya pekerjaan itu tidak tercampur:
 
 ```bash
 git fetch origin
-git worktree add ../7router-go-smart-combo -b feat/smart-combo-rules origin/main
-cp -r web/dist ../7router-go-smart-combo/web/   # agar //go:embed dan lint tidak gagal
+git worktree add ../7router-smart-combo -b feat/smart-combo-rules origin/main
+cp -r web/dist ../7router-smart-combo/web/   # agar //go:embed dan lint tidak gagal
 ```
 
-PR (pull request) ditargetkan ke `luqman-v1/9router-go` cabang `main` (§7.7):
+PR (pull request) ditargetkan ke `tokenine/7router` cabang `main` (§7.7):
 
 ```bash
-gh pr create --repo luqman-v1/9router-go --base main --head feat/smart-combo-rules \
+gh pr create --repo tokenine/7router --base main --head feat/smart-combo-rules \
   --title "feat(combos): smart select combo via keyword/glob/regex rules" --body "..."
 ```
 

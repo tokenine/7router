@@ -11,7 +11,7 @@
     isEntry?: boolean
   }
 
-  const repo = 'luqman-v1/9router-go'
+  const repo = 'tokenine/7router'
   const branch = 'main'
   const baseFolder = 'skills'
   const githubRepoUrl = `https://github.com/${repo}`
@@ -21,7 +21,7 @@
   const skills: Skill[] = [
     {
       id: '7router',
-      name: '7router-go (Entry)',
+      name: '7router (Entry)',
       description:
         'Setup + index of all capabilities. Start here — covers base URL, auth, model discovery, and links to every capability skill.',
       endpoint: null,

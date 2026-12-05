@@ -1,7 +1,7 @@
 /**
  * Harness for the dashboard E2E suite.
  *
- * The suite drives a real `7router-go` binary against a real SQLite file and
+ * The suite drives a real `7router` binary against a real SQLite file and
  * a real Chromium, because the regressions it exists to catch live in the DOM.
  *
  * Every other gate in this repo is structurally blind to them: `tsc` reads
@@ -30,7 +30,7 @@ const REPO_ROOT = resolve(import.meta.dirname, '..', '..')
 // Checked before the spawn, in startDashboard: bun reports a rejected beforeAll
 // as a 5s hook timeout followed by an afterAll crash on the undefined handle,
 // so one missing file used to read as six failures.
-const BINARY = join(REPO_ROOT, process.platform === 'win32' ? '7router-go.exe' : '7router-go')
+const BINARY = join(REPO_ROOT, process.platform === 'win32' ? '7router.exe' : '7router')
 
 export interface Dashboard {
   page: Page

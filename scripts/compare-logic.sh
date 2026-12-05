@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-GO_DIR="/Users/luqmannul.hakim/gomod/project/7router-go"
+GO_DIR="/Users/luqmannul.hakim/gomod/project/7router"
 JS_DIR="/Users/luqmannul.hakim/htdocs/7router"
 
 echo "=== 7router Logic Comparison (Go vs Next.js) ==="

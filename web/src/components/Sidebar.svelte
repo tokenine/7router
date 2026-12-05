@@ -51,7 +51,7 @@
   // opens that card sees exactly what the sidebar showed before.
   const displayBrandName = $derived(brandName || '7router')
   const displayBrandLogo = $derived(brandLogo || '/favicon.svg')
-  const INSTALL_CMD = '7router-go update'
+  const INSTALL_CMD = '7router update'
   let copied = $state(false)
 
   // Which accordions are open, by id, and which labelled groups are collapsed.

@@ -5,7 +5,7 @@ description: Speech-to-text via 9Router /v1/audio/transcriptions using OpenAI Wh
 
 # 9Router — Speech-to-Text
 
-Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router/SKILL.md for setup.
+Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md for setup.
 
 ## Discover
 

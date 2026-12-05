@@ -15,7 +15,7 @@ func TestInstallLaunchdWritesPlistAndLoads(t *testing.T) {
 	home := setHome(t)
 	calls := stubRun(t)
 
-	info, err := installLaunchd("/Applications/7router-go", []string{"--rtk=true"})
+	info, err := installLaunchd("/Applications/7router", []string{"--rtk=true"})
 	if err != nil {
 		t.Fatalf("installLaunchd() error = %v", err)
 	}
@@ -44,7 +44,7 @@ func TestInstallLaunchdLoadFailure(t *testing.T) {
 		return "", nil
 	})
 
-	info, err := installLaunchd("/Applications/7router-go", nil)
+	info, err := installLaunchd("/Applications/7router", nil)
 	if err == nil {
 		t.Fatal("installLaunchd() error = nil, want error when load fails")
 	}
@@ -175,7 +175,7 @@ func TestControlLaunchd(t *testing.T) {
 // TestLaunchdPlistRoundTripsThroughXMLParser checks the plist is well-formed and
 // that args with &, <, > and quotes decode back byte for byte.
 func TestLaunchdPlistRoundTripsThroughXMLParser(t *testing.T) {
-	exe := "/Applications/7router-go"
+	exe := "/Applications/7router"
 	args := []string{"--rtk=true", "--name=A & B <c> \"d\""}
 	dict, version := parseLaunchdPlist(t, renderLaunchdPlist(exe, args))
 
@@ -204,7 +204,7 @@ func TestLaunchdPlistRoundTripsThroughXMLParser(t *testing.T) {
 // skipped where neither exists.
 func TestLaunchdPlistAcceptedByValidator(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "agent.plist")
-	plist := renderLaunchdPlist("/Applications/7router-go", []string{"--rtk=true", "--name=A & B"})
+	plist := renderLaunchdPlist("/Applications/7router", []string{"--rtk=true", "--name=A & B"})
 	if err := os.WriteFile(path, []byte(plist), 0o644); err != nil {
 		t.Fatal(err)
 	}

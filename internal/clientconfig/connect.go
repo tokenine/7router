@@ -238,7 +238,7 @@ func parseConnectArgs(argv []string) (connectArgs, error) {
 	return out, nil
 }
 
-// RunConnect is the whole command, exported for cmd/7router-go. argv is the
+// RunConnect is the whole command, exported for cmd/7router. argv is the
 // option list without the binary name; a test passes a fixture URL and an
 // isolated home.
 func RunConnect(argv []string, opts ConnectOptions) (ConnectReport, error) {

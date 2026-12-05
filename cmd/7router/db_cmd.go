@@ -9,7 +9,7 @@ import (
 	"7router/proxy/internal/dbmigrate"
 )
 
-// dbCommand is the `7router-go db` parent: SQLite → PostgreSQL migration
+// dbCommand is the `7router db` parent: SQLite → PostgreSQL migration
 // tooling. Export reads an existing SQLite install into portable JSONL files;
 // Import replays those files into a running PostgreSQL database.
 func dbCommand() *cli.Command {

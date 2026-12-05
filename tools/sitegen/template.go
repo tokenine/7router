@@ -4,17 +4,17 @@ package main
 // the three links a visitor to a project page actually reaches for, the article
 // itself, and a footer pointing back at the README on GitHub.
 //
-// Paths are relative because the site is served from the /7router-go/ project
+// Paths are relative because the site is served from the /7router/ project
 // subpath, where a root-absolute /style.css would 404.
 const pageTemplate = `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>7router-go</title>
+    <title>7router</title>
     <meta
       name="description"
-      content="7router-go is a single-binary AI gateway and token saver in Go. Serve OpenAI, Claude and Gemini compatible APIs to your CLI tools with automatic fallback across 40+ providers."
+      content="7router is a single-binary AI gateway and token saver in Go. Serve OpenAI, Claude and Gemini compatible APIs to your CLI tools with automatic fallback across 40+ providers."
     />
     <link rel="stylesheet" href="style.css" />
     <!-- The product's own icon, the same SVG the dashboard serves from
@@ -37,7 +37,7 @@ const pageTemplate = `<!doctype html>
               <image width="512" height="512" href="` + brandMarkPNG + `"/>
             </svg>
           </span>
-          <span>7router-go</span>
+          <span>7router</span>
         </a>
         <nav aria-label="Project">
           <a href="https://github.com/{{ .Repo }}">Repository</a>

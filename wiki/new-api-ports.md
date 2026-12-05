@@ -8,7 +8,7 @@ since: 1.9.17
 # New-API Ports
 
 Features ported from [QuantumNous/new-api](https://github.com/QuantumNous/new-api), a
-separate AI gateway project (Go + React, 51k stars). 7router-go is not a fork of it —
+separate AI gateway project (Go + React, 51k stars). 7router is not a fork of it —
 the two share no code — but new-api solves several of the same problems, and where its
 solution fits this gateway's single-binary model, the feature is ported.
 
@@ -18,7 +18,7 @@ Each entry says what the feature does, how to turn it on, and the PR that landed
 
 ## Budget enforcement — per-key USD and token ceilings
 
-**Since:** v1.9.10 · **PR:** [#848](https://github.com/luqman-v1/9router-go/pull/848)
+**Since:** v1.9.10 · **PR:** [#848](https://github.com/tokenine/7router/pull/848)
 
 ### What it does
 
@@ -47,7 +47,7 @@ a request never rounds.
 
 ## `/v1/rerank` — rerank API lane
 
-**Since:** v1.9.10 · **PR:** [#848](https://github.com/luqman-v1/9router-go/pull/848)
+**Since:** v1.9.10 · **PR:** [#848](https://github.com/tokenine/7router/pull/848)
 
 ### What it does
 
@@ -68,7 +68,7 @@ derives the lane from whichever spelling the connection was saved with, so a bas
 
 ## Usage log export — CSV and JSON
 
-**Since:** v1.9.10 · **PR:** [#848](https://github.com/luqman-v1/9router-go/pull/848)
+**Since:** v1.9.10 · **PR:** [#848](https://github.com/tokenine/7router/pull/848)
 
 ### What it does
 
@@ -89,7 +89,7 @@ in memory. Truncation at 100k rows is stated in the file rather than silent.
 
 ## Uptime heartbeat — push to an uptime monitor
 
-**Since:** v1.9.10 · **PR:** [#848](https://github.com/luqman-v1/9router-go/pull/848)
+**Since:** v1.9.10 · **PR:** [#848](https://github.com/tokenine/7router/pull/848)
 
 ### What it does
 
@@ -122,7 +122,7 @@ than stalling the loop on a monitor that is already gone.
 
 ## Vertex `v1beta1` — per-connection API version
 
-**Since:** v1.9.17 · **PR:** [#1392](https://github.com/luqman-v1/9router-go/pull/1392)
+**Since:** v1.9.17 · **PR:** [#1392](https://github.com/tokenine/7router/pull/1392)
 
 ### What it does
 
@@ -145,7 +145,7 @@ always did. The change is opt-in per connection.
 
 ## HTTP/2 PING — health check for idle upstream connections
 
-**Since:** v1.9.17 · **PR:** [#1409](https://github.com/luqman-v1/9router-go/pull/1409)
+**Since:** v1.9.17 · **PR:** [#1409](https://github.com/tokenine/7router/pull/1409)
 
 ### What it does
 
@@ -174,7 +174,7 @@ Go's own 15-second default in place.
 
 ## Per-key model restriction — reselling a key safely
 
-**Since:** v1.9.14 (restriction) · v1.9.17 (presets + route proof) · **PRs:** [#1412](https://github.com/luqman-v1/9router-go/pull/1412)
+**Since:** v1.9.14 (restriction) · v1.9.17 (presets + route proof) · **PRs:** [#1412](https://github.com/tokenine/7router/pull/1412)
 
 ### What it does
 
@@ -200,7 +200,7 @@ dispatch allows — a client cannot list a model its key may not call.
 
 ## Playground — a conversation with any routed model
 
-**Since:** v1.9.17 · **PR:** [#1466](https://github.com/luqman-v1/9router-go/pull/1466)
+**Since:** v1.9.17 · **PR:** [#1466](https://github.com/tokenine/7router/pull/1466)
 
 ### What it does
 
@@ -271,7 +271,7 @@ port — the mechanism here is a synthetic request through this gateway's own en
 ## Further reading
 
 - [Governance](governance.html) — the budget, plan and per-key limit reference
-- [Parity](parity.html) — how 7router-go compares with upstream 9Router
+- [Parity](parity.html) — how 7router compares with upstream 9Router
 - [Advanced Features](advanced-features.html) — features ported from KeiRouter and
   other projects
 - Upstream new-api: [QuantumNous/new-api](https://github.com/QuantumNous/new-api)

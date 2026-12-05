@@ -5,7 +5,7 @@ description: Web and X search via 9Router /v1/search using Tavily / Exa / Brave 
 
 # 9Router — Web Search
 
-Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router/SKILL.md for setup.
+Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled). See https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router/SKILL.md for setup.
 
 ## Discover
 

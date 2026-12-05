@@ -12,7 +12,7 @@ type steerKey struct{}
 
 // WithSteer attaches the request-level provider-routing steer (the
 // canonical provider-preferences bytes) to context. It rides the context
-// rather than the OpenAIRequest because the steer is a 7router-go client
+// rather than the OpenAIRequest because the steer is a 7router client
 // hint, not a wire field: carrying it on the request struct would leak it
 // into translation and accounting. Every cache key must include it — two
 // requests that differ only in the steer can be served by different

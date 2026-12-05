@@ -57,7 +57,7 @@ func (c DoctorCheck) Format() string {
 }
 
 // runDoctor prints every check and returns a non-nil error when any failed, so
-// `7router-go doctor` exits non-zero in a script the same way it reads in a
+// `7router doctor` exits non-zero in a script the same way it reads in a
 // terminal.
 func runDoctor(portOverride int) error {
 	return runDoctorWithPort(portOverride, portOverride != 0)
@@ -80,7 +80,7 @@ func runDoctorWithPort(portOverride int, portSet bool) error {
 		checkLog(),
 	}
 
-	fmt.Printf("7router-go doctor\n  probe: %s\n\n", url)
+	fmt.Printf("7router doctor\n  probe: %s\n\n", url)
 	failed := 0
 	for _, c := range checks {
 		fmt.Println(c.Format())
@@ -139,7 +139,7 @@ func checkDaemon(url string) DoctorCheck {
 	case pid > 0 && !healthyAt(url):
 		// A live claim is not a working gateway.
 		c.Detail = fmt.Sprintf("pid %d is alive but /health does not answer: wedged", pid)
-		c.Fix = "7router-go restart"
+		c.Fix = "7router restart"
 	case pid > 0:
 		c.OK = true
 		c.Detail = fmt.Sprintf("running (pid %d, log %s)", pid, daemon.LogPath())
@@ -148,7 +148,7 @@ func checkDaemon(url string) DoctorCheck {
 		c.Fix = "started outside this binary; stop that process before running start"
 	default:
 		c.Detail = "not running (no live pid claim)"
-		c.Fix = "7router-go start"
+		c.Fix = "7router start"
 	}
 	return c
 }
@@ -197,7 +197,7 @@ func checkPort(url string) DoctorCheck {
 		// forced kill of that pid would only turn into a harder outage.
 		c.OK = false
 		c.Detail = fmt.Sprintf("held by this gateway's daemon (pid %d), but /health does not answer: the gateway is wedged", pid)
-		c.Fix = "7router-go restart, then 7router-go logs -n 40 if it wedges again"
+		c.Fix = "7router restart, then 7router logs -n 40 if it wedges again"
 	default:
 		c.OK = false
 		c.Detail = "held by another process (" + owner + "), /health does not answer"
@@ -248,7 +248,7 @@ func checkDatabase(cfg *config.Config) DoctorCheck {
 	if err != nil {
 		c.OK = false
 		c.Detail += " does not exist"
-		c.Fix = "the gateway creates it on first boot; run 7router-go start"
+		c.Fix = "the gateway creates it on first boot; run 7router start"
 		return c
 	}
 	if fi.IsDir() {
@@ -282,11 +282,11 @@ func checkLog() DoctorCheck {
 	if daemon.BindFailureLogged() {
 		c.OK = false
 		c.Detail = "the last start failed to bind its port"
-		c.Fix = "something else owns the port; see the port check, then 7router-go start"
+		c.Fix = "something else owns the port; see the port check, then 7router start"
 		return c
 	}
 	c.OK = true
-	c.Detail = path + " (7router-go logs -n 40)"
+	c.Detail = path + " (7router logs -n 40)"
 	return c
 }
 

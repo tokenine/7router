@@ -1,5 +1,5 @@
 name: Pull request
-description: Send a change to 7router-go for review
+description: Send a change to 7router for review
 title: ""
 labels: []
 body:

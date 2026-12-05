@@ -125,7 +125,7 @@ func (h *HeadroomHandler) HandleHeadroomRestart(w http.ResponseWriter, r *http.R
 func (h *HeadroomHandler) handleHeadroomStart(w http.ResponseWriter, r *http.Request, restart bool) {
 	hurl := h.headroomURL()
 	if !headroom.IsLoopbackHeadroomUrl(hurl) {
-		writeHeadroomError(w, http.StatusBadRequest, "External Headroom proxies must be started outside 7router-go", "EXTERNAL_PROXY")
+		writeHeadroomError(w, http.StatusBadRequest, "External Headroom proxies must be started outside 7router", "EXTERNAL_PROXY")
 		return
 	}
 	port := headroom.ParsePortFromURL(hurl)

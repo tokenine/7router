@@ -1,6 +1,6 @@
 # Evidence — issue #160 (backup JSON, bukan zip)
 
-Direkam dari binary `7router-go` yang benar-benar dijalankan di port 20999
+Direkam dari binary `7router` yang benar-benar dijalankan di port 20999
 dengan `DATA_DIR` sementara, bukan dari unit test. Tanggal: 2026-10-05.
 
 ## 1. Download lewat dashboard

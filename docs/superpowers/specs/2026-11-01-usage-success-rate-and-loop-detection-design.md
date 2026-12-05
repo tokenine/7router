@@ -123,7 +123,7 @@ Package Go độc lập `internal/detection`:
 ## 5. Ranh giới & Ràng buộc (Non-goals & Constraints)
 
 - **Non-goals**:
-  - Không tự động ngắt kết nối (kill switch) hoặc từ chối request của client khi phát hiện loop; 7router-go chỉ đóng vai trò cảnh báo trực quan cho người dùng theo dõi và can thiệp.
+  - Không tự động ngắt kết nối (kill switch) hoặc từ chối request của client khi phát hiện loop; 7router chỉ đóng vai trò cảnh báo trực quan cho người dùng theo dõi và can thiệp.
   - Không dùng mô hình AI phụ hoặc LLM để đoán loop (tránh phát sinh chi phí token và độ trễ).
 - **Constraints**:
   - Hiệu năng phân tích loop trong Go phải đạt sub-millisecond ($< 0.1\text{ms}$), không ảnh hưởng đến throughput proxy.

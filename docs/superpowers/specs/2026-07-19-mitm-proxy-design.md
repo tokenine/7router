@@ -1,6 +1,6 @@
 # MITM Proxy — Full TLS Intercept for CLI Tools
 
-> Design for MITM proxy in 7router-go. Matches JS reference at `src/mitm/`.
+> Design for MITM proxy in 7router. Matches JS reference at `src/mitm/`.
 
 ## Goal
 
@@ -82,7 +82,7 @@ All handlers:
   - `mitm.enabled`, `mitm.port` (default 443)
 
 ### 6. CLI Integration
-- `cmd/7router-go/main.go`: `--mitm` flag group
+- `cmd/7router/main.go`: `--mitm` flag group
 - `--mitm enable` — start MITM proxy
 - `--mitm disable` — stop MITM proxy
 - `--mitm status` — check running state
@@ -101,7 +101,7 @@ All handlers:
 | `internal/mitm/handlers/cursor.go` | ~60 | Cursor handler |
 | `internal/mitm/handlers/kiro.go` | ~80 | Kiro handler |
 | `internal/mitm/handlers/base.go` | ~60 | Shared (fetchRouter, pipeSSE) |
-| `cmd/7router-go/main.go` | +30 | MITM CLI flags |
+| `cmd/7router/main.go` | +30 | MITM CLI flags |
 | Tests | ~200 | Per-handler + integration |
 | **Total** | **~1250** | |
 

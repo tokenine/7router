@@ -11,27 +11,27 @@ import (
 
 // openRCServicePath is the service script location on OpenRC hosts. It is a
 // var so tests can redirect the system-owned path onto a temp dir.
-var openRCServicePath = "/etc/init.d/7router-go"
+var openRCServicePath = "/etc/init.d/7router"
 
 // runitSystemDir and runitSystemLink are the root-owned runit locations: the
 // supervised service directory and its /var/service activation symlink. They
 // are vars so tests can exercise the root branch without privileges.
 var (
-	runitSystemDir  = "/etc/sv/7router-go"
-	runitSystemLink = "/var/service/7router-go"
+	runitSystemDir  = "/etc/sv/7router"
+	runitSystemLink = "/var/service/7router"
 )
 
 // renderOpenRCScript renders the OpenRC service script. It supervises the
-// gateway directly instead of forking a `7router-go start` daemon, so there
+// gateway directly instead of forking a `7router start` daemon, so there
 // is exactly one supervisor and one pid file owner.
 func renderOpenRCScript(exe string, args []string) string {
 	return "#!/sbin/openrc-run\n" +
-		"# 7router-go gateway — managed by `7router-go service install/uninstall`.\n" +
-		"description=\"7router-go AI API proxy gateway\"\n" +
+		"# 7router gateway — managed by `7router service install/uninstall`.\n" +
+		"description=\"7router AI API proxy gateway\"\n" +
 		"command=" + quoteArg(exe) + "\n" +
 		"command_args=\"" + openRCArgs(args) + "\"\n" +
 		"command_background=\"yes\"\n" +
-		"pidfile=\"/run/7router-go.pid\"\n" +
+		"pidfile=\"/run/7router.pid\"\n" +
 		"depend() {\n" +
 		"\tneed net\n" +
 		"\tafter firewall\n" +
@@ -56,11 +56,11 @@ func installOpenRC(exe string, args []string) (Info, error) {
 	if err := os.WriteFile(openRCServicePath, []byte(renderOpenRCScript(exe, args)), 0755); err != nil {
 		return Info{}, fmt.Errorf("service.Install: write %s: %w", openRCServicePath, err)
 	}
-	if _, err := run("rc-update", "add", "7router-go", "default"); err != nil {
+	if _, err := run("rc-update", "add", "7router", "default"); err != nil {
 		return Info{Backend: BackendOpenRC, Path: openRCServicePath, Exec: commandLine(exe, args)}, err
 	}
 	info := Info{Backend: BackendOpenRC, Path: openRCServicePath, Exec: commandLine(exe, args), Enabled: true}
-	if _, err := run("rc-service", "7router-go", "start"); err != nil {
+	if _, err := run("rc-service", "7router", "start"); err != nil {
 		return info, nil
 	}
 	info.Active = true
@@ -71,8 +71,8 @@ func uninstallOpenRC() (Info, bool) {
 	if _, err := os.Stat(openRCServicePath); err != nil {
 		return Info{}, false
 	}
-	_, _ = run("rc-service", "7router-go", "stop")
-	_, _ = run("rc-update", "del", "7router-go", "default")
+	_, _ = run("rc-service", "7router", "stop")
+	_, _ = run("rc-update", "del", "7router", "default")
 	// Removal is the source of truth: never report success when the script
 	// survived (e.g. uninstall run without root).
 	if err := os.Remove(openRCServicePath); err != nil {
@@ -85,7 +85,7 @@ func statusOpenRC() (Info, bool) {
 	if _, err := os.Stat(openRCServicePath); err != nil {
 		return Info{}, false
 	}
-	out, _ := run("rc-service", "7router-go", "status")
+	out, _ := run("rc-service", "7router", "status")
 	active := strings.Contains(out, "started")
 	return Info{Backend: BackendOpenRC, Path: openRCServicePath, Enabled: true, Active: active}, true
 }
@@ -100,14 +100,14 @@ func runitServiceDir() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, "service", "7router-go")
+	return filepath.Join(home, "service", "7router")
 }
 
 // runitTarget is the argument sv takes: the service name under the system
 // supervisor, the service directory under a user's own runsvdir.
 func runitTarget() string {
 	if geteuid() == 0 {
-		return "7router-go"
+		return "7router"
 	}
 	return runitServiceDir()
 }
@@ -116,7 +116,7 @@ func runitTarget() string {
 // process in the foreground.
 func renderRunitRun(exe string, args []string) string {
 	return "#!/bin/sh\n" +
-		"# 7router-go gateway — managed by `7router-go service install/uninstall`.\n" +
+		"# 7router gateway — managed by `7router service install/uninstall`.\n" +
 		"exec " + commandLine(exe, args) + "\n"
 }
 
@@ -135,7 +135,7 @@ func installRunit(exe string, args []string) (Info, error) {
 	info := Info{Backend: BackendRunit, Path: runPath, Exec: commandLine(exe, args), Enabled: true}
 	if geteuid() == 0 {
 		_ = symlink(dir, runitSystemLink)
-		if _, err := run("sv", "start", "7router-go"); err == nil {
+		if _, err := run("sv", "start", "7router"); err == nil {
 			info.Active = true
 		}
 		return info, nil
@@ -156,7 +156,7 @@ func uninstallRunit() (Info, bool) {
 		return Info{}, false
 	}
 	if geteuid() == 0 {
-		_, _ = run("sv", "stop", "7router-go")
+		_, _ = run("sv", "stop", "7router")
 		_ = remove(runitSystemLink)
 	} else {
 		_, _ = run("sv", "stop", dir)

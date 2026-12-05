@@ -105,7 +105,7 @@ func lookupAssetSHA256(ctx context.Context, assets []releaseAsset, downloadURL s
 		if strings.EqualFold(name, wanted) {
 			return digest, nil
 		}
-		// Some Windows publish paths fold `./7router-go.exe` into the name
+		// Some Windows publish paths fold `./7router.exe` into the name
 		// (CMake treats the backslash as an escape, not a separator).
 		if fallback == "" && strings.EqualFold(strings.TrimPrefix(name, "./"), wanted) {
 			fallback = digest

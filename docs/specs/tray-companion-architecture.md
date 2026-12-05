@@ -3,7 +3,7 @@
 **Date:** 2026-10-20
 **Author:** KunN-21 <kunn21.nv@gmail.com>
 **Status:** Discovery Gate G27 [CONDITIONAL] — **Documentation Only** (không có Go source nào được viết)
-**Target Repository:** `7router-go` (`D:\Code\7router-go`, module `7router/proxy`), HEAD `f5bc08b`
+**Target Repository:** `7router` (`D:\Code\7router`, module `7router/proxy`), HEAD `f5bc08b`
 **Toolchain verified locally:** `go1.27.0 windows/amd64` (`GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off`)
 
 > **Revision history**
@@ -16,7 +16,7 @@
 
 ## 0. Tóm tắt Điều hành
 
-`7router-tray` là một **binary riêng**, không phải một chế độ của `7router-go`. Nó quan sát và điều khiển một gateway đang chạy như một tiến trình độc lập, qua đúng những đường mà CLI đã có. Tài liệu này khoá lại kiến trúc đó, cộng với sáu bất biến (§2) và một ma trận nghiệm thu thật trên ba hệ điều hành (§8).
+`7router-tray` là một **binary riêng**, không phải một chế độ của `7router`. Nó quan sát và điều khiển một gateway đang chạy như một tiến trình độc lập, qua đúng những đường mà CLI đã có. Tài liệu này khoá lại kiến trúc đó, cộng với sáu bất biến (§2) và một ma trận nghiệm thu thật trên ba hệ điều hành (§8).
 
 **Bốn phát hiện định hình toàn bộ thiết kế** (chi tiết ở các mục tương ứng):
 
@@ -29,7 +29,7 @@
 
 | # | Bất biến | Tóm tắt |
 | --- | --- | --- |
-| **C1** | Headless Core | `7router-go` vẫn build `CGO_ENABLED=0` cho mọi cặp trong `CROSS_TARGETS`; không mã GUI nào vào core |
+| **C1** | Headless Core | `7router` vẫn build `CGO_ENABLED=0` cho mọi cặp trong `CROSS_TARGETS`; không mã GUI nào vào core |
 | **C2** | Identity Before Control | Không hành động điều khiển nào trước khi port + PID + data scope được xác minh |
 | **C3** | No Token To Foreign Process | `CLIToken()` chỉ rời process khi L1 **và** L2 cùng qua; không có L2 thì từ chối |
 | **C4** | Quit Decoupling | Quit chỉ giải phóng GUI và thoát process tray; gateway tiếp tục chạy |
@@ -50,7 +50,7 @@ Ba lý do, mỗi lý do đều là một ràng buộc đã tồn tại trong rep
 
 | Lý do | Bằng chứng | Hệ quả |
 | --- | --- | --- |
-| Core phải build được `CGO_ENABLED=0` cho cả năm target | `Makefile:197` `CROSS_TARGETS := linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64`; vòng kiểm ở `AGENTS.md:161-164` | Một dependency GUI cần cgo trong `cmd/7router-go` sẽ phá cả năm target cùng lúc (`AGENTS.md:171`) |
+| Core phải build được `CGO_ENABLED=0` cho cả năm target | `Makefile:197` `CROSS_TARGETS := linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64`; vòng kiểm ở `AGENTS.md:161-164` | Một dependency GUI cần cgo trong `cmd/7router` sẽ phá cả năm target cùng lúc (`AGENTS.md:171`) |
 | GUI là mã theo nền tảng, không phải mã di động | Windows cần `Shell_NotifyIconW`, macOS cần Objective-C runtime, Linux cần StatusNotifierItem/AppIndicator | Đưa GUI vào core biến "một binary di động" thành "một bản build cho mỗi nền tảng", đúng thứ `AGENTS.md:172` cấm |
 | Tray có vòng đời người dùng, gateway có vòng đời máy | Bất biến C4 | Hai vòng đời khác nhau không nên chia sẻ một process |
 
@@ -80,7 +80,7 @@ Mọi giá trị dưới đây đọc trực tiếp từ source. Không có drif
 | `service.Start()` | `internal/service/control.go:21` | `func Start() (Info, error)` → `control("start")` |
 | `service.Stop()` | `internal/service/control.go:26` | `func Stop() (Info, error)` → `control("stop")` |
 | `service.ErrNoSupervisor` | `internal/service/control.go:13` | `errors.New("service: autostart backend has no supervisor, manage the process directly")` |
-| `service.ErrNotInstalled` | `internal/service/service.go:34` | `errors.New("7router-go autostart is not installed")` |
+| `service.ErrNotInstalled` | `internal/service/service.go:34` | `errors.New("7router autostart is not installed")` |
 | `controlTimeout` | `internal/service/control.go:17` | `10 * time.Second` |
 | `auth.CLIToken()` | `internal/auth/clitoken.go:24` | `func CLIToken() string` — `sha256(rawMachineID + "9r-cli-auth" + cliSecret).hex[:16]` |
 | `auth.ValidCLIToken()` | `internal/auth/clitoken.go:36` | so sánh constant-time |
@@ -92,12 +92,12 @@ Mọi giá trị dưới đây đọc trực tiếp từ source. Không có drif
 | `IsAlwaysProtectedPath` | `internal/middleware/dashboard_auth.go:45-62` | gồm `/api/version/shutdown` (`:53`), `/api/version/update` (`:54`), `/admin/health/reset` (`:55`), `/api/oauth/cursor/auto-import` (`:56`) |
 | `config.ResolveDataDir()` | `internal/config/config.go:90-108` | `DATA_DIR` → `.env` → `%APPDATA%\7router` / `~/.7router` |
 | `config.LoadConfig().Port` | `internal/config/config.go:157` | `PORT`, mặc định `20130` (`:48`) |
-| `windowsTaskName` | `internal/service/windows.go:10` | `"7router-go"` |
-| `unitName` | `internal/service/systemd.go:14` | `"7router-go.service"` |
+| `windowsTaskName` | `internal/service/windows.go:10` | `"7router"` |
+| `unitName` | `internal/service/systemd.go:14` | `"7router.service"` |
 | `launchdLabel` | `internal/service/launchd.go:14` | `"com.7router.gateway"` |
-| `BINARY_NAME` | `Makefile:2` | `7router-go$(BINARY_SUFFIX)` |
+| `BINARY_NAME` | `Makefile:2` | `7router$(BINARY_SUFFIX)` |
 | `CROSS_TARGETS` | `Makefile:197` | `linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64` |
-| Target `cross-one` | `Makefile:217` | `go build -ldflags="$(LDFLAGS)" -o $(OUT) ./cmd/7router-go/` |
+| Target `cross-one` | `Makefile:217` | `go build -ldflags="$(LDFLAGS)" -o $(OUT) ./cmd/7router/` |
 
 Bổ sung đã đọc và dùng trong tài liệu này:
 
@@ -112,18 +112,18 @@ Bổ sung đã đọc và dùng trong tài liệu này:
 | `proc.ForceKill` | `internal/proc/proc.go:42` | `TerminateProcess` (Windows) / `SIGKILL` (Unix) |
 | `proc.ErrStopUnsupported` | `internal/proc/proc_windows.go:21` | `"proc: graceful stop unsupported on this platform"` |
 | `requestStop` (Windows) | `internal/proc/proc_windows.go:47-49` | luôn trả `ErrStopUnsupported` |
-| `controlWindowsTask("stop")` | `internal/service/control.go:151-153` | `schtasks.exe /end /tn 7router-go` = `TerminateProcess` ở tầng scheduler |
+| `controlWindowsTask("stop")` | `internal/service/control.go:151-153` | `schtasks.exe /end /tn 7router` = `TerminateProcess` ở tầng scheduler |
 | `systemd Restart=always` | `internal/service/systemd.go:51-52` | `Restart=always`, `RestartSec=3` |
 | `launchd KeepAlive` | `internal/service/launchd.go:39` | `<key>KeepAlive</key><true/>` |
 | `HandleShutdown` | `internal/handlers/shutdown.go:23-34` | 200 trước, rồi `:30` chờ 500 ms, `:32` `shutdown.RequestStop()` |
-| `signal.Notify` | `cmd/7router-go/main.go:251` | `os.Interrupt, syscall.SIGTERM` |
-| Nhánh select shutdown | `cmd/7router-go/main.go:261-266` | `<-signals` và `<-shutdown.StopRequested()` cùng một `select` |
-| `fxApp.Stop` budget | `cmd/7router-go/main.go:276-278` | `20 * time.Second` |
-| `daemon.RegisterPID()` gate | `cmd/7router-go/main.go:256-259` | chỉ khi `daemon.IsBackgroundProcess()` |
+| `signal.Notify` | `cmd/7router/main.go:251` | `os.Interrupt, syscall.SIGTERM` |
+| Nhánh select shutdown | `cmd/7router/main.go:261-266` | `<-signals` và `<-shutdown.StopRequested()` cùng một `select` |
+| `fxApp.Stop` budget | `cmd/7router/main.go:276-278` | `20 * time.Second` |
+| `daemon.RegisterPID()` gate | `cmd/7router/main.go:256-259` | chỉ khi `daemon.IsBackgroundProcess()` |
 | Set `9ROUTER_BACKGROUND` | `internal/daemon/daemon.go:145` | `cmd.Env = append(os.Environ(), EnvBackground+"=1")` — **duy nhất** chỗ này |
-| Lệnh CLI hiện có | `cmd/7router-go/daemon_cmd.go:21-142` | `daemonURL`, `startDetached`, `stopDetached`, `restartDetached`, `statusDetached`, `logsDetached`, `forwardArgs` |
-| Alias lệnh con | `cmd/7router-go/main.go:127-148` | `start`, `stop`, `restart`, `status`, `logs` |
-| Lệnh `service` | `cmd/7router-go/main.go:158-193` | `install`, `uninstall`, `start`, `stop`, `restart`, `status` |
+| Lệnh CLI hiện có | `cmd/7router/daemon_cmd.go:21-142` | `daemonURL`, `startDetached`, `stopDetached`, `restartDetached`, `statusDetached`, `logsDetached`, `forwardArgs` |
+| Alias lệnh con | `cmd/7router/main.go:127-148` | `start`, `stop`, `restart`, `status`, `logs` |
+| Lệnh `service` | `cmd/7router/main.go:158-193` | `install`, `uninstall`, `start`, `stop`, `restart`, `status` |
 
 ### 1.3 Ngoài phạm vi
 
@@ -144,9 +144,9 @@ Mỗi bất biến có: phát biểu, cơ chế thực thi, và cái gì hỏng 
 
 ### C1 — Headless Core
 
-**Phát biểu:** `7router-go` build được với `CGO_ENABLED=0` cho **mọi** cặp trong `CROSS_TARGETS` sau khi G27 hoàn tất. Không mã GUI, không import GUI, không build tag GUI nào lọt vào `cmd/7router-go/`.
+**Phát biểu:** `7router` build được với `CGO_ENABLED=0` cho **mọi** cặp trong `CROSS_TARGETS` sau khi G27 hoàn tất. Không mã GUI, không import GUI, không build tag GUI nào lọt vào `cmd/7router/`.
 
-**Cơ chế:** `CROSS_TARGETS := linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64` (`Makefile:197`). `AGENTS.md:161-164` cho một vòng kiểm copy-runnable; `AGENTS.md:171` cấm "any library requiring cgo" và `:172` cấm build tag phá bất kỳ target nào. Tray nằm ở `cmd/7router-tray/`, **ngoài** vòng `cross-one` (`Makefile:217`, `go build … ./cmd/7router-go/`) và ngoài mọi target của `CROSS_TARGETS`.
+**Cơ chế:** `CROSS_TARGETS := linux-amd64 linux-arm64 darwin-amd64 darwin-arm64 windows-amd64` (`Makefile:197`). `AGENTS.md:161-164` cho một vòng kiểm copy-runnable; `AGENTS.md:171` cấm "any library requiring cgo" và `:172` cấm build tag phá bất kỳ target nào. Tray nằm ở `cmd/7router-tray/`, **ngoài** vòng `cross-one` (`Makefile:217`, `go build … ./cmd/7router/`) và ngoài mọi target của `CROSS_TARGETS`.
 
 **Điểm dễ hiểu sai:** "tray được phép dùng cgo" không phải một ngoại lệ của `AGENTS.md §4.F` — nó là kết quả của việc `§4.F` chỉ ràng buộc **binary được ship trong `CROSS_TARGETS`**. Tray là binary thứ hai, không có mặt trong vòng lặp đó. Nếu ai thêm `cmd/7router-tray` vào `CROSS_TARGETS` hoặc vào `cross`, C1 vỡ ngay lập tức và vỡ cho cả năm target cùng lúc.
 
@@ -202,7 +202,7 @@ Mỗi bất biến có: phát biểu, cơ chế thực thi, và cái gì hỏng 
 
 | Thành phần | Binary | CGO | Vòng đời | Được làm gì với gateway |
 | --- | --- | --- | --- | --- |
-| `cmd/7router-go` (core) | `7router-go` | **Không bao giờ** | do người dùng hoặc supervisor | sở hữu listener, sở hữu DB |
+| `cmd/7router` (core) | `7router` | **Không bao giờ** | do người dùng hoặc supervisor | sở hữu listener, sở hữu DB |
 | `cmd/7router-tray` (tray) | `7router-tray` | Được phép | do người dùng đóng/mở | quan sát + điều khiển qua đúng API/CLI đã có |
 | `internal/daemon` | — | không | — | spawn/stop gateway (đường CLI) |
 | `internal/service` | — | không | — | cài/bật/tắt supervisor entry |
@@ -259,7 +259,7 @@ Hai điều kiện của `AGENTS.md §4.F` áp cho `go.mod` **sau khi** thêm de
 # Điều kiện 1 — portability của CORE vẫn xanh sau khi thêm tray dep
 for pair in $(grep -E '^CROSS_TARGETS *:=' Makefile | sed 's/.*:=[[:space:]]*//'); do
   CGO_ENABLED=0 GOOS=${pair%-*} GOARCH=${pair#*-} \
-    go build -o /dev/null ./cmd/7router-go/ || echo "FAIL $pair"
+    go build -o /dev/null ./cmd/7router/ || echo "FAIL $pair"
 done
 
 # Điều kiện 2 — module graph vẫn coherent
@@ -329,7 +329,7 @@ service.Status() → (info, ok)
 
 **Tại sao supervised không cần token:** `service.Stop()` → `control("stop")` → `systemctl --user stop` / `rc-service … stop` / `sv stop …` / `launchctl unload` (`internal/service/control.go:68-144`). Trên systemd, SIGTERM đi vào `main.go:251` (`signal.Notify(signals, os.Interrupt, syscall.SIGTERM)`) và rơi vào cùng nhánh `select` với `shutdown.StopRequested()` (`main.go:262-263`), rồi `fxApp.Stop` (`:278`) — đó **chính là** graceful drain. Không POST, không token, không cần biết PID.
 
-**Tại sao `windows-task` bị từ chối:** `controlWindowsTask("stop")` = `schtasks.exe /end /tn 7router-go` (`internal/service/control.go:151-153`). `/end` là `TerminateProcess` ở tầng scheduler — không drain, không SIGTERM. Windows không nâng được SIGTERM cho chính nó (comment tại `internal/handlers/shutdown.go` và `main.go:265-266`), nên không có đường graceful nào từ supervisor. Và không có L2 trên Windows ⇒ không token. Vậy: từ chối.
+**Tại sao `windows-task` bị từ chối:** `controlWindowsTask("stop")` = `schtasks.exe /end /tn 7router` (`internal/service/control.go:151-153`). `/end` là `TerminateProcess` ở tầng scheduler — không drain, không SIGTERM. Windows không nâng được SIGTERM cho chính nó (comment tại `internal/handlers/shutdown.go` và `main.go:265-266`), nên không có đường graceful nào từ supervisor. Và không có L2 trên Windows ⇒ không token. Vậy: từ chối.
 
 ### 5.4 Hệ quả phải nói thẳng
 
@@ -341,7 +341,7 @@ service.Status() → (info, ok)
 - gọi `daemon.Stop()` — hàm đó tự escalate sang `proc.Terminate` rồi `ForceKill` (`internal/daemon/daemon.go:197`, `internal/proc/proc.go:25-39`), vi phạm C2 của Task 7;
 - hạ chuẩn binding xuống L1 khi L2 vắng mặt — đó đúng là L3 đã bị xoá.
 
-Người dùng Windows/macOS vẫn có đường dừng hợp lệ: dashboard, hoặc `7router-go stop` trên Linux. Trên Windows, `schtasks /end` từ chính CLI cũng không phải graceful — nên "refuse" ở đây không mất gì so với hiện trạng; nó chỉ **không thêm** một đường mới tệ hơn.
+Người dùng Windows/macOS vẫn có đường dừng hợp lệ: dashboard, hoặc `7router stop` trên Linux. Trên Windows, `schtasks /end` từ chính CLI cũng không phải graceful — nên "refuse" ở đây không mất gì so với hiện trạng; nó chỉ **không thêm** một đường mới tệ hơn.
 
 **Trên Linux unsupervised:** L1 + L2 đều phải qua. Nếu port đang bị process lạ giữ, tray báo xung đột cổng và **không gửi gì**.
 
@@ -391,7 +391,7 @@ Không dùng `sleep` để "chờ tray exit" — chờ process exit thật, có 
 
 **`Unknown` không phải `Stopped`.** Đó là toàn bộ nội dung của C5. Lý do tồn tại của `ActiveUnknown` được ghi ngay tại `internal/service/service.go:76-79`: in zero value thành "not running" là "stating as fact what is only an unanswered question".
 
-**`ok == false` không phải `Unknown`.** `service.Status()` trả `ok == false` khi **không có** autostart entry nào được cài (`internal/service/service.go:137-152` — comment của chính hàm: "the autostart entry in effect, or false when none exists"). Đó là trạng thái bình thường của một máy vừa cài hoặc một người dùng chỉ chạy `7router-go start` không cài service, không phải một câu hỏi chưa trả lời. Vì vậy: `ok == false` + `RunningPID() == 0` + không listener ⇒ `Stopped`, có `Start Gateway`. Chỉ `ActiveUnknown` (backend tồn tại nhưng không hỏi được) hoặc lỗi đọc state/pid mới là `Unknown`. §5.3 vẫn route `ok == false` sang UNSUPERVISED — đó là chuyện **đường nào để dừng**, không phải chuyện trạng thái hiển thị, và hai câu hỏi này độc lập.
+**`ok == false` không phải `Unknown`.** `service.Status()` trả `ok == false` khi **không có** autostart entry nào được cài (`internal/service/service.go:137-152` — comment của chính hàm: "the autostart entry in effect, or false when none exists"). Đó là trạng thái bình thường của một máy vừa cài hoặc một người dùng chỉ chạy `7router start` không cài service, không phải một câu hỏi chưa trả lời. Vì vậy: `ok == false` + `RunningPID() == 0` + không listener ⇒ `Stopped`, có `Start Gateway`. Chỉ `ActiveUnknown` (backend tồn tại nhưng không hỏi được) hoặc lỗi đọc state/pid mới là `Unknown`. §5.3 vẫn route `ok == false` sang UNSUPERVISED — đó là chuyện **đường nào để dừng**, không phải chuyện trạng thái hiển thị, và hai câu hỏi này độc lập.
 
 ### 7.2 `Port {port}` lấy từ đâu
 
@@ -422,7 +422,7 @@ Không chuỗi nào chứa `CLIToken()`, `api-key`, hay giá trị header.
 
 ### 8.1 Nguyên tắc
 
-**Cross-compile không chứng minh gì về GUI.** `make cross` (`Makefile:204-215`) build `./cmd/7router-go/` — nó **không** chạm `cmd/7router-tray`, và cả nếu có thì một binary tray cross-build cũng không mở được một cửa sổ hay một icon. Mọi mục dưới đây phải chạy trên **host thật** của nền tảng đó.
+**Cross-compile không chứng minh gì về GUI.** `make cross` (`Makefile:204-215`) build `./cmd/7router/` — nó **không** chạm `cmd/7router-tray`, và cả nếu có thì một binary tray cross-build cũng không mở được một cửa sổ hay một icon. Mọi mục dưới đây phải chạy trên **host thật** của nền tảng đó.
 
 ### 8.2 Ma trận
 
@@ -432,8 +432,8 @@ Không chuỗi nào chứa `CLIToken()`, `api-key`, hay giá trị header.
 | W2 | Windows 11 | Menu Running đủ 5 mục | click phải icon | đúng 5 mục §7.1 |
 | W3 | Windows 11 | `Stop Gateway` từ chối | click `Stop Gateway` | thông báo §7.4 dòng 2 hoặc 3; gateway **vẫn sống** (`GET /health` 200) |
 | W4 | Windows 11 | `Quit Tray` giữ gateway | `Quit Tray`, rồi `curl /health` | 200, cùng PID như trước |
-| W5 | Windows 11 | Scheduled Task installed | `7router-go service install`, mở tray | trạng thái `Running` hoặc `Unknown`; **không** `Stopped` |
-| W6 | Windows 11 | Gateway dừng, **không** cài autostart | `7router-go stop`, không `service install`, mở tray | `Stopped` với `Start Gateway` có mặt — đây là ca phân biệt `ok == false` với `Unknown` (§7.1) |
+| W5 | Windows 11 | Scheduled Task installed | `7router service install`, mở tray | trạng thái `Running` hoặc `Unknown`; **không** `Stopped` |
+| W6 | Windows 11 | Gateway dừng, **không** cài autostart | `7router stop`, không `service install`, mở tray | `Stopped` với `Start Gateway` có mặt — đây là ca phân biệt `ok == false` với `Unknown` (§7.1) |
 | M1 | macOS 14+ | Icon hiện trên menu bar | chạy `7router-tray`, nhìn | icon hiện, không bị cắt |
 | M2 | macOS 14+ | Menu + `Open Dashboard` | click | mở `http://127.0.0.1:{port}/dashboard` |
 | M3 | macOS 14+ | `Stop Gateway` từ chối (không L2) | click | thông báo §7.4 dòng 2; gateway sống |
@@ -442,10 +442,10 @@ Không chuỗi nào chứa `CLIToken()`, `api-key`, hay giá trị header.
 | L1 | Linux (GNOME) | Icon hiện qua AppIndicator | chạy `7router-tray` | icon hiện trong top bar |
 | L2 | Linux (GNOME) | `systemd-user` stop không token | `service install`, `Stop Gateway` | gateway dừng; **không** có header `x-9r-cli-token` trong bất kỳ request nào (kiểm bằng `tcpdump -A -i lo port {port}`) |
 | L3 | Linux | unsupervised + port lạ | chạy `python3 -m http.server {port}`, mở tray | `PortConflict`, `Stop` vắng mặt, không request nào rời tray |
-| L4 | Linux | unsupervised + gateway thật | `7router-go start`, mở tray, `Stop Gateway` | L1+L2 qua, drain xong, `GET /health` fail, PID đã chết |
+| L4 | Linux | unsupervised + gateway thật | `7router start`, mở tray, `Stop Gateway` | L1+L2 qua, drain xong, `GET /health` fail, PID đã chết |
 | L5 | Linux (KDE) | Icon hiện qua StatusNotifierItem | như L1 | icon hiện; nếu không, ghi nhận là giới hạn của DE, không phải bug |
-| X1 | mọi | Không cgo trong core | `for pair in $(…CROSS_TARGETS…); do CGO_ENABLED=0 … go build ./cmd/7router-go/; done` | 5/5 pass |
-| X2 | mọi | Không import GUI trong core | `go list -deps ./cmd/7router-go/` rồi grep ba tên `fyne`, `systray`, `gtk` | 0 dòng |
+| X1 | mọi | Không cgo trong core | `for pair in $(…CROSS_TARGETS…); do CGO_ENABLED=0 … go build ./cmd/7router/; done` | 5/5 pass |
+| X2 | mọi | Không import GUI trong core | `go list -deps ./cmd/7router/` rồi grep ba tên `fyne`, `systray`, `gtk` | 0 dòng |
 | X3 | mọi | `TestTray_QuitDecoupling` | `go test ./internal/tray/ -run TestTray_QuitDecoupling` | pass trên Linux CI; W4/M5 phủ hai nền tảng còn lại bằng tay |
 
 ### 8.3 Cái gì không được tính là đạt
@@ -579,9 +579,9 @@ Deliverable là **quyết định thiết kế được ghi lại**, không ph�
 | `internal/handlers/router.go`, `shutdown.go` | `/health` công khai, `/api/version/shutdown` + gate, `HandleShutdown` (500 ms rồi `RequestStop`) |
 | `internal/config/config.go` | `ResolveDataDir`, `LoadConfig().Port`, `HOST`/`BIND_ADDR` |
 | `internal/proc/proc.go`, `proc_windows.go` | `Alive`, `Terminate` (tự escalate), `ForceKill`, `SelfExecutable`, `ErrStopUnsupported` |
-| `cmd/7router-go/main.go`, `daemon_cmd.go` | `signal.Notify`, nhánh `select` shutdown, `fxApp.Stop(20s)`, các lệnh daemon |
+| `cmd/7router/main.go`, `daemon_cmd.go` | `signal.Notify`, nhánh `select` shutdown, `fxApp.Stop(20s)`, các lệnh daemon |
 | `Makefile`, `AGENTS.md` | `CROSS_TARGETS`, `cross-one`, §4.F invariants và hai điều kiện bắt buộc |
 | `golang.org/x/sys@v0.48.0` | peer-credential + named-pipe primitives (§9.2); xác nhận `Shell_NotifyIcon` và `GetExtendedTcpTable` **vắng mặt** |
 | `docs/specs/service-drain-coordination.md` | quy tắc hai đường §3.7, C2 (cấm force-trong-cùng-lần-chạy), §6.4 (`windows-task` + `--force` từ chối), lý do L3 bị xoá |
-| `docs/superpowers/specs/2026-10-18-7router-go-desktop-design.md` | §3.A luồng tray, invariants, ma trận test, yêu cầu `TestTray_QuitDecoupling`. Tệp đã được đưa vào repo đích (trước đó chỉ nằm untracked trong worktree điều phối `D:/Code/7router/.claude/worktrees/upstream-05104-merge/`), nên trích dẫn nay kiểm chứng được từ `7router-go` |
+| `docs/superpowers/specs/2026-10-18-7router-desktop-design.md` | §3.A luồng tray, invariants, ma trận test, yêu cầu `TestTray_QuitDecoupling`. Tệp đã được đưa vào repo đích (trước đó chỉ nằm untracked trong worktree điều phối `D:/Code/7router/.claude/worktrees/upstream-05104-merge/`), nên trích dẫn nay kiểm chứng được từ `7router` |
 

@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# 7router-go single-line installer: detects OS/arch, downloads the latest
+# 7router single-line installer: detects OS/arch, downloads the latest
 # release binary from GitHub, installs it, and prints next steps.
 #
-#   curl -fsSL https://raw.githubusercontent.com/luqman-v1/9router-go/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/tokenine/7router/main/install.sh | bash
 #
 # Env overrides: VERSION (e.g. v1.9.2, default: latest; "exp" installs the
 # newest experimental pre-release), BINDIR (default: /usr/local/bin, falls
 # back to ~/.local/bin).
 set -euo pipefail
 
-REPO="${REPO:-luqman-v1/9router-go}"
+REPO="${REPO:-tokenine/7router}"
 VERSION="${VERSION:-latest}"
 BINDIR="${BINDIR:-/usr/local/bin}"
 
-info()  { printf '\033[1;32m[7router-go]\033[0m %s\n' "$*"; }
-warn()  { printf '\033[1;33m[7router-go]\033[0m %s\n' "$*" >&2; }
-fatal() { printf '\033[1;31m[7router-go]\033[0m %s\n' "$*" >&2; exit 1; }
+info()  { printf '\033[1;32m[7router]\033[0m %s\n' "$*"; }
+warn()  { printf '\033[1;33m[7router]\033[0m %s\n' "$*" >&2; }
+fatal() { printf '\033[1;31m[7router]\033[0m %s\n' "$*" >&2; exit 1; }
 
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
 ARCH="$(uname -m)"
@@ -41,7 +41,7 @@ case "$VARIANT" in
   *) fatal "unsupported VARIANT: $VARIANT (supported: noavx)" ;;
 esac
 
-ASSET="7router-go-${OS}-${ARCH}${VARIANT:+-${VARIANT}}"
+ASSET="7router-${OS}-${ARCH}${VARIANT:+-${VARIANT}}"
 if [ "$VERSION" = "latest" ]; then
   URL="https://github.com/${REPO}/releases/latest/download/${ASSET}"
 elif [ "$VERSION" = "exp" ] || [ "$VERSION" = "experimental" ]; then
@@ -68,21 +68,21 @@ fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 info "downloading $URL ..."
-curl -fsSL --retry 3 -o "$TMP/7router-go" "$URL" \
+curl -fsSL --retry 3 -o "$TMP/7router" "$URL" \
   || fatal "download failed — check https://github.com/$REPO/releases"
-chmod +x "$TMP/7router-go"
+chmod +x "$TMP/7router"
 
 if [ -w "$BINDIR" ]; then
-  mv "$TMP/7router-go" "$BINDIR/7router-go"
+  mv "$TMP/7router" "$BINDIR/7router"
 else
   warn "$BINDIR not writable, trying sudo (or set BINDIR=\$HOME/.local/bin)"
-  sudo mv "$TMP/7router-go" "$BINDIR/7router-go"
+  sudo mv "$TMP/7router" "$BINDIR/7router"
 fi
 trap - EXIT
 
-info "installed to $BINDIR/7router-go"
-"$BINDIR/7router-go" version || true
+info "installed to $BINDIR/7router"
+"$BINDIR/7router" version || true
 echo
 info "start it with:"
-echo "       7router-go"
+echo "       7router"
 echo "Dashboard: http://localhost:20130 (defaults: port 20130, data ~/.7router)"

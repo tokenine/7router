@@ -40,7 +40,7 @@ services:
     networks: [backend]
 
   router:
-    image: ghcr.io/luqman-v1/9router-go:latest
+    image: ghcr.io/tokenine/7router:latest
     # atau build: . kalau build lokal
     restart: unless-stopped
     depends_on:
@@ -59,7 +59,7 @@ services:
     #   - ~/.7router:/root/.7router:ro
 
   migrate:
-    image: ghcr.io/luqman-v1/9router-go:latest
+    image: ghcr.io/tokenine/7router:latest
     depends_on:
       db:
         condition: service_healthy
@@ -70,8 +70,8 @@ services:
       - ./migrate:/migrate
     command: >
       sh -c "
-        7router-go db export --from /sqlite-src/data.sqlite --out /migrate/ &&
-        7router-go db import --to $$DATABASE_URL --from /migrate/
+        7router db export --from /sqlite-src/data.sqlite --out /migrate/ &&
+        7router db import --to $$DATABASE_URL --from /migrate/
       "
     profiles: ["migrate"]   # hanya jalan kalau: docker compose --profile migrate up migrate
 

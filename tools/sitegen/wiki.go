@@ -101,7 +101,7 @@ func generateWiki(wikiDir, outDir, repo, version string) error {
 	// describe is marked unreleased. The comparison is on the release line, not
 	// the whole string: `1.9.15-exp.16` is a build of the `1.9.15` line, and a
 	// page whose since is that build is ahead of a wiki built from the stable
-	// `1.9.14` manifest — which is what `7router-go update` advertises. The
+	// `1.9.14` manifest — which is what `7router update` advertises. The
 	// direction matters: a wiki built from 1.9.15 must not flag pages that were
 	// already documented in 1.9.14.
 	for _, p := range pages {
@@ -332,7 +332,7 @@ func imageSize(path string) (int, int, bool) {
 // defaultRepo is the repository the wiki's repository-relative links resolve
 // against. The generator only has one repo to resolve against, so the wiki
 // pages do not need their own.
-const defaultRepo = "luqman-v1/9router-go"
+const defaultRepo = "tokenine/7router"
 
 // tableWrapperAttr marks the element the generator adds around a table.
 const tableWrapperAttr = "data-table-scroll"

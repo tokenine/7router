@@ -24,7 +24,7 @@ const SRC = resolve(import.meta.dirname, '..')
 const SOURCE_EXT = new Set(['.svelte', '.ts', '.js', '.jsx', '.tsx'])
 
 /**
- * A minted client key. 7router-go generates `sk-` + 32 uuid hex chars, but
+ * A minted client key. 7router generates `sk-` + 32 uuid hex chars, but
  * `POST /api/keys` accepts any caller-supplied secret, so the pattern is
  * deliberately loose about length and shape. Global, because matchAll
  * requires it.

@@ -1,7 +1,7 @@
 // Package bench drives a fixed-size load profile against one URL and reports
 // throughput, latency percentiles and failures.
 //
-// It is what `7router-go bench` wraps. 7router-rust ships the same one-command
+// It is what `7router bench` wraps. 7router-rust ships the same one-command
 // benchmark (`7router bench --concurrency 50 --requests 1000`), and this
 // gateway's performance claims (32k RPS, 42MB RSS) deserve an
 // operator-reproducible proof rather than a script in benchmark/. The script

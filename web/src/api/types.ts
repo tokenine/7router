@@ -15,7 +15,7 @@ export interface PruneUsageResult {
   carriedTokens?: number
   cutoff: string
 }
-// Typed API client for 7router-go Native Dashboard
+// Typed API client for 7router Native Dashboard
 
 export interface ProviderConnection {
   id: string

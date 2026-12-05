@@ -14,7 +14,7 @@ since: 1.9.14
        │ http://localhost:20130/v1
        ↓
 ┌─────────────────────────────────────────────┐
-│         7router-go (Smart Router)           │
+│         7router (Smart Router)           │
 │  • RTK Token Saver (cut tool_result tokens) │
 │  • Format translation (OpenAI ↔ Claude)     │
 │  • Quota tracking                           │
@@ -68,4 +68,4 @@ Each combo carries its own strategy:
 
 ## Further reading
 
-Full internals: [`ARCHITECTURE.md`](https://github.com/luqman-v1/9router-go/blob/main/ARCHITECTURE.md).
+Full internals: [`ARCHITECTURE.md`](https://github.com/tokenine/7router/blob/main/ARCHITECTURE.md).

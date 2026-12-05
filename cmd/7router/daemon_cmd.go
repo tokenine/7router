@@ -67,16 +67,16 @@ func startDetached(cCtx *cli.Context) error {
 	// message degraded to the raw error. menu.go's two comparisons already
 	// use errors.Is for the same reason.
 	if errors.Is(err, daemon.ErrAlreadyRunning) {
-		fmt.Printf("7router-go already running (pid %d) → %s\n", res.PID, res.URL)
+		fmt.Printf("7router already running (pid %d) → %s\n", res.PID, res.URL)
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	fmt.Printf("7router-go started in background (pid %d)\n", res.PID)
+	fmt.Printf("7router started in background (pid %d)\n", res.PID)
 	fmt.Printf("  Dashboard: %s\n", res.URL)
 	fmt.Printf("  Log:       %s\n", daemon.LogPath())
-	fmt.Println("  Stop with: 7router-go stop")
+	fmt.Println("  Stop with: 7router stop")
 	return nil
 }
 
@@ -87,10 +87,10 @@ func stopDetached(_ *cli.Context) error {
 		return err
 	}
 	if !res.Stopped {
-		fmt.Println("7router-go is not running in background.")
+		fmt.Println("7router is not running in background.")
 		return nil
 	}
-	fmt.Printf("7router-go stopped (pid %d).\n", res.PID)
+	fmt.Printf("7router stopped (pid %d).\n", res.PID)
 	return nil
 }
 
@@ -101,7 +101,7 @@ func restartDetached(cCtx *cli.Context) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("7router-go restarted in background (pid %d)\n", res.PID)
+	fmt.Printf("7router restarted in background (pid %d)\n", res.PID)
 	fmt.Printf("  Dashboard: %s\n", res.URL)
 	fmt.Printf("  Log:       %s\n", daemon.LogPath())
 	return nil
@@ -111,10 +111,10 @@ func restartDetached(cCtx *cli.Context) error {
 func statusDetached(_ *cli.Context) error {
 	pid := daemon.RunningPID()
 	if pid == 0 {
-		fmt.Println("7router-go is not running in background.")
+		fmt.Println("7router is not running in background.")
 		return nil
 	}
-	fmt.Printf("7router-go is running in background (pid %d)\n", pid)
+	fmt.Printf("7router is running in background (pid %d)\n", pid)
 	fmt.Printf("  Dashboard: %s\n", daemonURL())
 	fmt.Printf("  Log:       %s\n", daemon.LogPath())
 	return nil

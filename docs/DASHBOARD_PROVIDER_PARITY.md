@@ -17,7 +17,7 @@ Yang belum sama ada 4 kelompok di bawah. Setiap item punya **cara verifikasi** d
 Cara verifikasi umum (server lokal, DB real `~/.7router/db/data.sqlite`):
 
 ```bash
-PORT=20128 go run ./cmd/7router-go   # atau binary build
+PORT=20128 go run ./cmd/7router   # atau binary build
 KEY=$(sqlite3 ~/.7router/db/data.sqlite "SELECT key FROM apiKeys WHERE isActive=1 LIMIT 1;")
 curl -s -H "Authorization: Bearer $KEY" localhost:20128/api/connections | python3 -m json.tool
 ```

@@ -15,7 +15,7 @@ import (
 // The pid file carries the executable the daemon was launched from next to its
 // PID, on one line:
 //
-//	20130 /usr/local/bin/7router-go
+//	20130 /usr/local/bin/7router
 //
 // The PID alone is not a claim on a process: the OS recycles PIDs, so a file
 // left behind by a daemon that was killed can name an unrelated program by the

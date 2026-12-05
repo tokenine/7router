@@ -16,7 +16,7 @@ import (
 	"7router/proxy/internal/service"
 )
 
-// gatewayBinaryName mirrors cmd/7router-go's rename rule so an `opencode-go`
+// gatewayBinaryName mirrors cmd/7router's rename rule so an `opencode-go`
 // install looks for its own sibling rather than a different install's gateway.
 func gatewayBinaryName() string {
 	return gatewayBinaryNameFromArg0(os.Args[0])
@@ -30,7 +30,7 @@ func gatewayBinaryNameFromArg0(arg0 string) string {
 	if name, ok := strings.CutSuffix(base, "-tray"); ok && name != "" {
 		return name
 	}
-	return "7router-go"
+	return "7router"
 }
 
 // gatewayPath resolves the sibling gateway binary. Only the sibling is tried: a
@@ -91,7 +91,7 @@ func trimOutput(b []byte) string {
 }
 
 // startGateway boots the gateway through the CLI's daemon path.
-// `7router-go start` already detaches into the background; `--background` is a
+// `7router start` already detaches into the background; `--background` is a
 // root-only flag and fails usage parsing when placed after a subcommand.
 func startGateway() error {
 	return execGatewayCLI("start")
@@ -128,7 +128,7 @@ func autostartEnabled() bool {
 var execGatewayCLI = runGatewayCLI
 
 // setAutostart installs or removes the boot entry through the sibling gateway
-// binary so the registered command launches 7router-go, not 7router-tray.
+// binary so the registered command launches 7router, not 7router-tray.
 func setAutostart(on bool) error {
 	if on {
 		return execGatewayCLI("service", "install")

@@ -1,6 +1,6 @@
 # Mini-Plan Triển khai — Task 3: Bộ Adapter 9 Client (G24b)
 
-**Repo:** `7router-go` · **Ngày:** 2026-10-23
+**Repo:** `7router` · **Ngày:** 2026-10-23
 **Đặc tả chi tiết:** `docs/specs/client-schema-matrix.md` (553 dòng, Discovery Gate)
 **Đặc tả phụ thuộc:** `docs/specs/safe-file-operations.md` (Task 1) · `docs/specs/config-patch-spec.md` (Task 2) · `connect-cli-spec.md` §3.2.4 (Task 5, tier precedence)
 
@@ -210,7 +210,7 @@ Kế thừa §8.4, cộng hai điều kiện đo được:
 - **S2** — fixture chứa key lạ, comment, thứ tự cố ý ⇒ sau `Apply` còn nguyên **byte-for-byte**.
 - **S3** — fixture malformed ⇒ `Apply` lỗi fail-closed, **không** tạo `.bak`, **không** ghi đĩa. Kiểm bằng `countingRoot`.
 - **S4** — `go test ./internal/clientconfig/` xanh trên Windows 11, macOS, Linux thật; không cross-compile.
-- **S5** (mới) — `go build ./cmd/7router-go/` vẫn xanh và `go list -deps ./cmd/7router-go | grep clientconfig` **vẫn rỗng**: Task 3 chưa được Task 5 gọi, nên binary chưa được phình. Đây là chốt chống "tích hợp sớm".
+- **S5** (mới) — `go build ./cmd/7router/` vẫn xanh và `go list -deps ./cmd/7router | grep clientconfig` **vẫn rỗng**: Task 3 chưa được Task 5 gọi, nên binary chưa được phình. Đây là chốt chống "tích hợp sớm".
 - **S6** (mới) — không tệp nào > 300 LoC; `gofmt` sạch trên bản LF.
 
 ---
@@ -231,7 +231,7 @@ Kế thừa §8.4, cộng hai điều kiện đo được:
 | --- | --- |
 | `internal/clientconfig/adapter.go` tồn tại? | **Không** |
 | `paths.go` / `v1url.go` / 9 file adapter? | **Không** |
-| `go list -deps ./cmd/7router-go \| grep clientconfig` | **rỗng** — Task 4 vẫn 0 importer |
+| `go list -deps ./cmd/7router \| grep clientconfig` | **rỗng** — Task 4 vẫn 0 importer |
 | `Patch` xử lý container? | **Không** — `ErrUnsupportedStructure` (`jsonc.go:222`) |
 | `Edit` có `Delete`? | **Không** |
 | Task 1 API gọi được từ package khác? | **Không** — `guard`/`hooks`/`rootFS` chưa export |
@@ -251,4 +251,4 @@ Kế thừa §8.4, cộng hai điều kiện đo được:
 | `internal/clientconfig/write.go:24` | `BackupAndWrite` — backup + atomic, cùng lượt |
 | `internal/clientconfig/connect_dryrun.go:46` | `countingRoot` — S3 dùng lại, không viết mới |
 | `connect-cli-spec.md` §3.2.4 | Tier precedence của `claude` |
-| `docs/superpowers/plans/2026-10-19-7router-go-desktop.md:93` | Stop condition mà mini-plan này thoả |
+| `docs/superpowers/plans/2026-10-19-7router-desktop.md:93` | Stop condition mà mini-plan này thoả |

@@ -1,5 +1,5 @@
 name: Question
-description: Ask how to configure, use, or troubleshoot 7router-go
+description: Ask how to configure, use, or troubleshoot 7router
 title: "question: "
 labels: ["question"]
 body:

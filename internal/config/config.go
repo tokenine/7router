@@ -123,7 +123,7 @@ func ProvideConfig(v *viper.Viper) *Config {
 //
 // The .env read is load-bearing, not a convenience. The server resolves its
 // data dir through viper (LoadConfigFromViper), which does read .env, while
-// `7router-go status|stop|logs` runs in a separate short-lived process that
+// `7router status|stop|logs` runs in a separate short-lived process that
 // never boots the server. Reading only os.Getenv here meant a deployment
 // configured purely through .env — every Docker/compose setup — had the CLI
 // look at a different directory than the running daemon: status reported "not

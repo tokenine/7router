@@ -2,7 +2,7 @@
 
 # 7router
 
-**7router is an [ai7](https://github.com/tokenine) fork of [7router-go](https://github.com/luqman-v1/9router-go)** — the high-throughput AI gateway in Go + Svelte, itself a port of [decolua/9router](https://github.com/decolua/9router). Everything is MIT licensed (see [LICENSE](LICENSE): © decolua and contributors, © Luqmanul Hakim).
+**7router is an [ai7](https://github.com/tokenine) fork of [7router](https://github.com/tokenine/7router)** — the high-throughput AI gateway in Go + Svelte, itself a port of [decolua/9router](https://github.com/decolua/9router). Everything is MIT licensed (see [LICENSE](LICENSE): © decolua and contributors, © Luqmanul Hakim).
 
 This is **not** the upstream project — it is our own build, rebranded to fit the ai7 ecosystem. For full upstream documentation, see the [upstream README](https://github.com/luqman-v1/9router-go#readme).
 
@@ -14,7 +14,7 @@ This is **not** the upstream project — it is our own build, rebranded to fit t
   - tags `ai7/<version>` = pinned releases
   - platforms: `linux/amd64` + `linux/arm64`
 - `VERSION` stamped `<upstream-version>-ai7.N` for traceability (e.g. `1.9.18-exp.10-ai7.1`)
-- Everything else intentionally tracks upstream: the Go module path and binary name (`7router-go`) are kept unchanged so upstream merges stay clean
+- Everything else intentionally tracks upstream: the Go module path and binary name (`7router`) are kept unchanged so upstream merges stay clean
 
 ## Branches
 
@@ -35,7 +35,7 @@ Check [upstream CHANGELOG](https://github.com/luqman-v1/9router-go/blob/main/CHA
 
 ## Deployed
 
-- `archive-02` (192.168.1.87) — docker compose at `/opt/7router-go`, port **20130**, image `ghcr.io/tokenine/7router:ai7`
+- `archive-02` (192.168.1.87) — docker compose at `/opt/7router`, port **20130**, image `ghcr.io/tokenine/7router:ai7`
 
 ## License
 

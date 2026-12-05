@@ -38,7 +38,7 @@ const (
 )
 
 // ErrAlreadyRunning is returned when a live daemon already owns the port.
-var ErrAlreadyRunning = errors.New("7router-go is already running")
+var ErrAlreadyRunning = errors.New("7router is already running")
 
 // StopTimeout is how long Restart waits for the old daemon's port to be
 // released before giving up.

@@ -10,7 +10,7 @@ import (
 // TestGuideMisplacedRootFlag covers the message an operator sees when a global
 // flag is typed after the sub-command.
 //
-// `7router-go start --rtk=false` is the common form of this mistake: urfave/cli
+// `7router start --rtk=false` is the common form of this mistake: urfave/cli
 // reports "flag provided but not defined: -rtk" about a flag the binary does
 // define, which reads as a missing feature and sends the reader to the release
 // notes instead of to their own command line.
@@ -77,7 +77,7 @@ func TestGuideMisplacedRootFlag(t *testing.T) {
 			if !strings.Contains(got, "before the sub-command") {
 				t.Errorf("message %q does not tell the operator where the flag belongs", got)
 			}
-			if !strings.Contains(got, "7router-go --") {
+			if !strings.Contains(got, "7router --") {
 				t.Errorf("message %q does not show the corrected form", got)
 			}
 		})
@@ -88,7 +88,7 @@ func TestGuideMisplacedRootFlag(t *testing.T) {
 // commands, not only the top level: `service start --rtk=false` failed with the
 // raw message before the walk existed.
 func TestInstallUsageGuidanceCoversSubcommands(t *testing.T) {
-	app := newApp("7router-go")
+	app := newApp("7router")
 	seen := 0
 	for _, c := range app.Commands {
 		if c.OnUsageError == nil {
@@ -116,7 +116,7 @@ type errString string
 func (e errString) Error() string { return string(e) }
 
 func TestServeSubcommand(t *testing.T) {
-	app := newApp("7router-go")
+	app := newApp("7router")
 	var serveCmd *cli.Command
 	for _, c := range app.Commands {
 		if c.Name == "serve" {
@@ -142,7 +142,7 @@ func TestServeSubcommand(t *testing.T) {
 		return nil
 	}
 
-	if err := app.Run([]string{"7router-go", "--rtk=false", "serve"}); err != nil {
+	if err := app.Run([]string{"7router", "--rtk=false", "serve"}); err != nil {
 		t.Fatalf("app.Run(serve) error = %v", err)
 	}
 	if !called {
@@ -152,7 +152,7 @@ func TestServeSubcommand(t *testing.T) {
 		t.Error("cCtx.Bool(\"rtk\") = true, want false")
 	}
 
-	if err := app.Run([]string{"7router-go", "serve", "--rtk=false"}); err == nil || !strings.Contains(err.Error(), "before the sub-command") {
+	if err := app.Run([]string{"7router", "serve", "--rtk=false"}); err == nil || !strings.Contains(err.Error(), "before the sub-command") {
 		t.Fatalf("misplaced flag error = %v, want guidance pointing before the sub-command", err)
 	}
 }

@@ -12,22 +12,22 @@ Every command comes from the single binary.
 ## Running the gateway
 
 ```bash
-7router-go                  # foreground (port 20130, data ~/.7router)
-7router-go --background     # detach and return; same as `7router-go start`
-7router-go -d               # short alias
-7router-go version          # version details, plus an update check
-7router-go update           # check and self-update
+7router                  # foreground (port 20130, data ~/.7router)
+7router --background     # detach and return; same as `7router start`
+7router -d               # short alias
+7router version          # version details, plus an update check
+7router update           # check and self-update
 curl http://localhost:20130/health
 ```
 
 ## Background daemon
 
 ```bash
-7router-go start          # run in the background and return
-7router-go status         # is it running? pid, dashboard, log
-7router-go restart        # replace the running daemon
-7router-go logs -n 100    # tail the run log (default 40 lines)
-7router-go stop           # stop it
+7router start          # run in the background and return
+7router status         # is it running? pid, dashboard, log
+7router restart        # replace the running daemon
+7router logs -n 100    # tail the run log (default 40 lines)
+7router stop           # stop it
 ```
 
 The detached process records itself in `DATA_DIR/run/gateway.pid` and writes its
@@ -40,11 +40,11 @@ binds — including a `.env` file — so they never probe the wrong address.
 
 > Windows stops the process with `TerminateProcess` instead of `SIGTERM`, so
 > `stop` skips the graceful drain. Use the dashboard's Shutdown button or
-> `7router-go restart` when you want in-flight streams to finish first.
+> `7router restart` when you want in-flight streams to finish first.
 ## Doctor
 ```bash
-7router-go doctor             # why is the gateway not answering?
-7router-go doctor --port 20129  # diagnose an address other than the resolved one
+7router doctor             # why is the gateway not answering?
+7router doctor --port 20129  # diagnose an address other than the resolved one
 ```
 `status` answers *whether* a daemon is alive; `doctor` answers *why it is not*.
 It checks the resolved port, the pid claim in `DATA_DIR/run/gateway.pid`, whether
@@ -60,11 +60,11 @@ non-zero, so it works unchanged as a pre-flight gate in a script or a cron job.
 ## Bench
 
 ```bash
-7router-go bench                              # local gateway /api/health, c=50 n=1000
-7router-go bench -c 100 -n 5000               # more workers, more requests
-7router-go bench --path /v1/models            # a different path on the same gateway
-7router-go bench --target http://host:port/api/health   # an explicit target
-7router-go bench --method POST --body '{"model":"auto","messages":[]}' --api-key <key>
+7router bench                              # local gateway /api/health, c=50 n=1000
+7router bench -c 100 -n 5000               # more workers, more requests
+7router bench --path /v1/models            # a different path on the same gateway
+7router bench --target http://host:port/api/health   # an explicit target
+7router bench --method POST --body '{"model":"auto","messages":[]}' --api-key <key>
 ```
 
 One command, no scripts: it drives the load profile, then prints total/ok/failed
@@ -77,12 +77,12 @@ real chat payload — stay in `benchmark/`, which owns the chat-shaped probes;
 ## Service (start on boot)
 
 ```bash
-7router-go service install     # pick the host's native backend
-7router-go service status      # which entry is in effect, and whether it is active
-7router-go service start       # start the supervised service now
-7router-go service restart
-7router-go service stop        # stop now, stay enabled for boot
-7router-go service uninstall   # remove the entry
+7router service install     # pick the host's native backend
+7router service status      # which entry is in effect, and whether it is active
+7router service start       # start the supervised service now
+7router service restart
+7router service stop        # stop now, stay enabled for boot
+7router service uninstall   # remove the entry
 ```
 
 Force a backend: `--backend systemd|launchd|openrc|runit|cron|windows-run|windows-task`.
@@ -107,7 +107,7 @@ dir rather than `SYSTEM`'s.
 
 ## Interactive menu
 
-Running `7router-go` with no arguments in a terminal opens a menu:
+Running `7router` with no arguments in a terminal opens a menu:
 
 ```text
 1) Start the gateway
@@ -136,9 +136,9 @@ or quit.
 Intercepts CLI tool traffic so it can be routed through the gateway:
 
 ```bash
-7router-go mitm enable     # DNS redirect + TLS intercept on :443
-7router-go mitm status
-7router-go mitm disable    # stop the proxy and remove DNS entries
+7router mitm enable     # DNS redirect + TLS intercept on :443
+7router mitm status
+7router mitm disable    # stop the proxy and remove DNS entries
 ```
 
 ## Flags
@@ -204,5 +204,5 @@ See `.env.example` for the full list.
 
 ## Verifying a release
 
-Download from [GitHub Releases](https://github.com/luqman-v1/9router-go/releases/latest)
+Download from [GitHub Releases](https://github.com/tokenine/7router/releases/latest)
 and verify against `SHA256SUMS.txt`.

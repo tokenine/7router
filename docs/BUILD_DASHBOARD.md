@@ -1,8 +1,8 @@
-# 7router-go Native Embedded Dashboard: Build and Architecture Guide
+# 7router Native Embedded Dashboard: Build and Architecture Guide
 
 This document describes the current native Go gateway and its embedded Svelte/Vite dashboard. It is a build and operations guide, not a feature-compatibility checklist. The current release metadata is `v1.9.1`; the repository manifest tracks upstream `v0.5.85`, while the changelog separately lists `v0.5.86` parity items. Do not treat those statements as a complete upstream-parity guarantee.
 
-> **Pengembangan berikutnya**: Lihat [`docs/keirouter-port-plan.md`](keirouter-port-plan.md) untuk rencana port fitur KeiRouter → 7router-go (governance, security, resale).
+> **Pengembangan berikutnya**: Lihat [`docs/keirouter-port-plan.md`](keirouter-port-plan.md) untuk rencana port fitur KeiRouter → 7router (governance, security, resale).
 
 ## Architecture
 
@@ -11,7 +11,7 @@ The Go process owns the HTTP server, SQLite repository, authentication, proxy ha
 ```mermaid
 graph LR
   S[Svelte/Vite source] -->|bun run build| D[web/dist]
-  D -->|go:embed| B[7router-go executable]
+  D -->|go:embed| B[7router executable]
   B --> H[Go HTTP server and SQLite]
   B --> W[Embedded dashboard assets]
 ```
@@ -69,7 +69,7 @@ For a direct build, complete the frontend step first and then run:
 
 ```bash
 test -f web/dist/index.html
-go build -ldflags="-s -w -X '7router/proxy/internal/updater.CurrentVersion=$(cat VERSION)'" -o 7router-go ./cmd/7router-go
+go build -ldflags="-s -w -X '7router/proxy/internal/updater.CurrentVersion=$(cat VERSION)'" -o 7router ./cmd/7router
 ```
 
 RTK may wrap the Go command in a developer environment, but it is optional and must not obscure failures from `go build`.
@@ -82,7 +82,7 @@ Configure a data directory and secrets, then start the binary:
 export DATA_DIR="$HOME/.7router"
 export JWT_SECRET="$(openssl rand -hex 32)" # use a persistent, protected value in deployments
 export INITIAL_PASSWORD='set-a-unique-local-password'
-PORT=20130 ./7router-go
+PORT=20130 ./7router
 ```
 
 The server listens on `http://localhost:20130` by default. Check both the gateway and the embedded dashboard:
@@ -102,7 +102,7 @@ Before using an existing SQLite file, verify that its schema is compatible with 
 The Dockerfile is self-contained for a normal image build: its frontend stage installs Bun dependencies and builds `web/dist`, and the Go stage downloads modules and embeds the generated assets. It still requires network access to fetch Go and Bun modules, sufficient build resources, and a valid `VERSION` argument/fallback.
 
 ```bash
-VERSION="$(cat VERSION)" docker build -t 7router-go .
+VERSION="$(cat VERSION)" docker build -t 7router .
 ```
 
 The runtime image contains the Go binary and CA/time-zone support; it does not require a JavaScript runtime. Persistent application data must be mounted outside the container image and passed with `DATA_DIR`.

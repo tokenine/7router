@@ -1,7 +1,7 @@
 # Provider Share URL & Auto-Add Design
 **Date:** 2026-11-01
 **Status:** Proposed
-**Scope:** share a custom OpenAI/Anthropic-compatible provider node (endpoint + credential + models) as one link, and turn that link back into a live provider on another 7router-go instance.
+**Scope:** share a custom OpenAI/Anthropic-compatible provider node (endpoint + credential + models) as one link, and turn that link back into a live provider on another 7router instance.
 
 ---
 
@@ -19,7 +19,7 @@ And, for a pool of accounts, the same link with a structured credential block:
 https://gateway.example.com/v1/add#prov=openai-compatible-chat-myprov&url=…&keys=Office%7Csk-aaa;Home%7Csk-bbb&models=limit%3D50
 ```
 
-Opening either on any 7router-go instance resolves to: create-or-adopt the node, store the key(s), optionally import the model catalogue — with a confirmation step and no silent writes.
+Opening either on any 7router instance resolves to: create-or-adopt the node, store the key(s), optionally import the model catalogue — with a confirmation step and no silent writes.
 
 ## 2. Problem
 
@@ -421,7 +421,7 @@ Unit (`web/src/lib/providerShare.test.ts`, following `web/src/lib/bulk-models.te
 - Phase 4: `set=` round-trip through base64url; >8 entries or >4000 chars returns an error.
 - `buildProviderShareURL` round-trips every case the parser accepts.
 
-Integration (`//go:build integration`, `make test-integration`) — the skill `7router-go-dashboard-route-two-tables` requires this, not package tests:
+Integration (`//go:build integration`, `make test-integration`) — the skill `7router-dashboard-route-two-tables` requires this, not package tests:
 
 - `GET /v1/add` returns **200 with the SPA document** on a booted router, not 404 — the one assertion that catches a route registered only in the test table.
 - `GET /v1/add` with `requireLogin` on and no session still returns 200.

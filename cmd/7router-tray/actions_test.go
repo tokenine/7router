@@ -76,11 +76,11 @@ func TestGatewayBinaryNameFromArg0(t *testing.T) {
 		{"opencode-go-tray.exe", "opencode-go"},
 		{"opencode-go-tray.EXE", "opencode-go"},
 		{filepath.Join("dir", "custom-tray.exe"), "custom"},
-		{"7router-go-tray.exe", "7router-go"},
-		{"-tray", "7router-go"},
-		{"-tray.exe", "7router-go"},
-		{"other.exe", "7router-go"},
-		{"", "7router-go"},
+		{"7router-tray.exe", "7router"},
+		{"-tray", "7router"},
+		{"-tray.exe", "7router"},
+		{"other.exe", "7router"},
+		{"", "7router"},
 	}
 	for _, tt := range tests {
 		if got := gatewayBinaryNameFromArg0(tt.arg0); got != tt.want {

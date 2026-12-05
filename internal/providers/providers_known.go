@@ -182,7 +182,7 @@ var KnownProviders = map[string]ProviderConfig{
 		// dashboard fetcher builds it from the control host explicitly (it is
 		// never derived from this BaseURL).
 		StaticHeaders: map[string]string{
-			"User-Agent": "7router-go",
+			"User-Agent": "7router",
 		},
 	},
 	"gemini": {

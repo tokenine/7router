@@ -1,5 +1,5 @@
 // Package dbmigrate implements the SQLite -> PostgreSQL data migration
-// tooling behind `7router-go db export` and `7router-go db import`.
+// tooling behind `7router db export` and `7router db import`.
 //
 // Export writes one JSONL file per user table (discovered via sqlite_master)
 // with rows keyed by the table's own column order, so the dump is portable

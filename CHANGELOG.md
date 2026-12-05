@@ -2181,7 +2181,7 @@ payload still streams back untouched.
 
 - `go test ./internal/providers/... ./internal/proxy/executor/... ./internal/handlers/oauth/... ./internal/handlers/dashboard/... ./internal/handlers/chat/... ./internal/qodercheckin/...` and `go vet ./...` pass.
 - `bun test src scripts` (1107 pass), `bun run build`, `oxlint --deny-warnings`, and the svelte-check ratchet (0 errors) pass.
-- New e2e `web/e2e/qoderTeamProvider.test.ts` fails on base (no catalog entry) and passes with the change; full `bun test e2e/` 127 pass. Before/after screenshots on branch `mriazh/9router-go:pr1595-evidence` — https://github.com/luqman-v1/9router-go/pull/1595#issuecomment-7245733764
+- New e2e `web/e2e/qoderTeamProvider.test.ts` fails on base (no catalog entry) and passes with the change; full `bun test e2e/` 127 pass. Before/after screenshots on branch `mriazh/9router-go:pr1595-evidence` — https://github.com/tokenine/7router/pull/1595#issuecomment-7245733764
 
 ### Chat requests read the settings row and resolve the model once
 
@@ -5443,8 +5443,8 @@ Three new client behaviours now have a Chromium test that fails on the base comm
 ### fix(tray): start daemon from tray menu option and strip .exe in gatewayBinaryName
 
 - **CLI tray menu startup** (`cmd/9router-go/menu.go`): updated `startTray` (menu option `6) Run in background with tray icon`) to start the background gateway daemon when `daemon.RunningPID() == 0` (tolerating `daemon.ErrAlreadyRunning`) before spawning the tray companion, matching `openDashboard`.
-- **Windows tray sibling gateway name resolution** (`cmd/9router-tray/actions.go`): stripped a trailing `.exe` suffix (case-insensitive) in `gatewayBinaryName` / `gatewayBinaryNameFromArg0` before stripping `-tray`, so renamed Windows tray binaries such as `opencode-go-tray.exe` resolve `opencode-go.exe` instead of falling back to `9router-go.exe`.
-- **Tests** (`cmd/9router-go/menu_test.go`, `cmd/9router-tray/actions_test.go`): added unit tests covering `startTray` daemon startup order, skip-when-running, `ErrAlreadyRunning`/error propagation, and `gatewayBinaryNameFromArg0` `.exe` handling.
+- **Windows tray sibling gateway name resolution** (`cmd/7router-tray/actions.go`): stripped a trailing `.exe` suffix (case-insensitive) in `gatewayBinaryName` / `gatewayBinaryNameFromArg0` before stripping `-tray`, so renamed Windows tray binaries such as `opencode-go-tray.exe` resolve `opencode-go.exe` instead of falling back to `9router-go.exe`.
+- **Tests** (`cmd/9router-go/menu_test.go`, `cmd/7router-tray/actions_test.go`): added unit tests covering `startTray` daemon startup order, skip-when-running, `ErrAlreadyRunning`/error propagation, and `gatewayBinaryNameFromArg0` `.exe` handling.
 
 ### fix(oauth): enforce request context and timeouts on token HTTP calls
 
@@ -5518,8 +5518,8 @@ An Android gateway still cannot resolve DNS on its own; the app supplies
 
 ### fix(tray): invoke gateway start without misplaced --background flag
 
-- **Tray start command** (`cmd/9router-tray/actions.go`): updated `startGateway()` to call `execGatewayCLI("start")` instead of `runGatewayCLI("start", "--background")`, because `start` already launches the background daemon via `startDetached` while `--background` is a root-only flag that failed CLI usage parsing after a subcommand.
-- **Regression test** (`cmd/9router-tray/actions_test.go`): added `TestStartGatewayDelegatesToGatewayCLI` verifying the `{"start"}` arguments and error propagation.
+- **Tray start command** (`cmd/7router-tray/actions.go`): updated `startGateway()` to call `execGatewayCLI("start")` instead of `runGatewayCLI("start", "--background")`, because `start` already launches the background daemon via `startDetached` while `--background` is a root-only flag that failed CLI usage parsing after a subcommand.
+- **Regression test** (`cmd/7router-tray/actions_test.go`): added `TestStartGatewayDelegatesToGatewayCLI` verifying the `{"start"}` arguments and error propagation.
 
 ### Fixed
 - **Auto-sync changed ChatGPT subscription plan from live Codex usage** — Automatically updates stored connection plan type when live usage reports an upgraded tier, unlocking paid models without manual reconnection (upstream OmniRoute #20178 parity).
@@ -5683,7 +5683,7 @@ An Android gateway still cannot resolve DNS on its own; the app supplies
 ### fix(tray): update tray icon to 9r GO mark and omit unknown PID 0 in port-conflict title
 
 - Net-new local tray icon alignment and UX fix (conflict-free with #1308).
-- **`9r GO` tray icon parity** (`cmd/9router-tray/tray.ico`): synced the embedded multi-resolution tray icon (`16x16`, `24x24`, `32x32`, `48x48` 32bpp frames from `web/public/favicon.ico`) with the #1060 `9r GO` rebrand.
+- **`9r GO` tray icon parity** (`cmd/7router-tray/tray.ico`): synced the embedded multi-resolution tray icon (`16x16`, `24x24`, `32x32`, `48x48` 32bpp frames from `web/public/favicon.ico`) with the #1060 `9r GO` rebrand.
 - **Compact unknown-PID port-conflict title** (`internal/tray/state.go`, `state_test.go`): omitted `(PID 0)` in `Snapshot.Title()` when `StatePortConflict` has no attributed owner PID (`"9Router Go (Port %d in use)"`), preserving `"by foreign process (PID %d)"` whenever `s.PID > 0`.
 
 ### fix(windows): isolate USERPROFILE in agy-acp and fix Windows test portability
@@ -5815,8 +5815,8 @@ Verified: `go test ./...`, PG16 integration tests against `postgres:16-alpine` (
 - `internal/daemon/pidfile.go` (`parseClaim`): split only on the first space/tab on the first line instead of `strings.Fields`, so executable paths containing spaces (such as `C:\Program Files\...` or `C:\Users\<Name With Space>\...`) no longer fail `claim.owner()` and wipe `gateway.pid`. Added unit tests in `internal/daemon/pidfile_test.go`.
 - `internal/proc/executable.go` (`Executable`): normalize image paths via `resolveImagePath` (`filepath.EvalSymlinks`) as documented, fixing Windows 8.3 short-path mismatches (`TestLiveExecutableMatchesSelfExecutable`).
 - `Makefile` (`cross-tray-one`): pass `-H=windowsgui` when `CROSS_OS=windows` so `9router-go-tray` launches without a console window.
-- `cmd/9router-tray/` and `internal/service/`: set `HideWindow: true` + `CREATE_NO_WINDOW` on Windows child CLI/service probes (`runGatewayCLI`, `service.run`) so GUI tray actions and the 1 s `schtasks.exe` status poll do not flash console windows, and surface Windows tray action errors via `windows.MessageBox` instead of invisible `fmt.Println` (preserving C6).
-- `cmd/9router-tray/actions.go` (`setAutostart`): delegate autostart install/uninstall to the sibling gateway CLI (`service install` / `service uninstall`) instead of calling `service.Install` in-process, which previously used `proc.SelfExecutable()` and registered `9router-go-tray` as the boot service instead of `9router-go`. Added a unit test in `cmd/9router-tray/actions_test.go`.
+- `cmd/7router-tray/` and `internal/service/`: set `HideWindow: true` + `CREATE_NO_WINDOW` on Windows child CLI/service probes (`runGatewayCLI`, `service.run`) so GUI tray actions and the 1 s `schtasks.exe` status poll do not flash console windows, and surface Windows tray action errors via `windows.MessageBox` instead of invisible `fmt.Println` (preserving C6).
+- `cmd/7router-tray/actions.go` (`setAutostart`): delegate autostart install/uninstall to the sibling gateway CLI (`service install` / `service uninstall`) instead of calling `service.Install` in-process, which previously used `proc.SelfExecutable()` and registered `9router-go-tray` as the boot service instead of `9router-go`. Added a unit test in `cmd/7router-tray/actions_test.go`.
 
 ### chore(gitignore): keep a local gateway database out of the tree
 - A gateway started from the repo root leaves its SQLite database beside the source, and `providerConnections` holds live provider tokens and OAuth data — the `-wal`/`-shm` sidecars carry the same rows. An accidental `git add -A` published every connected account.
@@ -5912,7 +5912,7 @@ upstream decolua/9router#1287 parity
 
 ### Security
 
-- **PEM private key detection in guardrails** ([#1282](https://github.com/luqman-v1/9router-go/pull/1282), closes [#1280](https://github.com/luqman-v1/9router-go/issues/1280)). Added a `private_key` detector to `piiDetectors` in `internal/guardrails/detectors.go` that matches PKCS#1, PKCS#8, EC, and encrypted PEM blocks and records a `PRIVATE_KEY` finding at `SeverityHigh`. Any policy enabling the `pii` detector set now blocks or masks PEM private keys; no engine change was required because `Engine.runs("pii")` already gates the set. The body class admits `-` because encrypted PKCS#1 carries `DEK-Info: AES-128-CBC`, and terminates on the `-----END` delimiter, so a match cannot bridge repeated `BEGIN` headers. RE2 scans this in O(N) regardless. Verified by `TestScanDetectsPEMPrivateKey` (RSA/EC/encrypted fixtures, block + mask paths) and `TestScanPEMPatternLinear` (1 MB of repeated `BEGIN` headers with no `END`, scanned in 0.20 s with zero findings; the test bound is 10 s per `engine_test.go:344`).
+- **PEM private key detection in guardrails** ([#1282](https://github.com/tokenine/7router/pull/1282), closes [#1280](https://github.com/tokenine/7router/issues/1280)). Added a `private_key` detector to `piiDetectors` in `internal/guardrails/detectors.go` that matches PKCS#1, PKCS#8, EC, and encrypted PEM blocks and records a `PRIVATE_KEY` finding at `SeverityHigh`. Any policy enabling the `pii` detector set now blocks or masks PEM private keys; no engine change was required because `Engine.runs("pii")` already gates the set. The body class admits `-` because encrypted PKCS#1 carries `DEK-Info: AES-128-CBC`, and terminates on the `-----END` delimiter, so a match cannot bridge repeated `BEGIN` headers. RE2 scans this in O(N) regardless. Verified by `TestScanDetectsPEMPrivateKey` (RSA/EC/encrypted fixtures, block + mask paths) and `TestScanPEMPatternLinear` (1 MB of repeated `BEGIN` headers with no `END`, scanned in 0.20 s with zero findings; the test bound is 10 s per `engine_test.go:344`).
 
 ### agy-acp: warm worker pool cuts per-turn latency
 
@@ -6104,7 +6104,7 @@ Port of upstream `decolua/9router` `2275bc0d` + `ced0cf6e6` (both merged on upst
   — both read from `/api/auth/status`, which already answers before a session
   exists. The title and logo fall back to `9router-go` and `/favicon.svg` when
   unset.
-- **System tray companion consumes its name.** `cmd/9router-tray/gui.go` reads
+- **System tray companion consumes its name.** `cmd/7router-tray/gui.go` reads
   `trayAppName` from the gateway's settings row (`GET /api/settings`) and shows
   it as the menu's first item and the tray title. An unreachable gateway, a
   non-200 response, or a blank title all fall back to `9Router Go` (C5), and
@@ -6524,7 +6524,7 @@ guard tests green. `go build ./...`, `go vet`, and `gofmt` clean;
 
 ### Fixed
 
-- **Dashboard: custom provider node ID leak on model badges and combo cards** ([#1258](https://github.com/luqman-v1/9router-go/issues/1258), [#1259](https://github.com/luqman-v1/9router-go/pull/1259)): custom provider nodes stored under `openai-compatible-chat-<UUID>` / `anthropic-compatible-<UUID>` rendered the raw SQLite row id on model card badges (`openai-compatible-chat-<UUID>/<model>`) and on combo card model badges. `ProviderDetailView.svelte` now uses `displayAlias()` (the node's chosen prefix, falling back to the provider id) for the `fullModelId` badge, the `compatibleRows` dedup key, and the copy-model action, matching the header and copy action that already used it. `ComboCard.svelte` resolves a combo member's stored provider id to the node's display prefix via a new `displayModelInCombo()` helper (`internal` node map supplied through `providerNodes`), so combo badges read `ocu/<model>` instead of `openai-compatible-chat-<UUID>/<model>`. Registered providers pass through unchanged.
+- **Dashboard: custom provider node ID leak on model badges and combo cards** ([#1258](https://github.com/tokenine/7router/issues/1258), [#1259](https://github.com/tokenine/7router/pull/1259)): custom provider nodes stored under `openai-compatible-chat-<UUID>` / `anthropic-compatible-<UUID>` rendered the raw SQLite row id on model card badges (`openai-compatible-chat-<UUID>/<model>`) and on combo card model badges. `ProviderDetailView.svelte` now uses `displayAlias()` (the node's chosen prefix, falling back to the provider id) for the `fullModelId` badge, the `compatibleRows` dedup key, and the copy-model action, matching the header and copy action that already used it. `ComboCard.svelte` resolves a combo member's stored provider id to the node's display prefix via a new `displayModelInCombo()` helper (`internal` node map supplied through `providerNodes`), so combo badges read `ocu/<model>` instead of `openai-compatible-chat-<UUID>/<model>`. Registered providers pass through unchanged.
 
 ### Bug Fixes
 
@@ -8583,7 +8583,7 @@ both the Go catalog and `web/src/lib/models.ts`.
 
 ## [v1.9.16-exp.9] - 2026-11-10
 
-- **fix(media):** format xAI video start frame as `{ url }` object and forward `reference_images` ([#1037](https://github.com/luqman-v1/9router-go/pull/1037), closes [#1035](https://github.com/luqman-v1/9router-go/issues/1035)) — ports OmniRoute #19286
+- **fix(media):** format xAI video start frame as `{ url }` object and forward `reference_images` ([#1037](https://github.com/tokenine/7router/pull/1037), closes [#1035](https://github.com/tokenine/7router/issues/1035)) — ports OmniRoute #19286
 
 ### fix(codex): sanitize null usage token fields on response.completed event (#1033)
 
@@ -9729,7 +9729,7 @@ Verified: `TestCommandcodeMaxTokensResolution` adds clamped/exact-cap cases (fai
 - **In-Repo Skills**:
   - Add `skills/` directory containing complete, self-contained Agent skills for 9router capabilities (chat, embeddings, image, stt, tts, video, web-search, web-fetch).
   - Update default gateway port to `20130` across all skill setup guides.
-  - Update `web/src/components/SkillsView.svelte` to point prompt copy links and GitHub URLs directly to `luqman-v1/9router-go` on branch `main`.
+  - Update `web/src/components/SkillsView.svelte` to point prompt copy links and GitHub URLs directly to `tokenine/7router` on branch `main`.
   - Add missing `9router-video` entry to the skills catalog view.
 
 ### Gemini schema normalization
@@ -13308,7 +13308,7 @@ an explicit null rather than deleted, because `UpdateSettingsRaw` merges into
 the stored row and dropping the map entry would leave the previous branding in
 place.
 
-This ports the white-label half of `luqman-v1/9router-go`#431
+This ports the white-label half of `tokenine/7router`#431
 (`feat/dashboard-i18n-whitelabel`), which bundles three unrelated pieces. The
 i18n layer, the `/proc`-based system-metrics endpoint and the default
 landing-page move from `/dashboard/endpoint` to `/dashboard` are deliberately
@@ -13625,7 +13625,7 @@ carries real double newlines, no literal backslash-n escape, and a
 three. `go vet ./...` is clean and `go test ./internal/handlers/chat/
 ./internal/proxy/...` passes.
 
-Also verified against luqman-v1/9router-go#665 (combo streaming
+Also verified against tokenine/7router#665 (combo streaming
 zero-content failover) applied on top: both suites pass with no
 overlapping lines, so the two changes are independent.
 
@@ -14665,7 +14665,7 @@ The tray was linked into `9router-go`, which put a GUI toolkit in the path of
 every release build. It now ships as its own binary and the core never learns it
 exists (`docs/specs/tray-companion-architecture.md`).
 
-- `cmd/9router-tray/` is the GUI binary; `internal/tray/` holds the decisions it
+- `cmd/7router-tray/` is the GUI binary; `internal/tray/` holds the decisions it
   makes, with no GUI import, so the rules are testable without a display.
   `cmd/9router-go/tray_windows.go` and `tray_other.go` are deleted.
 - `cmd/9router-go/menu.go` keeps item 6 ("Run in background with tray icon") and
@@ -14701,7 +14701,7 @@ exists (`docs/specs/tray-companion-architecture.md`).
 `CROSS_TARGETS` build. `gui.go` carries `//go:build windows || tray` so
 `go vet ./...` and `go test ./...` still pass on a Linux host without
 `libayatana-appindicator3-dev`; on macOS and Linux the real GUI needs
-`go build -tags tray ./cmd/9router-tray/`. Windows needs no tag — systray
+`go build -tags tray ./cmd/7router-tray/`. Windows needs no tag — systray
 reaches the Win32 API directly there. A build without the tag compiles a stub
 that fails at startup with the flag that fixes it, rather than starting and
 never drawing an icon.
@@ -14711,7 +14711,7 @@ never drawing an icon.
   which fails the four supervised backends as expected. `CGO_ENABLED=0` builds
   pass for all five `CROSS_TARGETS`, and `go list -deps ./cmd/9router-go/` names
   no GUI package on linux, darwin or windows. `go vet ./...` passes on linux and
-  darwin, and the Windows build of `cmd/9router-tray/` is now a CI step.
+  darwin, and the Windows build of `cmd/7router-tray/` is now a CI step.
 - Not verified: the §8 acceptance matrix (W1–W6, M1–M5, L1–L5) needs three real
   desktops. Cross-compiling proves nothing about whether an icon appears.
 
@@ -26675,7 +26675,7 @@ An audit after the wiring found paths that go through neither `sseStream` nor `h
 
 ### ✨ `/v1/models` can report the models you can actually call (#28)
 
-- Reported by **@FmcStore** ([#28](https://github.com/luqman-v1/9router-go/issues/28)) and implemented in [#29](https://github.com/luqman-v1/9router-go/pull/29) — Thank you for the report that pinned the two code paths apart, and for the live before/after model counts that made the fix verifiable!
+- Reported by **@FmcStore** ([#28](https://github.com/tokenine/7router/issues/28)) and implemented in [#29](https://github.com/tokenine/7router/pull/29) — Thank you for the report that pinned the two code paths apart, and for the live before/after model counts that made the fix verifiable!
 - On a fresh install `/v1/models` listed **1302 models across 119 providers** while the dashboard picker showed ~8, and nothing in the response said which list was authoritative. The two numbers came from different code paths: `buildModelsList` deliberately dumps the whole static registry when `providerConnections` is empty ("so a fresh install still has a usable picker"), while `resolveModelPickerGroups` in `web/src/components/combos/pickerData.ts` gates on `isConnected || noAuth`. A new user reads the 1302-entry list as "models I can call" and looks for a missing import step.
 - The listing is now scopeable by query parameter, leaving the default byte-for-byte upstream-compatible:
   - `GET /v1/models` (default) — unchanged: full catalog on a fresh install, connection-scoped once connections exist
@@ -26690,7 +26690,7 @@ An audit after the wiring found paths that go through neither `sseStream` nor `h
 
 ### 🐛 Dashboard backup import always failed with `Invalid database payload`
 
-- Implemented by [@lautdalamvip](https://github.com/lautdalamvip) in [#32](https://github.com/luqman-v1/9router-go/pull/32) — the multipart/JSON mismatch and the upstream modal port both traced correctly, thank you!
+- Implemented by [@lautdalamvip](https://github.com/lautdalamvip) in [#32](https://github.com/tokenine/7router/pull/32) — the multipart/JSON mismatch and the upstream modal port both traced correctly, thank you!
 - `ProfileSettingsView.svelte` posted the chosen file as **`multipart/form-data`**, but `HandleImportDatabase` (like upstream `src/app/api/settings/database/route.js`) does `request.json()` on the body, so every import died at the decode with HTTP 400 and the user saw "Failed to import database: Import failed with status 400". The client now reads `file.text()`, `JSON.parse`s it, and POSTs the raw JSON body — verified against a real `9router-backup-<ISO stamp>.json` export.
 - The destructive op also re-authenticates against the stored bcrypt hash, and the client never sent a password at all: once a dashboard password was set, import (and the plain anchor-click export, which is likewise an `x-9r-password`-gated route) returned 401. Upstream prompts in a modal first; the port now does the same — both buttons open a password modal, and the password travels in the `x-9r-password` header.
 - Backup filename stamp regained full precision (`T15-07-00-715Z` instead of a day-only `T00-00-00-000Z`), matching upstream's `toISOString().replace(/[.:]/g, '-')`.
@@ -27139,7 +27139,7 @@ An audit after the wiring found paths that go through neither `sseStream` nor `h
 
 **Remove 9Remote & 9English; align Support 9Router with 9router-go repo:**
 - `web/src/components/Sidebar.svelte`: Removed the `9Remote` action button & modal and `9English` external link from navigation items; cleaned up modal markup and unused `isRemoteModalOpen` state.
-- `web/src/components/TopBar.svelte`: Updated the "Support 9Router" modal to remove the external 9English project link and point to the `9router-go` repository ([`https://github.com/luqman-v1/9router-go`](https://github.com/luqman-v1/9router-go)) and Releases page ([`/releases`](https://github.com/luqman-v1/9router-go/releases)).
+- `web/src/components/TopBar.svelte`: Updated the "Support 9Router" modal to remove the external 9English project link and point to the `9router-go` repository ([`https://github.com/tokenine/7router`](https://github.com/tokenine/7router)) and Releases page ([`/releases`](https://github.com/tokenine/7router/releases)).
 
 ### 🐛 Bug Fixes
 
@@ -27257,7 +27257,7 @@ An audit after the wiring found paths that go through neither `sseStream` nor `h
 ### 🚀 Features & Upstream Parity
 
 **Claude OAuth Subscription (`sk-ant-oat`) Support End-to-End (PR #13):**
-- Contributed by **@rezhajulio** ([#13](https://github.com/luqman-v1/9router-go/pull/13)) — Special thanks for bringing full Claude Pro/Max subscription parity from the dashboard to the native Go proxy!
+- Contributed by **@rezhajulio** ([#13](https://github.com/tokenine/7router/pull/13)) — Special thanks for bringing full Claude Pro/Max subscription parity from the dashboard to the native Go proxy!
 - `internal/handlers/chat/fallback.go` — Automatic header switching to `Authorization: Bearer` and appending `?beta=true` for Claude OAuth credentials (`sk-ant-oat` or `accessToken`), supporting direct Anthropic API as well as Edge Relay proxy pools.
 - `internal/handlers/chat/claude_cloaking.go` — Injected official `x-anthropic-billing-header` into `system[0]`, deterministic account `metadata.user_id`, client tool name obfuscation with `_ide` suffix, and decoy tools (`CCDecoyTools`) preventing false HTTP 429 anti-abuse rate limits.
 - `internal/proxy/executor/claude_decloak.go` — Streaming and non-streaming response decloaker restoring original tool names and translating decoy tool invocations into clean text blocks.
@@ -27265,20 +27265,20 @@ An audit after the wiring found paths that go through neither `sseStream` nor `h
 - `internal/tokensaver/prompts.go` — Added `InjectSystemPromptClaude` for format-aware system prompt injection at top-level `system`.
 
 **Antigravity Zen Free-Tier Tool Quartet Renaming (PR #12):**
-- Contributed by **@yxxrn** ([#12](https://github.com/luqman-v1/9router-go/pull/12)) — Special thanks for identifying the exact upstream fingerprinting gate and eliminating Claude Code 403/500 errors!
+- Contributed by **@yxxrn** ([#12](https://github.com/tokenine/7router/pull/12)) — Special thanks for identifying the exact upstream fingerprinting gate and eliminating Claude Code 403/500 errors!
 - `internal/translator/fingerprint.go` — Implemented `ConcealFingerprintTools` to rename uppercase tool quartet variants from Claude Code CLI (`Bash`, `Glob`, `Grep`, `Read`) to canonical lowercase (`bash`, `glob`, `grep`, `read`), eliminate duplicates (preventing upstream HTTP 500), retarget `tool_choice`, and restore original tool names in response payloads via `RestoreToolNamesInPayload` / `RestoreToolNamesInSSE`.
 - `internal/proxy/executor/toolname_writer.go` — Embedded `toolNameRestoringWriter` on responses ensuring client tools are seamlessly restored across both streaming and non-streaming responses.
 
 ### 🐛 Bug Fixes & Improvements
 
 **CommandCode CLI User-Agent & Schema Wrapping (PR #14, fixes #9):**
-- Reported by **@jhonoryza** ([#9](https://github.com/luqman-v1/9router-go/issues/9)) — Thank you for reporting the Cloudflare challenge error!
+- Reported by **@jhonoryza** ([#9](https://github.com/tokenine/7router/issues/9)) — Thank you for reporting the Cloudflare challenge error!
 - `internal/providers/providers.go` & `internal/proxy/executor/providers.go` — Added official `User-Agent: commandcode/0.25.7 (cli)` and `x-command-code-version: 0.25.7`, eliminating Cloudflare WAF bot-challenge intercepts (HTTP 403 `Attention Required!`).
 - `internal/proxy/executor/providers.go` — Implemented `buildCommandcodeBody` wrapping OpenAI payloads into `{threadId, memory, config, params}` schema required by CommandCode's `/alpha/generate` endpoint.
 - `internal/handlers/chat/fallback.go` & `internal/proxy/proxy.go` — Enhanced error parsing in `extractErrorText` and `UpstreamError.Error()` to summarize Cloudflare challenge pages cleanly without dumping raw HTML.
 
 **Responses API (`POST /v1/responses`) Public Provider Fallback & String Input (PR #15, fixes #10):**
-- Reported by **@pankaj-raikar** ([#10](https://github.com/luqman-v1/9router-go/issues/10)) — Thank you for the detailed reproduction report!
+- Reported by **@pankaj-raikar** ([#10](https://github.com/tokenine/7router/issues/10)) — Thank you for the detailed reproduction report!
 - `internal/handlers/media/media.go` — Added automatic fallback for public/free-tier providers (`DefaultAPIKey: "public"`) in `forwardMediaRequest`, eliminating `"no active connections for provider: opencode"` when no SQLite connection is seeded.
 - `internal/handlers/media/media.go` & `internal/handlers/chat/resolution.go` — Routed `opencode`, `opencode-go`, and `antigravity/muse-spark-*` models on `/responses` directly to `ForwardOpencode` so session tracking, request headers, and tool-name concealing work out of the box.
 - `internal/proxy/executor/transform.go` — Updated `buildResponsesBody` to support both string inputs (`"input": "Say hello"`) and array inputs (`Input []any`), normalizing string prompts into valid Responses message items.

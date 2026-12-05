@@ -129,7 +129,7 @@
           : []),
         enable1mContext
           ? `Run 'claude --model claude-sonnet-4-6[1m]' (or append [1m] to any supported 1M context model).`
-          : `Run 'claude' in any directory to start coding with 7router-go routing.`,
+          : `Run 'claude' in any directory to start coding with 7router routing.`,
       ],
     },
     {
@@ -142,7 +142,7 @@
       configType: 'settings',
       instructions: [
         'Open Cursor Settings > Models.',
-        `Under OpenAI API Key: enter your 7router-go API Key.`,
+        `Under OpenAI API Key: enter your 7router API Key.`,
         `Click Override OpenAI Base URL and enter: ${localOrigin}/v1`,
         'Enable your favorite models in the Cursor model list.',
       ],
@@ -159,7 +159,7 @@
         'Open Cline extension settings in VS Code.',
         'Select API Provider: "OpenAI Compatible".',
         `Set Base URL: ${localOrigin}/v1`,
-        'Set API Key: enter your 7router-go API Key.',
+        'Set API Key: enter your 7router API Key.',
         'Set Model ID: choose any configured model or combo.',
       ],
     },
@@ -173,7 +173,7 @@
       configType: 'mitm',
       instructions: [
         'Antigravity MITM intercepts Google Cloud Code PA traffic transparently.',
-        `Point HTTP_PROXY or system proxy to 7router-go on port 20130.`,
+        `Point HTTP_PROXY or system proxy to 7router on port 20130.`,
         'All tools with _ide suffixes will be seamlessly uncloaked and routed to configured connections.',
       ],
     },
@@ -187,7 +187,7 @@
       configType: 'mitm',
       instructions: [
         'Kiro MITM captures telemetry and auth token exchanges.',
-        `Ensure Kiro network routing directs through 7router-go gateway.`,
+        `Ensure Kiro network routing directs through 7router gateway.`,
       ],
     },
     {
@@ -332,7 +332,7 @@
       color: '#D97757',
       configType: 'settings',
       instructions: [
-        'Add 7router-go MCP servers to your claude_desktop_config.json.',
+        'Add 7router MCP servers to your claude_desktop_config.json.',
         `Point MCP endpoints to ${localOrigin}/v1.`,
       ],
     },
@@ -347,7 +347,7 @@
       instructions: [
         'In Roo Code provider settings, select OpenAI Compatible.',
         `Base URL: ${localOrigin}/v1`,
-        'API Key: enter your 7router-go key.',
+        'API Key: enter your 7router key.',
       ],
     },
     {
@@ -370,7 +370,7 @@
       category: 'cli',
       image: '/providers/amp.png',
       color: '#F97316',
-      description: 'Sourcegraph Amp coding assistant CLI with 7router-go model aliases',
+      description: 'Sourcegraph Amp coding assistant CLI with 7router model aliases',
       configType: 'guide',
       instructions: [
         `export OPENAI_BASE_URL="${localOrigin}/v1"`,
@@ -428,7 +428,7 @@
       instructions: [
         `/plugin marketplace add manalkaff/opendesign`,
         `/plugin install opendesign@opendesign`,
-        `Inherits host agent's model config via 7router-go.`,
+        `Inherits host agent's model config via 7router.`,
       ],
     },
     {
@@ -437,10 +437,10 @@
       category: 'cli',
       image: '/providers/pi.png',
       color: '#111827',
-      description: 'pi coding agent — point ~/.pi/agent/models.json at the 7router-go gateway',
+      description: 'pi coding agent — point ~/.pi/agent/models.json at the 7router gateway',
       configType: 'settings',
       instructions: [
-        `Add a 7router-go provider to ~/.pi/agent/models.json (Windows: %USERPROFILE%\\.pi\\agent\\models.json):`,
+        `Add a 7router provider to ~/.pi/agent/models.json (Windows: %USERPROFILE%\\.pi\\agent\\models.json):`,
         `{"providers":{"7router":{"baseUrl":"${localOrigin}/v1","api":"openai-completions","apiKey":"${snippetApiKey}","models":[{"id":"kr/claude-sonnet-4.5","name":"7router kr/claude-sonnet-4.5","reasoning":true,"contextWindow":200000,"maxTokens":64000}]}}}`,
         noApiKey
           ? `No API key exists yet — open API Keys, create one, then reopen this card. Pasting the line as-is will send "<your-7router-api-key>" upstream and get 401.`
@@ -458,7 +458,7 @@
       description: 'omp coding agent — register the gateway in ~/.omp/agent/models.yml',
       configType: 'guide',
       instructions: [
-        `Add a 7router-go provider to ~/.omp/agent/models.yml (profiles live in ~/.omp/profiles/<name>/agent/):`,
+        `Add a 7router provider to ~/.omp/agent/models.yml (profiles live in ~/.omp/profiles/<name>/agent/):`,
         `providers:\n  7router:\n    baseUrl: ${localOrigin}/v1\n    api: openai-completions\n    authHeader: true\n    apiKey: 9ROUTER_API_KEY\n    models:\n      - id: kr/claude-sonnet-4.5\n        name: 7router kr/claude-sonnet-4.5\n        reasoning: true\n        contextWindow: 200000\n        maxTokens: 64000`,
         noApiKey
           ? `No API key exists yet — open API Keys, create one, then reopen this card; 9ROUTER_API_KEY has to be set to that key before 'omp' can authenticate.`
@@ -476,7 +476,7 @@
       description: 'Crush AI terminal agent — configure ~/.config/crush/crush.json',
       configType: 'guide',
       instructions: [
-        `Add 7router-go to your Crush config in ~/.config/crush/crush.json:`,
+        `Add 7router to your Crush config in ~/.config/crush/crush.json:`,
         `{"providers":{"7router":{"type":"openai-compat","base_url":"${localOrigin}/v1","api_key":"${snippetApiKey}","models":["claude-sonnet-4-6"]}}}`,
         noApiKey
           ? `No API key exists yet — create one in API Keys first, then update "api_key".`
@@ -493,11 +493,11 @@
       description: 'Forge AI coding CLI — configure ~/.forge/config.toml',
       configType: 'guide',
       instructions: [
-        `Configure 7router-go endpoint under the [openai] section in ~/.forge/config.toml:`,
+        `Configure 7router endpoint under the [openai] section in ~/.forge/config.toml:`,
         `[openai]\nbase_url = "${localOrigin}/v1"\napi_key = "${snippetApiKey}"`,
         noApiKey
           ? `No API key exists yet — create one in API Keys first, then update api_key.`
-          : `Run 'forge' to start working with models routed through 7router-go.`,
+          : `Run 'forge' to start working with models routed through 7router.`,
         `Optionally override model via --model flag or config.toml default_model setting.`,
       ],
     },
@@ -510,7 +510,7 @@
       description: 'Smelt terminal coding agent — configure ~/.smelt/config.json',
       configType: 'guide',
       instructions: [
-        `Add 7router-go gateway configuration to ~/.smelt/config.json:`,
+        `Add 7router gateway configuration to ~/.smelt/config.json:`,
         `{"baseUrl":"${localOrigin}/v1","apiKey":"${snippetApiKey}","_managedBy":"7router"}`,
         noApiKey
           ? `No API key exists yet — create one in API Keys first, then update "apiKey".`
@@ -527,7 +527,7 @@
       description: 'CodeWhale terminal developer suite — configure ~/.codewhale/config.toml',
       configType: 'guide',
       instructions: [
-        `Add 7router-go endpoint under [openai] in ~/.codewhale/config.toml:`,
+        `Add 7router endpoint under [openai] in ~/.codewhale/config.toml:`,
         `[openai]\nbase_url = "${localOrigin}/v1"\napi_key = "${snippetApiKey}"`,
         noApiKey
           ? `No API key exists yet — create one in API Keys first, then update api_key.`
@@ -585,7 +585,7 @@
             CLI & IDE Tools
           </h1>
           <p class="font-body text-xs sm:text-sm text-text-muted">
-            Configure Cursor, Claude Code, Cline, and terminal agents to connect to 7router-go
+            Configure Cursor, Claude Code, Cline, and terminal agents to connect to 7router
           </p>
         </div>
       </div>

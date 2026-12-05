@@ -1,6 +1,6 @@
 # Technical Debt Register
 
-This register covers verified, still-open risks in `7router-go` v1.9.16-exp.1.
+This register covers verified, still-open risks in `7router` v1.9.16-exp.1.
 
 **Register hygiene (DOC-01).** This file drifted: it still declared `v1.9.1` and listed DB-02, OPS-01 and DATA-01 as open long after their fixes landed. A register that overstates open risk sends the next reader auditing work that is already done, and one that understates it hides live risk — so each row below was re-verified against the current tree before this revision, and the three stale rows were closed with the evidence that closed them. It supersedes the former declarations that no critical, high, or medium debt existed. “Resolved” work from the changelog is not listed here unless it explains a remaining limitation.
 

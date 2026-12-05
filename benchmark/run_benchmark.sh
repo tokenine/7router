@@ -101,7 +101,7 @@ echo "  Benchmark DB ready at $BENCH_DB"
 # Step 3: Build and start Go proxy
 echo -e "${GREEN}[3/5] Building and starting Go proxy on :$GO_PORT...${NC}"
 cd "$GO_PROXY_DIR"
-go build -o /tmp/7router-bench-proxy ./cmd/7router-go/
+go build -o /tmp/7router-bench-proxy ./cmd/7router/
 DATA_DIR="$BENCH_DB_DIR" PORT=$GO_PORT /tmp/7router-bench-proxy &
 GO_PID=$!
 sleep 2

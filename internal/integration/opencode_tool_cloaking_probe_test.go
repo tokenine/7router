@@ -19,7 +19,7 @@ import (
 // implementations measured opposite results and neither could be reproduced
 // from the egress available when this was written:
 //
-//   - `7router-go` recorded foreign tool names answering 400 "Request validation
+//   - `7router` recorded foreign tool names answering 400 "Request validation
 //     failed" (2026-10-25, see translator/opencode_free_harness.go);
 //   - `opencode2api` measured `mcp_<12-hex>` + the official tool set answering
 //     200 (2026-11-16, its #182).

@@ -1,8 +1,8 @@
 // Command 7router-tray parks a system-tray icon that observes and controls the
-// 7router-go gateway.
+// 7router gateway.
 //
 // It is a second binary on purpose. A GUI toolkit cannot be linked into
-// 7router-go without breaking the CGO_ENABLED=0 cross-build for all five
+// 7router without breaking the CGO_ENABLED=0 cross-build for all five
 // release targets, so the tray lives outside the core and the core never learns
 // it exists (docs/specs/tray-companion-architecture.md §X2).
 //
@@ -33,7 +33,7 @@ import (
 func main() {
 	app := &cli.App{
 		Name:  "7router-tray",
-		Usage: "System-tray companion for the 7router-go gateway",
+		Usage: "System-tray companion for the 7router gateway",
 		Flags: []cli.Flag{
 			&cli.IntFlag{
 				Name:  "port",

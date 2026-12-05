@@ -1,5 +1,5 @@
 BINARY_SUFFIX := $(if $(findstring Windows_NT,$(OS)),.exe,)
-BINARY_NAME := 7router-go$(BINARY_SUFFIX)
+BINARY_NAME := 7router$(BINARY_SUFFIX)
 # A bare `make` builds the binary and stops there — it never runs the server.
 # `run`/`dev` are explicit, separate goals on purpose.
 .DEFAULT_GOAL := build
@@ -21,7 +21,7 @@ VERSION := 1.0.0
 endif
 # STABLE_VERSION is the release the documentation describes, which is not the
 # same thing as the build being developed. VERSION carries the experimental line
-# (1.9.15-exp.16); version.json carries the release `7router-go update`
+# (1.9.15-exp.16); version.json carries the release `7router update`
 # advertises, which for that build is still the last stable one. The wiki is
 # built from this, so its footer and its "new" badges answer "which release do
 # these docs describe?" rather than "which binary was compiled?".
@@ -86,10 +86,10 @@ web-build:
 
 ## build — compile binary with version embedding
 build: web-build
-	go build -ldflags="$(LDFLAGS)" -o $(BINARY_NAME) ./cmd/7router-go/
-	go build -ldflags="$(LDFLAGS)" -o opencode-go$(BINARY_SUFFIX) ./cmd/7router-go/
+	go build -ldflags="$(LDFLAGS)" -o $(BINARY_NAME) ./cmd/7router/
+	go build -ldflags="$(LDFLAGS)" -o opencode-go$(BINARY_SUFFIX) ./cmd/7router/
 
-# `PORT=20130 ./7router-go` is POSIX env-assignment prefix syntax. cmd.exe does
+# `PORT=20130 ./7router` is POSIX env-assignment prefix syntax. cmd.exe does
 # not parse it: it tried to execute a program literally named "PORT" and failed
 # with "'PORT' is not recognized as an internal or external command". GNU Make's
 # export directive is portable, so use it and drop the prefix entirely.
@@ -121,7 +121,7 @@ run: build
 
 ## dev — start with go run (auto-rebuild)
 dev:
-	go run -ldflags="$(LDFLAGS)" ./cmd/7router-go/ $(if $(RTK),--rtk=$(RTK)) $(if $(CAVEMAN),--caveman=$(CAVEMAN)) $(if $(PONYTAIL),--ponytail=$(PONYTAIL)) --auto-update=$(AUTO_UPDATE)
+	go run -ldflags="$(LDFLAGS)" ./cmd/7router/ $(if $(RTK),--rtk=$(RTK)) $(if $(CAVEMAN),--caveman=$(CAVEMAN)) $(if $(PONYTAIL),--ponytail=$(PONYTAIL)) --auto-update=$(AUTO_UPDATE)
 
 ## web-dev — Vite dev server (HMR) on :5173, API proxied to Go :20130. FE changes hot-reload without rebuilding the binary.
 web-dev:
@@ -226,7 +226,7 @@ bench-go:
 ## cross — cross-compile Linux/macOS/Windows release binaries
 #
 # `GOOS=linux GOARCH=amd64 go build` is a POSIX env-assignment prefix, and
-# cmd.exe chokes on it the same way it choked on `PORT=20130 ./7router-go`.
+# cmd.exe chokes on it the same way it choked on `PORT=20130 ./7router`.
 # Instead the per-target OS/ARCH go through `export`, which is a Make directive
 # and therefore identical under sh and cmd. The export is scoped to cross-one
 # so an empty GOARCH can never leak into the normal build target.
@@ -237,7 +237,7 @@ export GOOS := $(CROSS_OS)
 export GOARCH := $(CROSS_ARCH)
 endif
 
-CROSS_BIN := 7router-go
+CROSS_BIN := 7router
 
 cross-linux-amd64:
 	@$(MAKE) --no-print-directory cross-one CROSS_OS=linux CROSS_ARCH=amd64 OUT=$(CROSS_BIN)-linux-amd64
@@ -245,7 +245,7 @@ cross-linux-amd64:
 # Explicit no-AVX asset for x86-64 CPUs that stop at SSE4.2 (Celeron/Pentium
 # N-series, older Atom, some VMs). It is built by the same cross-one recipe and
 # therefore carries the same CGO_ENABLED=0/GOAMD64=v1 settings as every other
-# target, which makes it byte-identical to 7router-go-linux-amd64 today. The
+# target, which makes it byte-identical to 7router-linux-amd64 today. The
 # separate name is the point: install.sh picks an asset by name, so an operator
 # on an affected CPU has a stable thing to ask for, and a future build change
 # cannot silently drop the baseline guarantee for them.
@@ -271,7 +271,7 @@ cross-windows-amd64:
 #
 # It is not a platform Go treats like the others: no os/user, no /etc lookups,
 # and no NDK here because the only ABI published is arm64, which needs no
-# external linker. The name has to stay `7router-go-android-arm64`; the app
+# external linker. The name has to stay `7router-android-arm64`; the app
 # matches the release asset by that exact string.
 #
 # WHAT AN ANDROID GATEWAY CANNOT DO ON ITS OWN: it cannot reach the network
@@ -293,7 +293,7 @@ cross: web-build
 	@cat SHA256SUMS.txt
 .PHONY: cross-one cross-tray-one $(CROSS_BUILD_TARGETS)
 cross-one:
-	go build -ldflags="$(LDFLAGS)" -o $(OUT) ./cmd/7router-go/
+	go build -ldflags="$(LDFLAGS)" -o $(OUT) ./cmd/7router/
 
 TRAY_LDFLAGS := $(LDFLAGS)
 ifeq ($(CROSS_OS),windows)
@@ -325,7 +325,7 @@ docker-build:
 ## wiki-build — generate the project page + wiki into _site/
 ## Two versions are passed on purpose. -version is the build being developed
 ## (VERSION, an experimental line such as 1.9.15-exp.16); -stable-version is the
-## release the docs describe, read from version.json — the manifest `7router-go
+## release the docs describe, read from version.json — the manifest `7router
 ## update` advertises, which for an experimental build is still the last stable
 ## one. Rendering the build instead told readers the docs described a release
 ## nobody had. The release workflow requires the two to differ.
@@ -347,7 +347,7 @@ clean:
 
 ## help — show targets
 help:
-	@echo "7router-go — Makefile targets:"
+	@echo "7router — Makefile targets:"
 	@grep -E '^## ' Makefile | sed 's/## /  make /' | sed 's/ — /  /'
 	@echo ""
 	@echo "Options:"

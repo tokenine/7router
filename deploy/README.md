@@ -7,17 +7,17 @@ on PostgreSQL.
 
 ```bash
 # 1. Dump SQLite to JSONL (read-only, safe to run on a live gateway)
-7router-go db export --from ~/.7router/db/data.sqlite --out ./migrate/
+7router db export --from ~/.7router/db/data.sqlite --out ./migrate/
 
 # 2. Load into PostgreSQL (idempotent: re-runs are safe)
-7router-go db import --to "postgres://router:pw@localhost:5432/router?sslmode=disable" --from ./migrate/
+7router db import --to "postgres://router:pw@localhost:5432/router?sslmode=disable" --from ./migrate/
 ```
 
 ## Cutover (PRD §4.4 Fase 3)
 
-1. Stop traffic to the gateway (`systemctl stop 7router-go` or `docker stop`).
-2. Run `7router-go db export` against the last SQLite file.
-3. Run `7router-go db import` against the new PostgreSQL instance.
+1. Stop traffic to the gateway (`systemctl stop 7router` or `docker stop`).
+2. Run `7router db export` against the last SQLite file.
+3. Run `7router db import` against the new PostgreSQL instance.
 4. Set `DATABASE_URL`; remove/comment `DB_PATH`.
 5. Start the gateway.
 6. Verify `GET /api/connections` and `GET /api/usage`; the boot log should read

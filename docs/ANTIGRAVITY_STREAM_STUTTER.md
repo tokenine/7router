@@ -1,6 +1,6 @@
 # Antigravity Streaming Stutter — Akar Masalah & Rencana Optimasi
 
-Tanggal: 2026-11-15 · Model diuji: `ag/gemini-3.8-flash-high` · Gateway: 7router-go @ `921db441b`
+Tanggal: 2026-11-15 · Model diuji: `ag/gemini-3.8-flash-high` · Gateway: 7router @ `921db441b`
 
 ## Gejala
 

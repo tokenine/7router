@@ -1,12 +1,12 @@
 # Patterns here are matched against the path relative to the build context
 # root, so an entry without a slash only matches at the root level.
 #
-# `7router-go` below therefore excludes the compiled binary at the repo root
-# and NOT cmd/7router-go/ — which is the package the Dockerfile builds. Widening
-# it to `**/7router-go` would empty cmd/7router-go/ out of the context and the
-# build would fail with no Go files. Same for `7router-go-*`.
+# `7router` below therefore excludes the compiled binary at the repo root
+# and NOT cmd/7router/ — which is the package the Dockerfile builds. Widening
+# it to `**/7router` would empty cmd/7router/ out of the context and the
+# build would fail with no Go files. Same for `7router-*`.
 #
-# `*.pgo` must never be added: cmd/7router-go/default.pgo is what Go's default
+# `*.pgo` must never be added: cmd/7router/default.pgo is what Go's default
 # -pgo=auto consumes, and dropping it from the context silently produces an
 # unoptimized binary that still builds fine. The `docker` job in ci.yml asserts
 # it is still in the image.
@@ -15,8 +15,8 @@
 node_modules
 web/node_modules
 web/dist
-7router-go
-7router-go-*
+7router
+7router-*
 *.exe
 *.test
 *.out

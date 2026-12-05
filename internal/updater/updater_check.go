@@ -90,7 +90,7 @@ func checkGitHubReleases(ctx context.Context, apiURL string) (*UpdateInfo, error
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github.v3+json")
-	req.Header.Set("User-Agent", "7router-go/"+CurrentVersion)
+	req.Header.Set("User-Agent", "7router/"+CurrentVersion)
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
@@ -166,7 +166,7 @@ func matchReleaseAsset(assets []releaseAsset, targetOS, targetArch string) strin
 
 	for _, asset := range assets {
 		name := strings.ToLower(asset.Name)
-		// The tray companion (7router-go-tray-…) carries the same OS and
+		// The tray companion (7router-tray-…) carries the same OS and
 		// arch substrings as the server binary; it must never be picked
 		// as the self-update payload (#1229).
 		if strings.Contains(name, "tray") {

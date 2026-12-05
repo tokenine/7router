@@ -1,6 +1,6 @@
 # Evidence — PR #829 (API Keys: search, filter and a metrics ribbon)
 
-Recorded from real `7router-go` binaries on ports 20601–20613 with temporary
+Recorded from real `7router` binaries on ports 20601–20613 with temporary
 `DATA_DIR`s, not from a unit test or a component harness. Date: 2026-11-01.
 
 The **before** shots come from a worktree at `luqman/main` (`315bb2d9`), the
@@ -39,7 +39,7 @@ Desktop at 1440×960, phone at 390×844.
 # before: a worktree at luqman/main, web/dist built, then
 DATA_DIR=$(mktemp -d) PORT=20601 INITIAL_PASSWORD=shotpass ./7router-before.exe
 # after: the PR head, web/dist built, then
-DATA_DIR=$(mktemp -d) PORT=20602 INITIAL_PASSWORD=shotpass ./7router-go.exe
+DATA_DIR=$(mktemp -d) PORT=20602 INITIAL_PASSWORD=shotpass ./7router.exe
 ```
 
 Seed three keys through `POST /api/keys` with the session cookie from

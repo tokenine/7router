@@ -1,5 +1,5 @@
 // Package integration holds the feature-level integration suite for
-// 7router-go.
+// 7router.
 //
 // The tests here boot the real HTTP stack — the same chi router, middleware
 // chain, handlers, SQLite schema and provider dispatch that the binary serves

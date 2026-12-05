@@ -46,13 +46,13 @@ When the user needs a specific capability, fetch that skill's `SKILL.md` from it
 
 | Capability | Raw URL |
 |---|---|
-| Chat / code-gen | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-chat/SKILL.md |
-| Image generation | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-image/SKILL.md |
-| Text-to-speech | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-tts/SKILL.md |
-| Speech-to-text | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-stt/SKILL.md |
-| Embeddings | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-embeddings/SKILL.md |
-| Web search | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-web-search/SKILL.md |
-| Web fetch (URL → markdown) | https://raw.githubusercontent.com/luqman-v1/9router-go/refs/heads/main/skills/7router-web-fetch/SKILL.md |
+| Chat / code-gen | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-chat/SKILL.md |
+| Image generation | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-image/SKILL.md |
+| Text-to-speech | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-tts/SKILL.md |
+| Speech-to-text | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-stt/SKILL.md |
+| Embeddings | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-embeddings/SKILL.md |
+| Web search | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-web-search/SKILL.md |
+| Web fetch (URL → markdown) | https://raw.githubusercontent.com/tokenine/7router/refs/heads/main/skills/7router-web-fetch/SKILL.md |
 
 ## Errors
 

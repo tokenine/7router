@@ -11,7 +11,7 @@ import (
 	"7router/proxy/internal/audit"
 )
 
-// AuditTenant is the single tenant the audit log uses: 7router-go is a
+// AuditTenant is the single tenant the audit log uses: 7router is a
 // single-tenant gateway, and the column exists so the row shape (and the hash
 // chain over it) matches the upstream contract a SIEM importer knows.
 const AuditTenant = "default"

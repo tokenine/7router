@@ -1,7 +1,7 @@
 services:
-  7router-go:
+  7router:
     build: .
-    container_name: 7router-go
+    container_name: 7router
     ports:
       - "20130:20130"
     volumes:

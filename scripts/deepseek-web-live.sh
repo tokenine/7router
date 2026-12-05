@@ -76,7 +76,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "== building"
-go build -o "$workdir/7router" ./cmd/7router-go
+go build -o "$workdir/7router" ./cmd/7router
 
 # auth.CLIToken() derives from two files under DATA_DIR and creates them on first
 # use. Seed them before the server starts, in the exact format

@@ -11,7 +11,7 @@ Both projects share the same database and schema. What differs is the runtime.
 
 ## Comparison
 
-| | 7router-go | 9Router (upstream) |
+| | 7router | 9Router (upstream) |
 |---|---|---|
 | Runtime | Single Go binary | Node.js + Next.js |
 | Dashboard | Embedded Svelte 5 | React 19 |
@@ -36,7 +36,7 @@ either dashboard shows up in the other. The supported setup is one active writer
 ## What version am I running?
 
 ```bash
-7router-go version
+7router version
 ```
 
 The dashboard's changelog modal shows both `CHANGELOG.md` and any fragment merged
@@ -53,7 +53,7 @@ since the last tag, so what you read there is current even between releases.
 
 ## Go-only features
 
-Some features exist only in 7router-go and do not collide with upstream:
+Some features exist only in 7router and do not collide with upstream:
 
 - Per-custom-provider limits (RPM/TPM/concurrency/quota/expiry)
 - Per-API-key rate limiting with a FIFO queue
@@ -66,8 +66,8 @@ Some features exist only in 7router-go and do not collide with upstream:
 
 ## Further reading
 
-- [`COMPARISON.md`](https://github.com/luqman-v1/9router-go/blob/main/COMPARISON.md)
-- [`PARITY-REMAINING.md`](https://github.com/luqman-v1/9router-go/blob/main/docs/PARITY-REMAINING.md)
+- [`COMPARISON.md`](https://github.com/tokenine/7router/blob/main/COMPARISON.md)
+- [`PARITY-REMAINING.md`](https://github.com/tokenine/7router/blob/main/docs/PARITY-REMAINING.md)
 - Upstream: [decolua/9router](https://github.com/decolua/9router)
 
 For the KeiRouter port specifically — what was taken, what was skipped, and what
