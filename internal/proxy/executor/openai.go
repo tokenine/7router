@@ -144,6 +144,15 @@ func ForwardOpenAI(w http.ResponseWriter, req *Request) error {
 		}
 	}
 	// The response body is transferred to bodyCloser below, not leaked here.
+	// A text-only endpoint served a turn that carried images and said so with
+	// the one 400 that names a content item: replay without the images once.
+	// See image_content_repair.go for the observed case. Callers that bring
+	// their own repair hook keep it.
+	if req.OnUpstreamError == nil && !isMistralVibeRequest(req) {
+		req.OnUpstreamError = func(status int, detail []byte) ([]byte, bool) {
+			return imageContentRepair(status, detail, body)
+		}
+	}
 	resp, err := proxy.ForwardOpenAI(req.Ctx, req.Client, req.Config, req.APIKey, body, req.IsStream) //nolint:bodyclose
 	if err != nil && req.OnUpstreamError != nil {
 		// Non-2xx answers arrive as a typed UpstreamError with the body already
