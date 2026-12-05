@@ -144,7 +144,7 @@
     }
   }
 
-  const mainSkillUrl = getSkillRawUrl('7router')
+  const mainSkillUrl = getSkillRawUrl('9router')
   const promptInstruction = `Read this skill and use it: ${mainSkillUrl}`
 </script>
 
