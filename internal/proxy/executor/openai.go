@@ -215,10 +215,35 @@ func ForwardOpenAI(w http.ResponseWriter, req *Request) error {
 			// translate the response instead of passing Claude SSE through.
 			return handleClaudeMessagesStream(w, req, stallReader)
 		}
-		return execSSEStream(w, stallReader, req)
+		// A tool-calling turn whose arguments never parse is refused here, while
+		// nothing has reached the client, so the combo can fail over — see
+		// tool_args_guard.go for the failure this chases and the bail-outs.
+		upstreamReader := io.Reader(stallReader)
+		if requestDeclaresTools(req.Body) {
+			guarded, gerr := guardToolCallStream(stallReader)
+			if gerr != nil {
+				return gerr
+			}
+			if guarded != nil {
+				upstreamReader = guarded
+			}
+		}
+		return execSSEStream(w, upstreamReader, req)
 	}
 	if req.UpstreamClaude {
 		return handleClaudeMessagesNonStream(w, req, resp.Body)
+	}
+	// Same refusal for the non-stream shape, before any consumer below re-reads
+	// the body: buffered once, validated, then served from the buffer.
+	if requestDeclaresTools(req.Body) {
+		raw, rerr := io.ReadAll(io.LimitReader(resp.Body, constants.MaxUpstreamBodyBytes))
+		if rerr != nil {
+			return fmt.Errorf("read upstream body: %w", rerr)
+		}
+		if gerr := guardToolCallDocument(raw); gerr != nil {
+			return gerr
+		}
+		resp.Body = io.NopCloser(bytes.NewReader(raw))
 	}
 	if req.ToolNameMap != nil {
 		// Claude OAuth tool cloaking: restore original tool names before
