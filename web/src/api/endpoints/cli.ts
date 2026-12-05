@@ -4,7 +4,7 @@ import { request } from '../runtime'
 const cliEndpoints = {
   // CLI Tools status
   getCliToolsStatuses: () =>
-    request<Record<string, { installed?: boolean; version?: string | null; has9Router?: boolean } | null>>(
+    request<Record<string, { installed?: boolean; version?: string | null; has7Router?: boolean } | null>>(
       '/api/cli-tools/all-statuses'
     ).catch(() => ({})),
 

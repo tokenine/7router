@@ -18,7 +18,7 @@ export interface HermesProfileSummary {
   displayName: string | null
   command: string
   baseUrl: string | null
-  has9Router: boolean
+  has7Router: boolean
 }
 
 export interface HermesSelectionMap {
@@ -68,7 +68,7 @@ export function normalizeHermesEndpoint(raw: string, localOrigin: string): strin
  * points at and can hold a foreign provider URL (openrouter, ...) whose key
  * would then be written into every other profile.
  */
-export function isKnown9RouterEndpoint(raw: string, ctx: EndpointContext): boolean {
+export function isKnown7RouterEndpoint(raw: string, ctx: EndpointContext): boolean {
   const value = raw.trim()
   if (!value) return false
   const candidates = [ctx.localOrigin, ctx.tunnelUrl, ctx.tailscaleUrl, ...(ctx.publicEndpoints ?? [])]
@@ -93,7 +93,7 @@ export function hermesHomeDir(profileName: string): string {
  * the backend uses when it flags a profile as 7router-wired.
  */
 export function profileStatus(p: HermesProfileSummary, ctx: EndpointContext): HermesProfileStatus {
-  if (p.has9Router || (p.baseUrl && isKnown9RouterEndpoint(p.baseUrl, ctx))) return 'configured'
+  if (p.has7Router || (p.baseUrl && isKnown7RouterEndpoint(p.baseUrl, ctx))) return 'configured'
   if (p.baseUrl) return 'other'
   return 'not_configured'
 }

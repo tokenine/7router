@@ -26,7 +26,7 @@
     toolName: string
     apiKeys?: APIKey[]
     installed?: boolean
-    has9Router?: boolean
+    has7Router?: boolean
     envVars?: Record<string, string>
     instructions?: string[]
     onStatusChange?: () => void
@@ -37,7 +37,7 @@
     toolName,
     apiKeys = [],
     installed = false,
-    has9Router = false,
+    has7Router = false,
     envVars,
     instructions = [],
     onStatusChange,
@@ -381,8 +381,8 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded border {has9Router ? 'bg-success/10 text-success border-success/20' : installed ? 'bg-warning/10 text-warning border-warning/20' : 'bg-surface-2 text-text-subtle border-border'}">
-              {has9Router ? 'Connected' : installed ? 'Not configured' : 'Not installed'}
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded border {has7Router ? 'bg-success/10 text-success border-success/20' : installed ? 'bg-warning/10 text-warning border-warning/20' : 'bg-surface-2 text-text-subtle border-border'}">
+              {has7Router ? 'Connected' : installed ? 'Not configured' : 'Not installed'}
             </span>
             <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-surface border border-border text-text-subtle">
               {targetFiles[0].format}

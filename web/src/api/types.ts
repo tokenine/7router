@@ -567,7 +567,7 @@ export interface HermesProfile {
   alias: string | null
   model: string | null
   baseUrl: string | null
-  has9Router: boolean
+  has7Router: boolean
 }
 
 export interface HermesProfilesResponse {
@@ -606,7 +606,7 @@ export interface HermesSettingsResponse {
   installed: boolean
   profile?: { name: string; dir: string; isDefault: boolean }
   settings: HermesSettings | null
-  has9Router?: boolean
+  has7Router?: boolean
   configPath?: string
   message?: string
 }

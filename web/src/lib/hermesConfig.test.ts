@@ -4,7 +4,7 @@ import {
   hermesConfigYaml,
   hermesEnvContent,
   hermesHomeDir,
-  isKnown9RouterEndpoint,
+  isKnown7RouterEndpoint,
   normalizeHermesEndpoint,
   profileStatus,
   type HermesProfileSummary,
@@ -46,25 +46,25 @@ describe('normalizeHermesEndpoint', () => {
   })
 })
 
-describe('isKnown9RouterEndpoint', () => {
+describe('isKnown7RouterEndpoint', () => {
   it('accepts the local origin, with or without /v1', () => {
-    expect(isKnown9RouterEndpoint(LOCAL, ctx)).toBe(true)
-    expect(isKnown9RouterEndpoint(`${LOCAL}/v1`, ctx)).toBe(true)
+    expect(isKnown7RouterEndpoint(LOCAL, ctx)).toBe(true)
+    expect(isKnown7RouterEndpoint(`${LOCAL}/v1`, ctx)).toBe(true)
   })
 
   it('accepts the tunnel, Tailscale and configured public endpoints', () => {
-    expect(isKnown9RouterEndpoint('https://abc.trycloudflare.com', ctx)).toBe(true)
-    expect(isKnown9RouterEndpoint('http://box.tail1234.ts.net', ctx)).toBe(true)
-    expect(isKnown9RouterEndpoint('https://gw.example.com', { ...ctx, publicEndpoints: ['https://gw.example.com'] })).toBe(true)
+    expect(isKnown7RouterEndpoint('https://abc.trycloudflare.com', ctx)).toBe(true)
+    expect(isKnown7RouterEndpoint('http://box.tail1234.ts.net', ctx)).toBe(true)
+    expect(isKnown7RouterEndpoint('https://gw.example.com', { ...ctx, publicEndpoints: ['https://gw.example.com'] })).toBe(true)
   })
 
   it('rejects a foreign provider URL — applying it everywhere would leak the key', () => {
-    expect(isKnown9RouterEndpoint('https://openrouter.ai/api/v1', ctx)).toBe(false)
-    expect(isKnown9RouterEndpoint('http://10.0.0.9:20130', ctx)).toBe(false)
+    expect(isKnown7RouterEndpoint('https://openrouter.ai/api/v1', ctx)).toBe(false)
+    expect(isKnown7RouterEndpoint('http://10.0.0.9:20130', ctx)).toBe(false)
   })
 
   it('rejects an empty endpoint', () => {
-    expect(isKnown9RouterEndpoint('  ', ctx)).toBe(false)
+    expect(isKnown7RouterEndpoint('  ', ctx)).toBe(false)
   })
 })
 
@@ -74,13 +74,13 @@ const profile = (over: Partial<HermesProfileSummary> = {}): HermesProfileSummary
   displayName: null,
   command: 'hermes -p work',
   baseUrl: null,
-  has9Router: false,
+  has7Router: false,
   ...over,
 })
 
 describe('profileStatus', () => {
   it('is configured when the backend flagged it as 7router-wired', () => {
-    expect(profileStatus(profile({ has9Router: true }), ctx)).toBe('configured')
+    expect(profileStatus(profile({ has7Router: true }), ctx)).toBe('configured')
   })
 
   it('is configured when its base_url points at a known 7router endpoint', () => {

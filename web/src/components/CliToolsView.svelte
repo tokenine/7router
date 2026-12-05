@@ -24,7 +24,7 @@
     apiKeys = []
   }: Props = $props()
 
-  let statuses = $state<Record<string, { installed?: boolean; version?: string | null; has9Router?: boolean } | null>>({})
+  let statuses = $state<Record<string, { installed?: boolean; version?: string | null; has7Router?: boolean } | null>>({})
   let isLoading = $state(true)
   let searchQuery = $state('')
   let activeCategory = $state<'all' | 'cli' | 'ide' | 'mitm'>('all')
@@ -563,7 +563,7 @@
       return { label: 'Guide', cls: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' }
     }
     if (s.installed) {
-      if (s.has9Router) {
+      if (s.has7Router) {
         return { label: 'Connected', cls: 'bg-success/10 text-success border-success/20' }
       }
       return { label: 'Not configured', cls: 'bg-warning/10 text-warning border-warning/20' }
@@ -820,7 +820,7 @@
           toolName={selectedTool.name}
           {apiKeys}
           installed={!!statuses[selectedTool.id]?.installed}
-          has9Router={!!statuses[selectedTool.id]?.has9Router}
+          has7Router={!!statuses[selectedTool.id]?.has7Router}
           envVars={selectedTool.envVars}
           instructions={selectedTool.instructions}
           onStatusChange={loadStatuses}
